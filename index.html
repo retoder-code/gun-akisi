@@ -4,9 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="24 Saat Akış" />
-  <title>24 Saatlik Gün Akışı v4.1</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gün Akışı" />
+  <meta name="theme-color" content="#14161b" />
+  <title>24 Saatlik Gün Akışı v4.3</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%2314161b'/%3E%3Ccircle cx='60' cy='60' r='36' fill='none' stroke='%232563eb' stroke-width='10' stroke-dasharray='170 56' transform='rotate(-90 60 60)'/%3E%3Cpath d='M60 36v26l18 11' stroke='%23ffffff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='42' fill='%2314161b'/%3E%3Ccircle cx='90' cy='90' r='54' fill='none' stroke='%233b82f6' stroke-width='14' stroke-dasharray='255 85' transform='rotate(-90 90 90)'/%3E%3Cpath d='M90 54v39l27 16' stroke='%23ffffff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+  />
   <style>
     :root {
       --bg: #f4f5f8;
@@ -31,13 +41,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 56px;
+      padding-bottom: 64px;
     }
 
     .container {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
-      padding: calc(16px + env(safe-area-inset-top)) 16px 24px;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 28px;
     }
 
     .top-bar {
@@ -74,7 +84,7 @@
       color: var(--text);
       padding: 8px 12px;
       border-radius: 10px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -225,11 +235,17 @@
       margin-top: 14px;
     }
 
-    .weekly-grid {
+    .period-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-top: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .period-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .stat-box {
@@ -255,6 +271,55 @@
       font-size: 0.72rem;
       color: var(--muted);
       margin-top: 2px;
+    }
+
+    .summary-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f8f9fc;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .month-day-btn {
+      border: 1px solid var(--border);
+      background: #f8f9fc;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .month-day-btn.has-data {
+      background: var(--accent-soft);
+      border-color: rgba(37, 99, 235, 0.35);
+      color: var(--accent);
+    }
+
+    .month-day-btn.high-score {
+      background: var(--success-soft);
+      border-color: rgba(22, 163, 74, 0.35);
+      color: var(--success);
+    }
+
+    .month-day-btn.is-today {
+      outline: 2px solid var(--accent);
     }
 
     .category-item {
@@ -494,7 +559,7 @@
 
     .modal {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       max-height: 85vh;
       overflow-y: auto;
       background: var(--card);
@@ -510,6 +575,12 @@
 
     .field {
       margin-bottom: 12px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .field label {
@@ -561,10 +632,13 @@
       </div>
       <div class="btn-row">
         <button class="btn btn-soft" id="archiveTodayBtn" type="button">Günü Arşivle</button>
+        <button class="btn" id="exportBackupBtn" type="button">Yedek Al</button>
+        <button class="btn" id="importBackupBtn" type="button">Yedek Yükle</button>
         <button class="btn" id="clearChecksBtn" type="button">Tikleri Temizle</button>
         <button class="btn" id="copySummaryBtn" type="button">Özeti Kopyala</button>
-        <button class="btn" id="resetBtn" type="button">Varsayılan</button>
+        <button class="btn" id="resetBtn" type="button">Planı Sıfırla</button>
       </div>
+      <input id="backupFileInput" type="file" accept="application/json,.json" style="display:none;" />
     </div>
 
     <section class="card" aria-label="Şu An ve Sıradaki Blok">
@@ -634,7 +708,7 @@
     <section class="card" aria-label="Hızlı Plan Ekleme">
       <div style="font-size:0.92rem;font-weight:700;">Planı Güncelle / Hızlı Yerleştir</div>
       <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
-        Örnek: <code>08:00 duş, 09:00 yürüyüş, 14:00-16:00 kodlama</code>
+        Örnek: <code>06:00-07:00 kahvaltı, 10:00-14:00 kitap okuma, 19:00-20:00 ingilizce</code>
       </div>
       <div class="quick-plan-row">
         <input
@@ -648,26 +722,43 @@
       <div class="status-msg" id="quickPlanStatus"></div>
     </section>
 
-    <section class="card" aria-label="Günlük Geçmiş ve Arşiv">
+    <section class="card" aria-label="7 Günlük, 30 Günlük ve Aylık Takip">
       <div class="dashboard-header" style="margin-bottom: 4px;">
-        <div class="dashboard-title">Günlük Geçmiş / Arşiv</div>
+        <div class="dashboard-title">7 Günlük • 30 Günlük • Aylık Takip &amp; Özet</div>
         <span style="font-size:0.78rem;color:var(--muted);" id="historyCountLabel">0 kayıt</span>
       </div>
       <div style="font-size:0.78rem;color:var(--muted);">
-        Gün değiştiğinde önceki gün otomatik arşivlenir; istersen <strong>Günü Arşivle</strong> ile anlık kayıt da alabilirsin.
+        Gün değiştiğinde önceki gün otomatik arşivlenir; <strong>Günü Arşivle</strong> ile istediğin an kayıt alabilir ve <strong>Yedek Al</strong> ile dışa aktarabilirsin.
       </div>
 
-      <div class="weekly-grid">
+      <div class="period-grid">
         <div class="stat-box">
-          <div class="stat-label">Son 7 Gün Ortalaması</div>
+          <div class="stat-label">Son 7 Gün</div>
           <div class="stat-value" id="avg7DaysValue">%0</div>
-          <div class="stat-sub" id="avg7DaysSub">0 kayıt baz alındı</div>
+          <div class="stat-sub" id="avg7DaysSub">0 kayıt • 0 sa</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">Mevcut Seri (Streak)</div>
-          <div class="stat-value" id="streakValue">0 gün</div>
-          <div class="stat-sub">En az %50 tamamlanan ardışık gün</div>
+          <div class="stat-label">Son 30 Gün</div>
+          <div class="stat-value" id="avg30DaysValue">%0</div>
+          <div class="stat-sub" id="avg30DaysSub">0 kayıt • 0 sa</div>
         </div>
+        <div class="stat-box">
+          <div class="stat-label">Bu Ay &amp; Seri</div>
+          <div class="stat-value" id="monthSummaryValue">%0</div>
+          <div class="stat-sub" id="streakValue">0 gün seri</div>
+        </div>
+      </div>
+
+      <div class="summary-box" id="smartSummaryBox">
+        <strong>Dönemsel Özet &amp; Öneri:</strong> Henüz arşiv kaydı yok. Bugün <strong>Günü Arşivle</strong>'ye basarak ilk kaydını oluşturabilir; 7, 30 ve aylık ortalamalarını buradan takip edebilirsin.
+      </div>
+
+      <div style="margin-top: 14px;">
+        <div class="dashboard-header" style="margin-bottom: 4px;">
+          <div style="font-size:0.88rem;font-weight:700;" id="monthCalendarTitle">Aylık Takvim</div>
+          <span style="font-size:0.74rem;color:var(--muted);">Güne dokunup detayı gör</span>
+        </div>
+        <div class="month-grid" id="monthCalendarGrid"></div>
       </div>
 
       <div class="history-list" id="historyList"></div>
@@ -675,19 +766,18 @@
 
     <div class="section-heading">
       <span>Tüm Günün Planı (24 Saat)</span>
-      <span style="font-size: 0.78rem; color: var(--muted); font-weight: 500;">Saat ilerledikçe otomatik akar</span>
+      <span style="font-size: 0.78rem; color: var(--muted); font-weight: 500;">Düzenle ile saat aralığını da değiştirebilirsin</span>
     </div>
 
     <section class="hour-list" id="hourList" aria-label="24 Saatlik Progress Bar Listesi"></section>
   </div>
 
-  <!-- Saat Bloğu Düzenleme Modalı -->
   <div class="modal-backdrop" id="editModal">
     <div class="modal">
       <h3 id="modalTitle">Saat Bloğunu Düzenle</h3>
       <div class="field">
         <label for="blockTitleInput">Aktivite / Plan</label>
-        <input id="blockTitleInput" type="text" placeholder="Örn: Yürüyüş, Duş, Odaklanma" />
+        <input id="blockTitleInput" type="text" placeholder="Örn: Kitap okuma, Yürüyüş, İngilizce" />
       </div>
       <div class="field">
         <label for="blockCategoryInput">Kategori</label>
@@ -698,14 +788,27 @@
           <option value="Dinlenme">Dinlenme</option>
         </select>
       </div>
+      <div class="field-row">
+        <div class="field" style="margin-bottom:0;">
+          <label for="blockStartHourInput">Başlangıç Saati</label>
+          <select id="blockStartHourInput"></select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="blockEndHourInput">Bitiş Saati (Dahil)</label>
+          <select id="blockEndHourInput"></select>
+        </div>
+      </div>
+      <div style="font-size:0.74rem;color:var(--muted);margin-top:6px;">
+        İstersen sadece bu saati kaydet veya seçtiğin saat aralığının tamamına uygula.
+      </div>
       <div class="modal-actions">
         <button class="btn" id="cancelEditBtn" type="button">İptal</button>
+        <button class="btn btn-soft" id="applyRangeEditBtn" type="button">Aralığa Uygula</button>
         <button class="btn btn-primary" id="saveEditBtn" type="button">Kaydet</button>
       </div>
     </div>
   </div>
 
-  <!-- Arşiv Günü Detay Modalı -->
   <div class="modal-backdrop" id="historyModal">
     <div class="modal">
       <h3 id="historyModalTitle">Arşiv Detayı</h3>
@@ -719,10 +822,23 @@
   </div>
 
   <script>
-    const BLOCKS_STORAGE_KEY = "day_flow_24h_blocks_v4";
-    const DATE_STORAGE_KEY = "day_flow_24h_last_date_v4";
-    const HISTORY_STORAGE_KEY = "day_flow_24h_history_v4";
+    const BLOCKS_STORAGE_KEY = "day_flow_24h_blocks_v43";
+    const DATE_STORAGE_KEY = "day_flow_24h_last_date_v43";
+    const HISTORY_STORAGE_KEY = "day_flow_24h_history_v43";
     const CATEGORIES = ["Kişisel", "Sağlık & Yürüyüş", "Odak & İş", "Dinlenme"];
+
+    const CUSTOM_PLAN_RANGES = [
+      { start: 22, end: 5, title: "Uyku", category: "Dinlenme" },
+      { start: 6, end: 6, title: "Kişisel bakım, kahvaltı", category: "Kişisel" },
+      { start: 7, end: 8, title: "Yürüyüş", category: "Sağlık & Yürüyüş" },
+      { start: 9, end: 9, title: "Kişisel bakım, duş", category: "Kişisel" },
+      { start: 10, end: 13, title: "Kitap okuma", category: "Odak & İş" },
+      { start: 14, end: 15, title: "Dizi film", category: "Dinlenme" },
+      { start: 16, end: 18, title: "Serbest zaman", category: "Dinlenme" },
+      { start: 19, end: 19, title: "Dil geliştirme İngilizce", category: "Odak & İş" },
+      { start: 20, end: 20, title: "Günü değerlendirme", category: "Kişisel" },
+      { start: 21, end: 21, title: "Uykuya hazırlık", category: "Dinlenme" }
+    ];
 
     function getTodayKey(date = new Date()) {
       const y = date.getFullYear();
@@ -743,15 +859,37 @@
       });
     }
 
+    function applyRangeToArray(targetArray, startH, endH, title, category, resetCompleted = false) {
+      const applyHour = (h) => {
+        targetArray[h] = {
+          hour: h,
+          title,
+          category,
+          completed: resetCompleted ? false : Boolean(targetArray[h]?.completed)
+        };
+      };
+
+      if (startH <= endH) {
+        for (let h = startH; h <= endH; h++) applyHour(h);
+      } else {
+        for (let h = startH; h < 24; h++) applyHour(h);
+        for (let h = 0; h <= endH; h++) applyHour(h);
+      }
+    }
+
     function createDefaultBlocks() {
-      return Array.from({ length: 24 }, (_, hour) => {
-        if (hour === 8) return { hour, title: "Duş ve güne başlangıç", category: "Kişisel", completed: false };
-        if (hour === 9) return { hour, title: "Açık havada yürüyüş", category: "Sağlık & Yürüyüş", completed: false };
-        if (hour >= 10 && hour <= 12) return { hour, title: "Odaklanmış çalışma bloğu", category: "Odak & İş", completed: false };
-        if (hour === 18) return { hour, title: "Akşam yürüyüşü", category: "Sağlık & Yürüyüş", completed: false };
-        if (hour >= 23 || hour <= 6) return { hour, title: "Uyku / dinlenme", category: "Dinlenme", completed: false };
-        return { hour, title: "Serbest zaman", category: "Dinlenme", completed: false };
+      const base = Array.from({ length: 24 }, (_, hour) => ({
+        hour,
+        title: "Serbest zaman",
+        category: "Dinlenme",
+        completed: false
+      }));
+
+      CUSTOM_PLAN_RANGES.forEach((item) => {
+        applyRangeToArray(base, item.start, item.end, item.title, item.category, true);
       });
+
+      return base;
     }
 
     function loadBlocks() {
@@ -781,6 +919,18 @@
     let historyRecords = loadHistory();
     let editingHour = null;
     let inspectingDateKey = null;
+
+    function populateHourSelects() {
+      const startSel = document.getElementById("blockStartHourInput");
+      const endSel = document.getElementById("blockEndHourInput");
+      if (!startSel || !endSel || startSel.options.length === 24) return;
+
+      for (let h = 0; h < 24; h++) {
+        const label = `${String(h).padStart(2, "0")}:00`;
+        startSel.add(new Option(label, h));
+        endSel.add(new Option(`${label} (${String((h + 1) % 24).padStart(2, "0")}:00 sonu)`, h));
+      }
+    }
 
     function saveBlocks() {
       try {
@@ -855,8 +1005,8 @@
     function detectCategory(title) {
       const lower = title.toLowerCase();
       if (/(yürüyüş|koşu|spor|gym|esne|sağlık|su|antreman)/.test(lower)) return "Sağlık & Yürüyüş";
-      if (/(çalış|kod|proje|toplantı|ders|okuma|odak|iş|rapor)/.test(lower)) return "Odak & İş";
-      if (/(uyku|dinlen|mola|kahve|şekerleme|relax)/.test(lower)) return "Dinlenme";
+      if (/(çalış|kod|proje|toplantı|ders|okuma|odak|iş|rapor|ingilizce|dil)/.test(lower)) return "Odak & İş";
+      if (/(uyku|dinlen|mola|kahve|şekerleme|relax|dizi|film|serbest)/.test(lower)) return "Dinlenme";
       return "Kişisel";
     }
 
@@ -874,27 +1024,9 @@
           const task = rangeMatch[3].trim();
           if (startH >= 0 && startH <= 23 && endH >= 0 && endH <= 23 && task) {
             const cat = detectCategory(task);
-            if (startH <= endH) {
-              for (let h = startH; h <= endH; h++) {
-                blocks[h].title = task;
-                blocks[h].category = cat;
-                blocks[h].completed = false;
-                updatedCount++;
-              }
-            } else {
-              for (let h = startH; h < 24; h++) {
-                blocks[h].title = task;
-                blocks[h].category = cat;
-                blocks[h].completed = false;
-                updatedCount++;
-              }
-              for (let h = 0; h <= endH; h++) {
-                blocks[h].title = task;
-                blocks[h].category = cat;
-                blocks[h].completed = false;
-                updatedCount++;
-              }
-            }
+            const count = startH <= endH ? endH - startH + 1 : (24 - startH) + (endH + 1);
+            applyRangeToArray(blocks, startH, endH, task, cat, true);
+            updatedCount += count;
           }
         } else if (singleMatch) {
           const h = parseInt(singleMatch[1], 10);
@@ -914,7 +1046,7 @@
         renderAll();
         statusEl.textContent = `${updatedCount} saatlik blok güncellendi.`;
       } else {
-        statusEl.textContent = "Saat bulunamadı. Örnek: 08:00 duş, 14:00-16:00 çalışma";
+        statusEl.textContent = "Saat bulunamadı. Örnek: 06:00-07:00 kahvaltı, 10:00-14:00 kitap okuma";
       }
     }
 
@@ -951,24 +1083,43 @@
       document.getElementById("nextBlockCategory").textContent = `Kategori: ${nextBlock.category}`;
     }
 
-    function updateWeeklySummaryBox() {
-      const avgEl = document.getElementById("avg7DaysValue");
-      const subEl = document.getElementById("avg7DaysSub");
+    function computePeriodStats(records) {
+      if (!records.length) return { avgRatio: 0, totalHours: 0, count: 0 };
+      const totalRatio = records.reduce((acc, r) => acc + (Number(r.ratio) || 0), 0);
+      const totalHours = records.reduce((acc, r) => acc + (Number(r.completedCount) || 0), 0);
+      return {
+        avgRatio: Math.round(totalRatio / records.length),
+        totalHours,
+        count: records.length
+      };
+    }
+
+    function updatePeriodAndSummary(now) {
+      const avg7El = document.getElementById("avg7DaysValue");
+      const sub7El = document.getElementById("avg7DaysSub");
+      const avg30El = document.getElementById("avg30DaysValue");
+      const sub30El = document.getElementById("avg30DaysSub");
+      const monthEl = document.getElementById("monthSummaryValue");
       const streakEl = document.getElementById("streakValue");
+      const summaryBox = document.getElementById("smartSummaryBox");
 
-      if (historyRecords.length === 0) {
-        avgEl.textContent = "%0";
-        subEl.textContent = "0 kayıt baz alındı";
-        streakEl.textContent = "0 gün";
-        return;
-      }
+      const last7 = historyRecords.slice(0, 7);
+      const last30 = historyRecords.slice(0, 30);
 
-      const lastSeven = historyRecords.slice(0, 7);
-      const sumRatio = lastSeven.reduce((acc, item) => acc + (Number(item.ratio) || 0), 0);
-      const avgRatio = Math.round(sumRatio / lastSeven.length);
+      const ymPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-`;
+      const monthRecords = historyRecords.filter((r) => r.dateKey.startsWith(ymPrefix));
 
-      avgEl.textContent = `%${avgRatio}`;
-      subEl.textContent = `Son ${lastSeven.length} arşiv günü`;
+      const s7 = computePeriodStats(last7);
+      const s30 = computePeriodStats(last30);
+      const sMonth = computePeriodStats(monthRecords);
+
+      avg7El.textContent = `%${s7.avgRatio}`;
+      sub7El.textContent = `${s7.count} gün • ${s7.totalHours} sa`;
+
+      avg30El.textContent = `%${s30.avgRatio}`;
+      sub30El.textContent = `${s30.count} gün • ${s30.totalHours} sa`;
+
+      monthEl.textContent = `%${sMonth.avgRatio}`;
 
       let streak = 0;
       for (const rec of historyRecords) {
@@ -978,14 +1129,89 @@
           break;
         }
       }
-      streakEl.textContent = `${streak} gün`;
+      streakEl.textContent = `${streak} gün seri • ${sMonth.count} kayıt`;
+
+      if (historyRecords.length === 0) {
+        summaryBox.innerHTML =
+          `<strong>Dönemsel Özet &amp; Öneri:</strong> 14:00–17:00 dizi bloğunun 1 saati 10:00–14:00 kitap okumaya kaydırıldı. Gün sonunda <strong>Günü Arşivle</strong> ile ilk kaydını alıp 7/30 günlük ve aylık takibi başlatabilirsin.`;
+      } else {
+        const catTotals = {};
+        CATEGORIES.forEach((c) => { catTotals[c] = 0; });
+        last30.forEach((rec) => {
+          if (Array.isArray(rec.blocks)) {
+            rec.blocks.forEach((b) => {
+              if (b.completed && catTotals[b.category] !== undefined) {
+                catTotals[b.category] += 1;
+              }
+            });
+          }
+        });
+        const topCat = Object.entries(catTotals).sort((a, b) => b[1] - a[1])[0];
+        const topCatText = topCat && topCat[1] > 0 ? `${topCat[0]} (${topCat[1]} sa)` : "Henüz tamamlanan blok yok";
+
+        let advice = "10:00–14:00 kitap bloğu ve 19:00 İngilizce bloğuyla zihinsel ritmi korumak iyi gider.";
+        if (s7.avgRatio >= 75) {
+          advice = "Son 7 günde ritmin çok güçlü. Serbest ve dinlenme bloklarını da koruyarak tempoyu sürdür.";
+        } else if (s7.avgRatio < 45) {
+          advice = "Son 7 günde hedef biraz yüksek gelmiş olabilir; günün en kritik 4-5 bloğunu önceliklendirerek başla.";
+        }
+
+        summaryBox.innerHTML =
+          `<strong>Dönemsel Özet:</strong> Son 7 gün <strong>%${s7.avgRatio}</strong>, son 30 gün <strong>%${s30.avgRatio}</strong>, bu ay <strong>${sMonth.totalHours} saat</strong> tamamlandı. En güçlü kategori: <strong>${escapeHtml(topCatText)}</strong>.<br>` +
+          `<span style="color:var(--muted);"><strong>Öneri:</strong> ${escapeHtml(advice)}</span>`;
+      }
+
+      renderMonthCalendar(now, ymPrefix);
+    }
+
+    function renderMonthCalendar(now, ymPrefix) {
+      const titleEl = document.getElementById("monthCalendarTitle");
+      const gridEl = document.getElementById("monthCalendarGrid");
+      const year = now.getFullYear();
+      const monthIndex = now.getMonth();
+      const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+      const todayKey = getTodayKey(now);
+
+      const monthName = now.toLocaleDateString("tr-TR", { month: "long", year: "numeric" });
+      titleEl.textContent = `${monthName} Takvimi`;
+
+      const mapByDate = new Map(historyRecords.map((r) => [r.dateKey, r]));
+      gridEl.innerHTML = "";
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${ymPrefix}${String(d).padStart(2, "0")}`;
+        const rec = mapByDate.get(key);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "month-day-btn";
+        if (key === todayKey) cls += " is-today";
+        if (rec) {
+          cls += rec.ratio >= 60 ? " high-score" : " has-data";
+        }
+        btn.className = cls;
+        btn.innerHTML = `<span>${d}</span><span>${rec ? `%${rec.ratio}` : "-"}</span>`;
+
+        btn.addEventListener("click", () => {
+          if (rec) {
+            openHistoryModal(key);
+          } else if (key === todayKey) {
+            document.getElementById("quickPlanStatus").textContent =
+              `Bugün (${key}) henüz arşivlenmedi. İstersen üstten 'Günü Arşivle' ile kaydedebilirsin.`;
+          } else {
+            document.getElementById("quickPlanStatus").textContent =
+              `${key} tarihi için kayıt bulunmuyor.`;
+          }
+        });
+
+        gridEl.appendChild(btn);
+      }
     }
 
     function renderHistorySection() {
       const listEl = document.getElementById("historyList");
       const countEl = document.getElementById("historyCountLabel");
       countEl.textContent = `${historyRecords.length} kayıt`;
-      updateWeeklySummaryBox();
+      updatePeriodAndSummary(new Date());
 
       if (historyRecords.length === 0) {
         listEl.innerHTML = `<div style="font-size:0.84rem;color:var(--muted);padding:8px 0;">Henüz arşivlenmiş gün yok.</div>`;
@@ -1078,6 +1304,7 @@
     }
 
     function renderAll() {
+      populateHourSelects();
       checkMidnightReset();
       const now = new Date();
       const currentHour = now.getHours();
@@ -1183,12 +1410,15 @@
     }
 
     function openEditModal(hour) {
+      populateHourSelects();
       const target = blocks.find((b) => b.hour === hour);
       if (!target) return;
       editingHour = hour;
       document.getElementById("modalTitle").textContent = `${formatHourRange(hour)} Bloğunu Düzenle`;
       document.getElementById("blockTitleInput").value = target.title;
       document.getElementById("blockCategoryInput").value = target.category;
+      document.getElementById("blockStartHourInput").value = String(hour);
+      document.getElementById("blockEndHourInput").value = String(hour);
       document.getElementById("editModal").classList.add("open");
     }
 
@@ -1203,6 +1433,50 @@
       renderHistorySection();
       document.getElementById("quickPlanStatus").textContent =
         `${todayKey} tarihli plan ve yapılanlar arşive kaydedildi.`;
+    });
+
+    document.getElementById("exportBackupBtn").addEventListener("click", () => {
+      const payload = {
+        version: "4.3",
+        exportedAt: new Date().toISOString(),
+        blocks,
+        historyRecords
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `gun-akisi-yedek-${getTodayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById("quickPlanStatus").textContent = "Yedek dosyası indirildi.";
+    });
+
+    document.getElementById("importBackupBtn").addEventListener("click", () => {
+      document.getElementById("backupFileInput").click();
+    });
+
+    document.getElementById("backupFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (Array.isArray(data.blocks) && data.blocks.length === 24) {
+          blocks = data.blocks;
+          saveBlocks();
+        }
+        if (Array.isArray(data.historyRecords)) {
+          historyRecords = data.historyRecords;
+          saveHistory();
+        }
+        renderAll();
+        document.getElementById("quickPlanStatus").textContent = "Yedek başarıyla geri yüklendi.";
+      } catch {
+        document.getElementById("quickPlanStatus").textContent = "Geçersiz yedek dosyası.";
+      } finally {
+        e.target.value = "";
+      }
     });
 
     document.getElementById("closeHistoryModalBtn").addEventListener("click", closeHistoryModal);
@@ -1222,6 +1496,7 @@
     });
 
     document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
+
     document.getElementById("saveEditBtn").addEventListener("click", () => {
       if (editingHour === null) return;
       const target = blocks.find((b) => b.hour === editingHour);
@@ -1233,6 +1508,19 @@
       saveBlocks();
       closeEditModal();
       renderAll();
+    });
+
+    document.getElementById("applyRangeEditBtn").addEventListener("click", () => {
+      const newTitle = document.getElementById("blockTitleInput").value.trim() || "Serbest zaman";
+      const newCategory = document.getElementById("blockCategoryInput").value;
+      const startH = parseInt(document.getElementById("blockStartHourInput").value, 10);
+      const endH = parseInt(document.getElementById("blockEndHourInput").value, 10);
+      applyRangeToArray(blocks, startH, endH, newTitle, newCategory, false);
+      saveBlocks();
+      closeEditModal();
+      renderAll();
+      document.getElementById("quickPlanStatus").textContent =
+        `${String(startH).padStart(2, "0")}:00 - ${String((endH + 1) % 24).padStart(2, "0")}:00 aralığı güncellendi.`;
     });
 
     document.getElementById("applyQuickPlanBtn").addEventListener("click", () => {
@@ -1271,6 +1559,7 @@
       blocks = createDefaultBlocks();
       saveBlocks();
       renderAll();
+      document.getElementById("quickPlanStatus").textContent = "Güncel 24 saatlik plan yüklendi.";
     });
 
     renderAll();
