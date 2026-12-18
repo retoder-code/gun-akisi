@@ -802,44 +802,128 @@
     }
 
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+    .app-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .header-right-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+
+    /* Farklı kart ve kategori renk temaları */
+    .theme-sleep {
+      background: linear-gradient(165deg, rgba(24, 23, 54, 0.96), rgba(13, 17, 32, 0.98)) !important;
+      border-color: rgba(139, 92, 246, 0.52) !important;
+      box-shadow: 0 0 28px rgba(124, 92, 255, 0.18);
+    }
+
+    .theme-personal {
+      background: linear-gradient(165deg, rgba(16, 42, 48, 0.95), rgba(11, 20, 32, 0.98)) !important;
+      border-color: rgba(34, 211, 238, 0.45) !important;
+      box-shadow: 0 0 26px rgba(34, 211, 238, 0.13);
+    }
+
+    .theme-health {
+      background: linear-gradient(165deg, rgba(14, 43, 33, 0.95), rgba(11, 22, 26, 0.98)) !important;
+      border-color: rgba(52, 211, 153, 0.46) !important;
+      box-shadow: 0 0 26px rgba(16, 185, 129, 0.14);
+    }
+
+    .theme-focus {
+      background: linear-gradient(165deg, rgba(20, 31, 58, 0.95), rgba(12, 18, 34, 0.98)) !important;
+      border-color: rgba(96, 165, 250, 0.46) !important;
+      box-shadow: 0 0 26px rgba(59, 130, 246, 0.14);
+    }
+
+    .theme-media {
+      background: linear-gradient(165deg, rgba(48, 22, 46, 0.95), rgba(20, 14, 30, 0.98)) !important;
+      border-color: rgba(244, 114, 182, 0.46) !important;
+      box-shadow: 0 0 26px rgba(236, 72, 153, 0.14);
+    }
+
+    .theme-free {
+      background: linear-gradient(165deg, rgba(44, 31, 18, 0.92), rgba(16, 18, 30, 0.98)) !important;
+      border-color: rgba(251, 191, 36, 0.42) !important;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.12);
+    }
+
+    .theme-prep {
+      background: linear-gradient(165deg, rgba(46, 24, 34, 0.94), rgba(17, 16, 30, 0.98)) !important;
+      border-color: rgba(251, 113, 133, 0.44) !important;
+      box-shadow: 0 0 24px rgba(244, 63, 94, 0.12);
+    }
+
+    .cat-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(15, 23, 42, 0.72);
+      color: #e2e8f0;
+    }
+
     .archive-row { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.82rem; display: flex; justify-content: space-between; gap: 8px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="app-header">
-      <div>
+      <div class="header-top-row">
         <div class="brand-row">
-          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-            <circle cx="13" cy="13" r="11.5" fill="url(#brandOrb)" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-            <defs>
-              <radialGradient id="brandOrb" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="65%" stop-color="#cbd5e1"/>
-                <stop offset="100%" stop-color="#64748b"/>
-              </radialGradient>
-            </defs>
+          <svg class="brand-clock" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <circle cx="13" cy="13" r="11" fill="rgba(124, 92, 255, 0.16)" stroke="#a78bfa" stroke-width="1.8"/>
+            <path d="M13 7.5V13L16.8 15.2" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="13" cy="13" r="1.5" fill="#38bdf8"/>
           </svg>
           <h1 class="app-title">Gün Akışı</h1>
         </div>
-        <div class="header-pills">
-          <span class="pill-date">
-            <span class="pill-date-dot"></span>
-            <span id="headerDateLabel">18 Aralık Cuma • 05:40:00</span>
-          </span>
+
+        <button class="btn-archive-top" id="quickArchiveTopBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="5" rx="1.5"/>
+            <path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/>
+            <path d="M10 13h4"/>
+          </svg>
+          <span>Günü Arşivle</span>
+        </button>
+      </div>
+
+      <div class="header-meta-bar">
+        <span class="pill-date">
+          <span class="pill-date-dot"></span>
+          <span id="headerDateLabel">18 Aralık Cuma • 05:45:00</span>
+        </span>
+        <div class="header-right-pills">
           <span class="pill-streak" id="headerStreakPill">🔥 0 Gün Seri</span>
           <span class="pill-summary" id="headerSummaryPill">Özet: %0</span>
         </div>
       </div>
-
-      <button class="btn-archive-top" id="quickArchiveTopBtn" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="5" rx="1.5"/>
-          <path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/>
-          <path d="M10 13h4"/>
-        </svg>
-        <span>Günü Arşivle</span>
-      </button>
     </header>
 
     <main class="screen active" id="screen-flow">
@@ -1643,6 +1727,8 @@
 
     cur = blocks[ch];
     nxt = blocks[nh];
+    applyCardTheme(document.querySelector(".now-card"), cur);
+    applyCardTheme(document.querySelector(".next-card"), nxt);
     curPct = getHourProgress(ch, now);
     remMin = Math.max(0, 59 - now.getMinutes());
 
@@ -1674,6 +1760,14 @@
     }
     evalWrap = byId("openNowEvalWrap");
     if (evalWrap) evalWrap.hidden = (ch !== EVAL_HOUR);
+    if (ch === EVAL_HOUR) {
+      var evalToday = getTodayKey(now);
+      var evalModalEl = byId("evalModal");
+      if (autoEvalShownForDate !== evalToday && (!evalModalEl || evalModalEl.className.indexOf("open") < 0)) {
+        autoEvalShownForDate = evalToday;
+        openEvalModal();
+      }
+    }
 
     nextStart = pad2(nh) + ":00";
     if (byId("nextBlockTime")) byId("nextBlockTime").textContent = formatHourRange(nxt.hour) + " (" + nextStart + "'te Başlıyor)";
@@ -1741,7 +1835,7 @@
       (function (b) {
         function makeCard(editable) {
           var div = document.createElement("div");
-          div.className = "hour-card" + (b.hour === ch ? " current" : "");
+          div.className = "hour-card " + getBlockThemeClass(b) + (b.hour === ch ? " current" : "");
           div.innerHTML =
             '<div class="hour-top"><button class="check-btn' +
             (b.completed ? " done" : "") +
@@ -2117,6 +2211,26 @@
         renderAll();
       };
     }
+  }
+
+  var autoEvalShownForDate = null;
+
+  function getBlockThemeClass(block) {
+    var t = String((block && block.title) || "").toLowerCase();
+    var c = String((block && block.category) || "").toLowerCase();
+    if (t.indexOf("uyku") >= 0 && t.indexOf("hazırlık") < 0) return "theme-sleep";
+    if (t.indexOf("hazırlık") >= 0) return "theme-prep";
+    if (t.indexOf("yürüyüş") >= 0 || c.indexOf("sağlık") >= 0) return "theme-health";
+    if (t.indexOf("kitap") >= 0 || t.indexOf("i̇ngilizce") >= 0 || t.indexOf("ingilizce") >= 0 || c.indexOf("odak") >= 0) return "theme-focus";
+    if (t.indexOf("dizi") >= 0 || t.indexOf("film") >= 0) return "theme-media";
+    if (t.indexOf("bakım") >= 0 || t.indexOf("kahvaltı") >= 0 || t.indexOf("değerlendirme") >= 0 || c.indexOf("kişisel") >= 0) return "theme-personal";
+    return "theme-free";
+  }
+
+  function applyCardTheme(el, block) {
+    if (!el) return;
+    el.classList.remove("theme-sleep", "theme-personal", "theme-health", "theme-focus", "theme-media", "theme-free", "theme-prep");
+    el.classList.add(getBlockThemeClass(block));
   }
 
   function startApp() {
