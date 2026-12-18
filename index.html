@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Gün Akışı" />
   <meta name="theme-color" content="#14161b" />
-  <title>24 Saatlik Gün Akışı v4.3</title>
+  <title>24 Saatlik Gün Akışı v5.0</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -19,16 +19,18 @@
   />
   <style>
     :root {
-      --bg: #f4f5f8;
+      --bg: #f3f5f9;
       --card: #ffffff;
-      --text: #14161b;
-      --muted: #666c7a;
-      --border: #e5e8ef;
+      --text: #12151c;
+      --muted: #646b7a;
+      --border: #e4e8f0;
       --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.12);
+      --accent-soft: rgba(37, 99, 235, 0.11);
       --success: #16a34a;
       --success-soft: rgba(22, 163, 74, 0.12);
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     }
 
     * {
@@ -41,135 +43,111 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 64px;
+      padding-bottom: 92px;
     }
 
     .container {
-      max-width: 740px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: calc(16px + env(safe-area-inset-top)) 16px 28px;
+      padding: calc(18px + env(safe-area-inset-top)) 16px 24px;
     }
 
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .top-bar h1 {
       margin: 0;
       font-size: 1.35rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.02em;
     }
 
     .top-bar p {
-      margin: 2px 0 0;
-      font-size: 0.85rem;
+      margin: 3px 0 0;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+    .screen {
+      display: none;
+      animation: fadeIn 0.18s ease;
     }
 
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
+    .screen.active {
+      display: block;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .btn-soft {
-      background: var(--accent-soft);
-      border-color: rgba(37, 99, 235, 0.28);
-      color: var(--accent);
-    }
-
-    .btn-danger {
-      background: #fef2f2;
-      border-color: #fecaca;
-      color: #dc2626;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
+      border-radius: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
       margin-bottom: 14px;
     }
 
-    .focus-header {
+    .focus-card {
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: #f8f9fc;
+      margin-bottom: 12px;
+    }
+
+    .focus-card.now {
+      background: var(--accent-soft);
+      border-color: rgba(37, 99, 235, 0.32);
+    }
+
+    .focus-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .focus-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .focus-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    @media (min-width: 600px) {
-      .focus-grid {
-        grid-template-columns: 1.25fr 1fr;
-      }
-    }
-
-    .focus-box {
-      border-radius: 14px;
-      padding: 14px;
-      border: 1px solid var(--border);
-      background: #f8f9fc;
-    }
-
-    .focus-box.now {
-      background: var(--accent-soft);
-      border-color: rgba(37, 99, 235, 0.35);
     }
 
     .focus-tag {
       font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
+      font-weight: 800;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--accent);
     }
 
-    .focus-box.next .focus-tag {
+    .focus-card.next .focus-tag {
       color: var(--muted);
     }
 
-    .focus-time {
-      font-size: 0.8rem;
+    .focus-left-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--muted);
-      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .focus-time {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
       font-variant-numeric: tabular-nums;
     }
 
     .focus-title {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 700;
       margin-top: 4px;
     }
@@ -178,13 +156,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 10px;
+      margin-top: 12px;
     }
 
     .focus-pct {
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 800;
       color: var(--accent);
       font-variant-numeric: tabular-nums;
     }
@@ -193,8 +171,8 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 10px;
       margin-bottom: 10px;
-      gap: 8px;
     }
 
     .dashboard-title {
@@ -203,7 +181,7 @@
     }
 
     .percent-badge {
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--success);
       font-variant-numeric: tabular-nums;
@@ -211,7 +189,7 @@
 
     .progress-track {
       width: 100%;
-      height: 10px;
+      height: 11px;
       background: #e9ecf3;
       border-radius: 999px;
       overflow: hidden;
@@ -228,18 +206,157 @@
       background: var(--success);
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .mini-stats {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      flex-wrap: wrap;
+    }
+
+    .toggle-cards-btn {
+      width: 100%;
+      border: 1px dashed rgba(37, 99, 235, 0.38);
+      background: var(--card);
+      color: var(--accent);
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .hour-list {
+      display: none;
+      flex-direction: column;
       gap: 10px;
-      margin-top: 14px;
+    }
+
+    .hour-list.open {
+      display: flex;
+    }
+
+    .hour-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .hour-card.current {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .hour-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .check-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #cbd2e1;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .check-btn.done {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .hour-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hour-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      flex-wrap: wrap;
+    }
+
+    .pill-now {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .pill-next {
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 700;
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .pill-cat {
+      background: #f1f3f8;
+      color: var(--text);
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .hour-title {
+      margin: 4px 0 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .hour-title.done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .hour-progress-track {
+      width: 100%;
+      height: 6px;
+      background: #eef1f6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .hour-progress-fill {
+      height: 100%;
+      background: #64748b;
+      border-radius: 999px;
+    }
+
+    .hour-card.current .hour-progress-fill {
+      background: var(--accent);
     }
 
     .period-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     @media (max-width: 520px) {
@@ -252,17 +369,17 @@
       background: #f8f9fc;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 12px;
     }
 
     .stat-label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
     .stat-value {
-      font-size: 1.1rem;
-      font-weight: 700;
+      font-size: 1.15rem;
+      font-weight: 800;
       margin-top: 4px;
       font-variant-numeric: tabular-nums;
     }
@@ -273,13 +390,13 @@
       margin-top: 2px;
     }
 
-    .summary-box {
+    .insight-box {
       margin-top: 12px;
       padding: 12px 14px;
       border-radius: 14px;
-      background: #f8f9fc;
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
+      background: var(--warn-soft);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      font-size: 0.83rem;
       line-height: 1.45;
     }
 
@@ -322,46 +439,6 @@
       outline: 2px solid var(--accent);
     }
 
-    .category-item {
-      margin-top: 12px;
-    }
-
-    .category-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      margin-bottom: 6px;
-    }
-
-    .category-meta {
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .quick-plan-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .quick-plan-input {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-size: 0.92rem;
-      background: #fff;
-      color: var(--text);
-    }
-
-    .status-msg {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      color: var(--accent);
-      min-height: 18px;
-    }
-
     .history-list {
       display: flex;
       flex-direction: column;
@@ -381,165 +458,98 @@
       flex-wrap: wrap;
     }
 
-    .history-date {
-      font-size: 0.92rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .history-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .section-heading {
-      font-size: 1rem;
-      font-weight: 700;
-      margin: 18px 0 10px;
+    .btn-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 8px;
-    }
-
-    .hour-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .hour-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 20px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .hour-card.current {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .hour-card.highlight-jump {
-      transform: scale(1.015);
-      box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.24), var(--shadow);
-    }
-
-    .hour-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .check-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 2px solid #cbd2e1;
-      background: transparent;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      margin-top: 2px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .check-btn.done {
-      background: var(--success);
-      border-color: var(--success);
-    }
-
-    .hour-main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .hour-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
       flex-wrap: wrap;
     }
 
-    .pill-now {
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.68rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    .pill-next {
-      background: #eef2ff;
-      color: #3730a3;
-      font-weight: 700;
-      font-size: 0.68rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    .pill-cat {
-      background: #f1f3f8;
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
       color: var(--text);
-      font-size: 0.7rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    .hour-title {
-      margin: 4px 0 0;
-      font-size: 0.98rem;
-      font-weight: 600;
-      word-break: break-word;
-    }
-
-    .hour-title.done {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .edit-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.8rem;
+      padding: 9px 13px;
+      border-radius: 11px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 4px 6px;
     }
 
-    .hour-progress-wrap {
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: rgba(37, 99, 235, 0.28);
+      color: var(--accent);
+    }
+
+    .btn-danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #dc2626;
+    }
+
+    .quick-plan-row {
+      display: flex;
+      gap: 8px;
       margin-top: 10px;
     }
 
-    .hour-progress-track {
-      width: 100%;
-      height: 6px;
-      background: #eef1f6;
-      border-radius: 999px;
-      overflow: hidden;
+    .quick-plan-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
     }
 
-    .hour-progress-fill {
-      height: 100%;
-      background: #64748b;
-      border-radius: 999px;
-      transition: width 0.3s ease;
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      min-height: 18px;
     }
 
-    .hour-card.current .hour-progress-fill {
-      background: var(--accent);
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+
+    .bottom-nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .modal-backdrop {
@@ -550,7 +560,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
 
     .modal-backdrop.open {
@@ -568,11 +578,6 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
     }
 
-    .modal h3 {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-    }
-
     .field {
       margin-bottom: 12px;
     }
@@ -585,7 +590,7 @@
 
     .field label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       margin-bottom: 6px;
     }
@@ -596,7 +601,7 @@
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       background: #fff;
       color: var(--text);
     }
@@ -612,7 +617,7 @@
     .archive-row {
       padding: 8px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       display: flex;
       justify-content: space-between;
       gap: 8px;
@@ -627,154 +632,166 @@
   <div class="container">
     <div class="top-bar">
       <div>
-        <h1>24 Saatlik Gün Akışı</h1>
+        <h1>Gün Akışı</h1>
         <p id="liveClock">Yükleniyor...</p>
       </div>
-      <div class="btn-row">
-        <button class="btn btn-soft" id="archiveTodayBtn" type="button">Günü Arşivle</button>
-        <button class="btn" id="exportBackupBtn" type="button">Yedek Al</button>
-        <button class="btn" id="importBackupBtn" type="button">Yedek Yükle</button>
-        <button class="btn" id="clearChecksBtn" type="button">Tikleri Temizle</button>
-        <button class="btn" id="copySummaryBtn" type="button">Özeti Kopyala</button>
-        <button class="btn" id="resetBtn" type="button">Planı Sıfırla</button>
-      </div>
-      <input id="backupFileInput" type="file" accept="application/json,.json" style="display:none;" />
+      <button class="btn btn-soft" id="quickArchiveTopBtn" type="button">Günü Arşivle</button>
     </div>
 
-    <section class="card" aria-label="Şu An ve Sıradaki Blok">
-      <div class="focus-header">
-        <div class="dashboard-title">Canlı Odak</div>
-        <button class="btn btn-soft" id="jumpToNowBtn" type="button" style="padding: 6px 11px; font-size: 0.78rem;">
-          Şimdiye Git
-        </button>
-      </div>
-
-      <div class="focus-grid">
-        <div class="focus-box now">
-          <div class="focus-tag">Şu An Yapılacak</div>
+    <!-- 1. EKRAN: SADE ANA AKIŞ -->
+    <main class="screen active" id="screen-flow" aria-label="Ana Akış Ekranı">
+      <section class="card">
+        <div class="focus-card now">
+          <div class="focus-top">
+            <span class="focus-tag">Şu An Yapılan</span>
+            <span class="focus-left-badge" id="nowRemainingMin">-- dk kaldı</span>
+          </div>
           <div class="focus-time" id="nowBlockTime">--:-- - --:--</div>
           <div class="focus-title" id="nowBlockTitle">Yükleniyor...</div>
           <div class="focus-actions">
-            <button class="btn btn-primary" id="toggleNowDoneBtn" type="button" style="padding: 6px 12px; font-size: 0.8rem;">
-              Tamamlandı Yap
-            </button>
+            <button class="btn btn-primary" id="toggleNowDoneBtn" type="button">Tamamlandı Yap</button>
             <span class="focus-pct" id="nowBlockProgressLabel">%0</span>
           </div>
-          <div class="progress-track" style="margin-top: 8px; height: 7px;">
+          <div class="progress-track" style="margin-top: 10px; height: 7px;">
             <div class="progress-fill" id="nowBlockProgressBar" style="width: 0%"></div>
           </div>
         </div>
 
-        <div class="focus-box next">
-          <div class="focus-tag">Sıradaki Blok</div>
+        <div class="focus-card next">
+          <div class="focus-top">
+            <span class="focus-tag">Sıradaki Blok</span>
+            <span class="focus-left-badge" id="nextBlockCategory">Kategori: -</span>
+          </div>
           <div class="focus-time" id="nextBlockTime">--:-- - --:--</div>
           <div class="focus-title" id="nextBlockTitle">Yükleniyor...</div>
-          <div class="focus-time" id="nextBlockCategory" style="margin-top: 8px;">Kategori: -</div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="card" aria-label="Günün Tamamlanan Progress ve Dashboard">
-      <div class="dashboard-header">
-        <div class="dashboard-title">Günün Tamamlanan Progress’i</div>
-        <div class="percent-badge" id="completionPercent">0%</div>
-      </div>
-
-      <div class="progress-track">
-        <div class="progress-fill done-bar" id="overallProgress" style="width: 0%"></div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-label">Tamamlanan</div>
-          <div class="stat-value" id="completedStat">0/24</div>
-          <div class="stat-sub" id="completedMinutesStat">0 dk</div>
+      <section class="card">
+        <div class="dashboard-header">
+          <div class="dashboard-title">Günün Tamamlanan Progress’i</div>
+          <div class="percent-badge" id="completionPercent">0%</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Kalan Saat</div>
-          <div class="stat-value" id="remainingHoursStat">24</div>
-          <div class="stat-sub">Bugün kalan blok</div>
+        <div class="progress-track">
+          <div class="progress-fill done-bar" id="overallProgress" style="width: 0%"></div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Geçmiş / Eksik</div>
-          <div class="stat-value" id="missedStat">0</div>
-          <div class="stat-sub">Tamamlanmamış</div>
+        <div class="mini-stats">
+          <span id="completedStat">0/24 saat</span>
+          <span id="completedMinutesStat">0 dk</span>
+          <span id="remainingHoursStat">24 sa kaldı</span>
         </div>
-      </div>
+      </section>
 
-      <div id="categoryBreakdown" style="margin-top: 16px;"></div>
-    </section>
+      <button class="toggle-cards-btn" id="toggleHourCardsBtn" type="button">
+        Saat Kartları Göster (24 Saat)
+      </button>
 
-    <section class="card" aria-label="Hızlı Plan Ekleme">
-      <div style="font-size:0.92rem;font-weight:700;">Planı Güncelle / Hızlı Yerleştir</div>
-      <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
-        Örnek: <code>06:00-07:00 kahvaltı, 10:00-14:00 kitap okuma, 19:00-20:00 ingilizce</code>
-      </div>
-      <div class="quick-plan-row">
-        <input
-          id="quickPlanInput"
-          class="quick-plan-input"
-          type="text"
-          placeholder="Saat ve aktivite yaz (virgülle ayır)..."
-        />
-        <button class="btn btn-primary" id="applyQuickPlanBtn" type="button">Yerleştir</button>
-      </div>
-      <div class="status-msg" id="quickPlanStatus"></div>
-    </section>
+      <section class="hour-list" id="hourList" aria-label="24 Saatlik Kartlar"></section>
+    </main>
 
-    <section class="card" aria-label="7 Günlük, 30 Günlük ve Aylık Takip">
-      <div class="dashboard-header" style="margin-bottom: 4px;">
-        <div class="dashboard-title">7 Günlük • 30 Günlük • Aylık Takip &amp; Özet</div>
-        <span style="font-size:0.78rem;color:var(--muted);" id="historyCountLabel">0 kayıt</span>
-      </div>
-      <div style="font-size:0.78rem;color:var(--muted);">
-        Gün değiştiğinde önceki gün otomatik arşivlenir; <strong>Günü Arşivle</strong> ile istediğin an kayıt alabilir ve <strong>Yedek Al</strong> ile dışa aktarabilirsin.
-      </div>
-
-      <div class="period-grid">
-        <div class="stat-box">
-          <div class="stat-label">Son 7 Gün</div>
-          <div class="stat-value" id="avg7DaysValue">%0</div>
-          <div class="stat-sub" id="avg7DaysSub">0 kayıt • 0 sa</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Son 30 Gün</div>
-          <div class="stat-value" id="avg30DaysValue">%0</div>
-          <div class="stat-sub" id="avg30DaysSub">0 kayıt • 0 sa</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Bu Ay &amp; Seri</div>
-          <div class="stat-value" id="monthSummaryValue">%0</div>
-          <div class="stat-sub" id="streakValue">0 gün seri</div>
-        </div>
-      </div>
-
-      <div class="summary-box" id="smartSummaryBox">
-        <strong>Dönemsel Özet &amp; Öneri:</strong> Henüz arşiv kaydı yok. Bugün <strong>Günü Arşivle</strong>'ye basarak ilk kaydını oluşturabilir; 7, 30 ve aylık ortalamalarını buradan takip edebilirsin.
-      </div>
-
-      <div style="margin-top: 14px;">
+    <!-- 2. EKRAN: TAKİP VE ÖZET -->
+    <section class="screen" id="screen-stats" aria-label="Takip ve Özet Ekranı">
+      <div class="card">
         <div class="dashboard-header" style="margin-bottom: 4px;">
-          <div style="font-size:0.88rem;font-weight:700;" id="monthCalendarTitle">Aylık Takvim</div>
+          <div class="dashboard-title">7 Günlük • 30 Günlük • Aylık Takip</div>
+          <span style="font-size:0.78rem;color:var(--muted);" id="historyCountLabel">0 kayıt</span>
+        </div>
+        <div style="font-size:0.8rem;color:var(--muted);">
+          Arşivlenen günlere göre dönemsel performansın ve ritim özetin.
+        </div>
+
+        <div class="period-grid">
+          <div class="stat-box">
+            <div class="stat-label">Son 7 Gün</div>
+            <div class="stat-value" id="avg7DaysValue">%0</div>
+            <div class="stat-sub" id="avg7DaysSub">0 gün • 0 sa</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Son 30 Gün</div>
+            <div class="stat-value" id="avg30DaysValue">%0</div>
+            <div class="stat-sub" id="avg30DaysSub">0 gün • 0 sa</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Bu Ay &amp; Seri</div>
+            <div class="stat-value" id="monthSummaryValue">%0</div>
+            <div class="stat-sub" id="streakValue">0 gün seri</div>
+          </div>
+        </div>
+
+        <div class="insight-box" id="smartSummaryBox">
+          <strong>Özet &amp; Öneri:</strong> Henüz arşiv kaydı yok. Bugünü arşivledikçe 7/30 günlük ortalaman ve en güçlü/aksayan blokların burada görünecek.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="dashboard-header" style="margin-bottom: 4px;">
+          <div class="dashboard-title" id="monthCalendarTitle">Aylık Takvim</div>
           <span style="font-size:0.74rem;color:var(--muted);">Güne dokunup detayı gör</span>
         </div>
         <div class="month-grid" id="monthCalendarGrid"></div>
       </div>
 
-      <div class="history-list" id="historyList"></div>
+      <div class="card">
+        <div class="dashboard-title" style="margin-bottom: 4px;">Arşiv Kayıtları</div>
+        <div class="history-list" id="historyList"></div>
+      </div>
     </section>
 
-    <div class="section-heading">
-      <span>Tüm Günün Planı (24 Saat)</span>
-      <span style="font-size: 0.78rem; color: var(--muted); font-weight: 500;">Düzenle ile saat aralığını da değiştirebilirsin</span>
-    </div>
+    <!-- 3. EKRAN: PLAN VE AYARLAR -->
+    <section class="screen" id="screen-settings" aria-label="Plan ve Ayarlar Ekranı">
+      <div class="card">
+        <div class="dashboard-title">Hızlı Plan Yerleştir</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">
+          Örnek: <code>06:00-07:00 kahvaltı, 10:00-14:00 kitap okuma, 19:00-20:00 ingilizce</code>
+        </div>
+        <div class="quick-plan-row">
+          <input
+            id="quickPlanInput"
+            class="quick-plan-input"
+            type="text"
+            placeholder="Saat ve aktivite yaz (virgülle ayır)..."
+          />
+          <button class="btn btn-primary" id="applyQuickPlanBtn" type="button">Yerleştir</button>
+        </div>
+      </div>
 
-    <section class="hour-list" id="hourList" aria-label="24 Saatlik Progress Bar Listesi"></section>
+      <div class="card">
+        <div class="dashboard-title" style="margin-bottom: 10px;">Yedekleme ve Gün İşlemleri</div>
+        <div class="btn-row">
+          <button class="btn btn-soft" id="archiveTodayBtn" type="button">Günü Arşivle</button>
+          <button class="btn" id="exportBackupBtn" type="button">Yedek Al (JSON)</button>
+          <button class="btn" id="importBackupBtn" type="button">Yedek Yükle</button>
+          <button class="btn" id="clearChecksBtn" type="button">Tikleri Temizle</button>
+          <button class="btn" id="copySummaryBtn" type="button">Özeti Kopyala</button>
+          <button class="btn btn-danger" id="resetBtn" type="button">Varsayılan Plana Dön</button>
+        </div>
+        <input id="backupFileInput" type="file" accept="application/json,.json" style="display:none;" />
+        <div class="status-msg" id="statusMessage"></div>
+      </div>
+
+      <div class="card">
+        <div class="dashboard-title" style="margin-bottom: 4px;">Tüm Saatleri Düzenle</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">
+          İstediğin saat bloğuna basarak başlığı, kategoriyi veya saat aralığını değiştirebilirsin.
+        </div>
+        <div class="hour-list open" id="editableHourList"></div>
+      </div>
+    </section>
   </div>
 
+  <!-- ALT GEZİNME ÇUBUĞU -->
+  <nav class="bottom-nav" aria-label="Ana Gezinme">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-target="screen-flow" type="button">Akış</button>
+      <button class="nav-btn" data-target="screen-stats" type="button">Takip</button>
+      <button class="nav-btn" data-target="screen-settings" type="button">Ayarlar</button>
+    </div>
+  </nav>
+
+  <!-- SAAT BLOĞU / ARALIK DÜZENLEME MODALI -->
   <div class="modal-backdrop" id="editModal">
     <div class="modal">
-      <h3 id="modalTitle">Saat Bloğunu Düzenle</h3>
+      <h3 id="modalTitle" style="margin:0 0 12px;font-size:1.05rem;">Saat Bloğunu Düzenle</h3>
       <div class="field">
         <label for="blockTitleInput">Aktivite / Plan</label>
         <input id="blockTitleInput" type="text" placeholder="Örn: Kitap okuma, Yürüyüş, İngilizce" />
@@ -798,9 +815,6 @@
           <select id="blockEndHourInput"></select>
         </div>
       </div>
-      <div style="font-size:0.74rem;color:var(--muted);margin-top:6px;">
-        İstersen sadece bu saati kaydet veya seçtiğin saat aralığının tamamına uygula.
-      </div>
       <div class="modal-actions">
         <button class="btn" id="cancelEditBtn" type="button">İptal</button>
         <button class="btn btn-soft" id="applyRangeEditBtn" type="button">Aralığa Uygula</button>
@@ -809,9 +823,10 @@
     </div>
   </div>
 
+  <!-- ARŞİV DETAY MODALI -->
   <div class="modal-backdrop" id="historyModal">
     <div class="modal">
-      <h3 id="historyModalTitle">Arşiv Detayı</h3>
+      <h3 id="historyModalTitle" style="margin:0 0 8px;font-size:1.05rem;">Arşiv Detayı</h3>
       <p id="historyModalSummary" style="font-size:0.84rem;color:var(--muted);margin-top:0;"></p>
       <div id="historyModalRows"></div>
       <div class="modal-actions">
@@ -822,9 +837,9 @@
   </div>
 
   <script>
-    const BLOCKS_STORAGE_KEY = "day_flow_24h_blocks_v43";
-    const DATE_STORAGE_KEY = "day_flow_24h_last_date_v43";
-    const HISTORY_STORAGE_KEY = "day_flow_24h_history_v43";
+    const BLOCKS_STORAGE_KEY = "day_flow_24h_blocks_v50";
+    const DATE_STORAGE_KEY = "day_flow_24h_last_date_v50";
+    const HISTORY_STORAGE_KEY = "day_flow_24h_history_v50";
     const CATEGORIES = ["Kişisel", "Sağlık & Yürüyüş", "Odak & İş", "Dinlenme"];
 
     const CUSTOM_PLAN_RANGES = [
@@ -839,6 +854,15 @@
       { start: 20, end: 20, title: "Günü değerlendirme", category: "Kişisel" },
       { start: 21, end: 21, title: "Uykuya hazırlık", category: "Dinlenme" }
     ];
+
+    let showHourCards = false;
+    let editingHour = null;
+    let inspectingDateKey = null;
+
+    function setStatus(msg) {
+      const el = document.getElementById("statusMessage");
+      if (el) el.textContent = msg;
+    }
 
     function getTodayKey(date = new Date()) {
       const y = date.getFullYear();
@@ -868,7 +892,6 @@
           completed: resetCompleted ? false : Boolean(targetArray[h]?.completed)
         };
       };
-
       if (startH <= endH) {
         for (let h = startH; h <= endH; h++) applyHour(h);
       } else {
@@ -884,11 +907,9 @@
         category: "Dinlenme",
         completed: false
       }));
-
       CUSTOM_PLAN_RANGES.forEach((item) => {
         applyRangeToArray(base, item.start, item.end, item.title, item.category, true);
       });
-
       return base;
     }
 
@@ -897,8 +918,7 @@
         const raw = localStorage.getItem(BLOCKS_STORAGE_KEY);
         if (!raw) return createDefaultBlocks();
         const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed) || parsed.length !== 24) return createDefaultBlocks();
-        return parsed;
+        return Array.isArray(parsed) && parsed.length === 24 ? parsed : createDefaultBlocks();
       } catch {
         return createDefaultBlocks();
       }
@@ -917,20 +937,6 @@
 
     let blocks = loadBlocks();
     let historyRecords = loadHistory();
-    let editingHour = null;
-    let inspectingDateKey = null;
-
-    function populateHourSelects() {
-      const startSel = document.getElementById("blockStartHourInput");
-      const endSel = document.getElementById("blockEndHourInput");
-      if (!startSel || !endSel || startSel.options.length === 24) return;
-
-      for (let h = 0; h < 24; h++) {
-        const label = `${String(h).padStart(2, "0")}:00`;
-        startSel.add(new Option(label, h));
-        endSel.add(new Option(`${label} (${String((h + 1) % 24).padStart(2, "0")}:00 sonu)`, h));
-      }
-    }
 
     function saveBlocks() {
       try {
@@ -945,26 +951,19 @@
       } catch {}
     }
 
-    function buildSnapshot(dateKey, sourceBlocks) {
+    function upsertHistoryRecord(dateKey, sourceBlocks) {
       const completedCount = sourceBlocks.filter((b) => b.completed).length;
       const ratio = Math.round((completedCount / 24) * 100);
-      return {
+      const snapshot = {
         dateKey,
         savedAt: new Date().toISOString(),
         completedCount,
         ratio,
         blocks: sourceBlocks.map((b) => ({ ...b }))
       };
-    }
-
-    function upsertHistoryRecord(dateKey, sourceBlocks) {
-      const snapshot = buildSnapshot(dateKey, sourceBlocks);
-      const existingIndex = historyRecords.findIndex((r) => r.dateKey === dateKey);
-      if (existingIndex >= 0) {
-        historyRecords[existingIndex] = snapshot;
-      } else {
-        historyRecords.unshift(snapshot);
-      }
+      const idx = historyRecords.findIndex((r) => r.dateKey === dateKey);
+      if (idx >= 0) historyRecords[idx] = snapshot;
+      else historyRecords.unshift(snapshot);
       historyRecords.sort((a, b) => b.dateKey.localeCompare(a.dateKey));
       saveHistory();
       return snapshot;
@@ -978,8 +977,6 @@
           upsertHistoryRecord(savedDate, blocks);
           blocks = blocks.map((b) => ({ ...b, completed: false }));
           saveBlocks();
-          document.getElementById("quickPlanStatus").textContent =
-            `${savedDate} günü arşive kaydedildi; yeni gün için tikler sıfırlandı.`;
         } else if (!savedDate) {
           localStorage.setItem(DATE_STORAGE_KEY, todayKey);
         }
@@ -994,11 +991,9 @@
 
     function getHourProgress(hour, now) {
       const currentHour = now.getHours();
-      const currentMinute = now.getMinutes();
-      const currentSecond = now.getSeconds();
       if (hour < currentHour) return 100;
       if (hour > currentHour) return 0;
-      const exactMinutes = currentMinute + currentSecond / 60;
+      const exactMinutes = now.getMinutes() + now.getSeconds() / 60;
       return Math.min(100, Math.max(0, (exactMinutes / 60) * 100));
     }
 
@@ -1040,373 +1035,24 @@
         }
       });
 
-      const statusEl = document.getElementById("quickPlanStatus");
       if (updatedCount > 0) {
         saveBlocks();
         renderAll();
-        statusEl.textContent = `${updatedCount} saatlik blok güncellendi.`;
+        setStatus(`${updatedCount} saatlik blok güncellendi.`);
       } else {
-        statusEl.textContent = "Saat bulunamadı. Örnek: 06:00-07:00 kahvaltı, 10:00-14:00 kitap okuma";
+        setStatus("Saat bulunamadı. Örnek: 10:00-14:00 kitap okuma, 19:00-20:00 ingilizce");
       }
     }
 
-    function jumpToCurrentHourBlock() {
-      const currentHour = new Date().getHours();
-      const targetCard = document.getElementById(`hour-card-${currentHour}`);
-      if (!targetCard) return;
-
-      targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
-      targetCard.classList.remove("highlight-jump");
-      void targetCard.offsetWidth;
-      targetCard.classList.add("highlight-jump");
-      setTimeout(() => {
-        targetCard.classList.remove("highlight-jump");
-      }, 1200);
-    }
-
-    function renderFocusSection(now, currentHour) {
-      const currentBlock = blocks[currentHour];
-      const nextBlock = blocks[(currentHour + 1) % 24];
-      const nowProgress = getHourProgress(currentHour, now);
-
-      document.getElementById("nowBlockTime").textContent = `${formatHourRange(currentBlock.hour)} • ${currentBlock.category}`;
-      document.getElementById("nowBlockTitle").textContent = currentBlock.title;
-      document.getElementById("nowBlockProgressLabel").textContent = `%${Math.round(nowProgress)}`;
-      document.getElementById("nowBlockProgressBar").style.width = `${nowProgress.toFixed(1)}%`;
-
-      const toggleBtn = document.getElementById("toggleNowDoneBtn");
-      toggleBtn.textContent = currentBlock.completed ? "Tamamlandı ✓" : "Tamamlandı Yap";
-
-      document.getElementById("nextBlockTime").textContent =
-        currentHour === 23 ? `${formatHourRange(nextBlock.hour)} (Yarın)` : formatHourRange(nextBlock.hour);
-      document.getElementById("nextBlockTitle").textContent = nextBlock.title;
-      document.getElementById("nextBlockCategory").textContent = `Kategori: ${nextBlock.category}`;
-    }
-
-    function computePeriodStats(records) {
-      if (!records.length) return { avgRatio: 0, totalHours: 0, count: 0 };
-      const totalRatio = records.reduce((acc, r) => acc + (Number(r.ratio) || 0), 0);
-      const totalHours = records.reduce((acc, r) => acc + (Number(r.completedCount) || 0), 0);
-      return {
-        avgRatio: Math.round(totalRatio / records.length),
-        totalHours,
-        count: records.length
-      };
-    }
-
-    function updatePeriodAndSummary(now) {
-      const avg7El = document.getElementById("avg7DaysValue");
-      const sub7El = document.getElementById("avg7DaysSub");
-      const avg30El = document.getElementById("avg30DaysValue");
-      const sub30El = document.getElementById("avg30DaysSub");
-      const monthEl = document.getElementById("monthSummaryValue");
-      const streakEl = document.getElementById("streakValue");
-      const summaryBox = document.getElementById("smartSummaryBox");
-
-      const last7 = historyRecords.slice(0, 7);
-      const last30 = historyRecords.slice(0, 30);
-
-      const ymPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-`;
-      const monthRecords = historyRecords.filter((r) => r.dateKey.startsWith(ymPrefix));
-
-      const s7 = computePeriodStats(last7);
-      const s30 = computePeriodStats(last30);
-      const sMonth = computePeriodStats(monthRecords);
-
-      avg7El.textContent = `%${s7.avgRatio}`;
-      sub7El.textContent = `${s7.count} gün • ${s7.totalHours} sa`;
-
-      avg30El.textContent = `%${s30.avgRatio}`;
-      sub30El.textContent = `${s30.count} gün • ${s30.totalHours} sa`;
-
-      monthEl.textContent = `%${sMonth.avgRatio}`;
-
-      let streak = 0;
-      for (const rec of historyRecords) {
-        if ((Number(rec.ratio) || 0) >= 50) {
-          streak++;
-        } else {
-          break;
-        }
+    function populateHourSelects() {
+      const startSel = document.getElementById("blockStartHourInput");
+      const endSel = document.getElementById("blockEndHourInput");
+      if (!startSel || !endSel || startSel.options.length === 24) return;
+      for (let h = 0; h < 24; h++) {
+        const label = `${String(h).padStart(2, "0")}:00`;
+        startSel.add(new Option(label, h));
+        endSel.add(new Option(`${label} (${String((h + 1) % 24).padStart(2, "0")}:00 sonu)`, h));
       }
-      streakEl.textContent = `${streak} gün seri • ${sMonth.count} kayıt`;
-
-      if (historyRecords.length === 0) {
-        summaryBox.innerHTML =
-          `<strong>Dönemsel Özet &amp; Öneri:</strong> 14:00–17:00 dizi bloğunun 1 saati 10:00–14:00 kitap okumaya kaydırıldı. Gün sonunda <strong>Günü Arşivle</strong> ile ilk kaydını alıp 7/30 günlük ve aylık takibi başlatabilirsin.`;
-      } else {
-        const catTotals = {};
-        CATEGORIES.forEach((c) => { catTotals[c] = 0; });
-        last30.forEach((rec) => {
-          if (Array.isArray(rec.blocks)) {
-            rec.blocks.forEach((b) => {
-              if (b.completed && catTotals[b.category] !== undefined) {
-                catTotals[b.category] += 1;
-              }
-            });
-          }
-        });
-        const topCat = Object.entries(catTotals).sort((a, b) => b[1] - a[1])[0];
-        const topCatText = topCat && topCat[1] > 0 ? `${topCat[0]} (${topCat[1]} sa)` : "Henüz tamamlanan blok yok";
-
-        let advice = "10:00–14:00 kitap bloğu ve 19:00 İngilizce bloğuyla zihinsel ritmi korumak iyi gider.";
-        if (s7.avgRatio >= 75) {
-          advice = "Son 7 günde ritmin çok güçlü. Serbest ve dinlenme bloklarını da koruyarak tempoyu sürdür.";
-        } else if (s7.avgRatio < 45) {
-          advice = "Son 7 günde hedef biraz yüksek gelmiş olabilir; günün en kritik 4-5 bloğunu önceliklendirerek başla.";
-        }
-
-        summaryBox.innerHTML =
-          `<strong>Dönemsel Özet:</strong> Son 7 gün <strong>%${s7.avgRatio}</strong>, son 30 gün <strong>%${s30.avgRatio}</strong>, bu ay <strong>${sMonth.totalHours} saat</strong> tamamlandı. En güçlü kategori: <strong>${escapeHtml(topCatText)}</strong>.<br>` +
-          `<span style="color:var(--muted);"><strong>Öneri:</strong> ${escapeHtml(advice)}</span>`;
-      }
-
-      renderMonthCalendar(now, ymPrefix);
-    }
-
-    function renderMonthCalendar(now, ymPrefix) {
-      const titleEl = document.getElementById("monthCalendarTitle");
-      const gridEl = document.getElementById("monthCalendarGrid");
-      const year = now.getFullYear();
-      const monthIndex = now.getMonth();
-      const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
-      const todayKey = getTodayKey(now);
-
-      const monthName = now.toLocaleDateString("tr-TR", { month: "long", year: "numeric" });
-      titleEl.textContent = `${monthName} Takvimi`;
-
-      const mapByDate = new Map(historyRecords.map((r) => [r.dateKey, r]));
-      gridEl.innerHTML = "";
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const key = `${ymPrefix}${String(d).padStart(2, "0")}`;
-        const rec = mapByDate.get(key);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        let cls = "month-day-btn";
-        if (key === todayKey) cls += " is-today";
-        if (rec) {
-          cls += rec.ratio >= 60 ? " high-score" : " has-data";
-        }
-        btn.className = cls;
-        btn.innerHTML = `<span>${d}</span><span>${rec ? `%${rec.ratio}` : "-"}</span>`;
-
-        btn.addEventListener("click", () => {
-          if (rec) {
-            openHistoryModal(key);
-          } else if (key === todayKey) {
-            document.getElementById("quickPlanStatus").textContent =
-              `Bugün (${key}) henüz arşivlenmedi. İstersen üstten 'Günü Arşivle' ile kaydedebilirsin.`;
-          } else {
-            document.getElementById("quickPlanStatus").textContent =
-              `${key} tarihi için kayıt bulunmuyor.`;
-          }
-        });
-
-        gridEl.appendChild(btn);
-      }
-    }
-
-    function renderHistorySection() {
-      const listEl = document.getElementById("historyList");
-      const countEl = document.getElementById("historyCountLabel");
-      countEl.textContent = `${historyRecords.length} kayıt`;
-      updatePeriodAndSummary(new Date());
-
-      if (historyRecords.length === 0) {
-        listEl.innerHTML = `<div style="font-size:0.84rem;color:var(--muted);padding:8px 0;">Henüz arşivlenmiş gün yok.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = "";
-      historyRecords.forEach((rec) => {
-        const item = document.createElement("div");
-        item.className = "history-item";
-        item.innerHTML = `
-          <div>
-            <div class="history-date">${rec.dateKey} • ${escapeHtml(formatDisplayDate(rec.dateKey))}</div>
-            <div class="history-meta">Tamamlanma: %${rec.ratio} (${rec.completedCount}/24 saat • ${rec.completedCount * 60} dk)</div>
-          </div>
-          <div class="btn-row">
-            <button class="btn view-history-btn" type="button" style="padding:6px 10px;font-size:0.78rem;">İncele</button>
-            <button class="btn btn-soft clone-history-btn" type="button" style="padding:6px 10px;font-size:0.78rem;">Bugüne Kopyala</button>
-            <button class="btn btn-danger delete-history-btn" type="button" style="padding:6px 10px;font-size:0.78rem;">Sil</button>
-          </div>
-        `;
-
-        item.querySelector(".view-history-btn").addEventListener("click", () => {
-          openHistoryModal(rec.dateKey);
-        });
-
-        item.querySelector(".clone-history-btn").addEventListener("click", () => {
-          cloneHistoryPlanToToday(rec.dateKey);
-        });
-
-        item.querySelector(".delete-history-btn").addEventListener("click", () => {
-          historyRecords = historyRecords.filter((r) => r.dateKey !== rec.dateKey);
-          saveHistory();
-          renderHistorySection();
-        });
-
-        listEl.appendChild(item);
-      });
-    }
-
-    function openHistoryModal(dateKey) {
-      const rec = historyRecords.find((r) => r.dateKey === dateKey);
-      if (!rec) return;
-      inspectingDateKey = dateKey;
-
-      document.getElementById("historyModalTitle").textContent = `${rec.dateKey} Arşivi`;
-      document.getElementById("historyModalSummary").textContent =
-        `${formatDisplayDate(rec.dateKey)} — Tamamlanan: ${rec.completedCount}/24 saat (%${rec.ratio})`;
-
-      const rowsContainer = document.getElementById("historyModalRows");
-      rowsContainer.innerHTML = "";
-
-      rec.blocks.forEach((b) => {
-        const row = document.createElement("div");
-        row.className = "archive-row";
-        row.innerHTML = `
-          <div>
-            <strong>${formatHourRange(b.hour)}</strong> • ${escapeHtml(b.title)}
-            <div style="font-size:0.74rem;color:var(--muted);">${escapeHtml(b.category)}</div>
-          </div>
-          <div style="font-weight:700;color:${b.completed ? "var(--success)" : "var(--muted)"};white-space:nowrap;">
-            ${b.completed ? "✓ Yapıldı" : "—"}
-          </div>
-        `;
-        rowsContainer.appendChild(row);
-      });
-
-      document.getElementById("historyModal").classList.add("open");
-    }
-
-    function closeHistoryModal() {
-      inspectingDateKey = null;
-      document.getElementById("historyModal").classList.remove("open");
-    }
-
-    function cloneHistoryPlanToToday(dateKey) {
-      const rec = historyRecords.find((r) => r.dateKey === dateKey);
-      if (!rec || !Array.isArray(rec.blocks) || rec.blocks.length !== 24) return;
-      blocks = rec.blocks.map((b) => ({
-        hour: b.hour,
-        title: b.title,
-        category: b.category,
-        completed: false
-      }));
-      saveBlocks();
-      closeHistoryModal();
-      renderAll();
-      document.getElementById("quickPlanStatus").textContent =
-        `${rec.dateKey} tarihli plan bugüne kopyalandı (tikler sıfırlandı).`;
-    }
-
-    function renderAll() {
-      populateHourSelects();
-      checkMidnightReset();
-      const now = new Date();
-      const currentHour = now.getHours();
-
-      document.getElementById("liveClock").textContent =
-        now.toLocaleString("tr-TR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-
-      renderFocusSection(now, currentHour);
-
-      const completedCount = blocks.filter((b) => b.completed).length;
-      const ratio = Math.round((completedCount / 24) * 100);
-      const missedCount = blocks.filter((b) => b.hour < currentHour && !b.completed).length;
-      const remainingHours = Math.max(0, 23 - currentHour);
-
-      document.getElementById("completionPercent").textContent = `${ratio}%`;
-      document.getElementById("overallProgress").style.width = `${ratio}%`;
-      document.getElementById("completedStat").textContent = `${completedCount}/24`;
-      document.getElementById("completedMinutesStat").textContent = `${completedCount * 60} dk`;
-      document.getElementById("remainingHoursStat").textContent = `${remainingHours}`;
-      document.getElementById("missedStat").textContent = `${missedCount}`;
-
-      const catContainer = document.getElementById("categoryBreakdown");
-      catContainer.innerHTML = `<div style="font-size:0.9rem;font-weight:700;margin-bottom:6px;">Kategori Bazlı Süre Dağılımı</div>`;
-
-      CATEGORIES.forEach((cat) => {
-        const items = blocks.filter((b) => b.category === cat);
-        const planned = items.length;
-        const done = items.filter((b) => b.completed).length;
-        const pct = planned > 0 ? Math.round((done / planned) * 100) : 0;
-
-        const row = document.createElement("div");
-        row.className = "category-item";
-        row.innerHTML = `
-          <div class="category-top">
-            <span><strong>${cat}</strong></span>
-            <span class="category-meta">${done}/${planned} sa (${planned * 60} dk) • %${pct}</span>
-          </div>
-          <div class="hour-progress-track">
-            <div class="hour-progress-fill" style="width:${pct}%"></div>
-          </div>
-        `;
-        catContainer.appendChild(row);
-      });
-
-      renderHistorySection();
-
-      const listEl = document.getElementById("hourList");
-      listEl.innerHTML = "";
-
-      const nextHour = (currentHour + 1) % 24;
-
-      blocks.forEach((block) => {
-        const isCurrent = block.hour === currentHour;
-        const isNext = block.hour === nextHour;
-        const progress = getHourProgress(block.hour, now);
-
-        const card = document.createElement("div");
-        card.id = `hour-card-${block.hour}`;
-        card.className = `hour-card${isCurrent ? " current" : ""}`;
-        card.innerHTML = `
-          <div class="hour-top">
-            <button class="check-btn${block.completed ? " done" : ""}" type="button" aria-label="Tamamlandı olarak işaretle">
-              ${block.completed ? "✓" : ""}
-            </button>
-            <div class="hour-main">
-              <div class="hour-meta">
-                <span>${formatHourRange(block.hour)}</span>
-                ${isCurrent ? `<span class="pill-now">ŞİMDİ</span>` : ""}
-                ${!isCurrent && isNext ? `<span class="pill-next">SIRADAKİ</span>` : ""}
-                <span class="pill-cat">${block.category}</span>
-              </div>
-              <div class="hour-title${block.completed ? " done" : ""}">${escapeHtml(block.title)}</div>
-            </div>
-            <button class="edit-btn" type="button">Düzenle</button>
-          </div>
-          <div class="hour-progress-wrap">
-            <div class="hour-progress-track">
-              <div class="hour-progress-fill" style="width:${progress.toFixed(1)}%"></div>
-            </div>
-          </div>
-        `;
-
-        card.querySelector(".check-btn").addEventListener("click", () => {
-          block.completed = !block.completed;
-          saveBlocks();
-          renderAll();
-        });
-
-        card.querySelector(".edit-btn").addEventListener("click", () => {
-          openEditModal(block.hour);
-        });
-
-        listEl.appendChild(card);
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     function openEditModal(hour) {
@@ -1427,21 +1073,320 @@
       document.getElementById("editModal").classList.remove("open");
     }
 
-    document.getElementById("archiveTodayBtn").addEventListener("click", () => {
+    function openHistoryModal(dateKey) {
+      const rec = historyRecords.find((r) => r.dateKey === dateKey);
+      if (!rec) return;
+      inspectingDateKey = dateKey;
+      document.getElementById("historyModalTitle").textContent = `${rec.dateKey} Arşivi`;
+      document.getElementById("historyModalSummary").textContent =
+        `${formatDisplayDate(rec.dateKey)} — Tamamlanan: ${rec.completedCount}/24 saat (%${rec.ratio})`;
+      const rows = document.getElementById("historyModalRows");
+      rows.innerHTML = "";
+      rec.blocks.forEach((b) => {
+        const row = document.createElement("div");
+        row.className = "archive-row";
+        row.innerHTML = `
+          <div>
+            <strong>${formatHourRange(b.hour)}</strong> • ${escapeHtml(b.title)}
+            <div style="font-size:0.74rem;color:var(--muted);">${escapeHtml(b.category)}</div>
+          </div>
+          <div style="font-weight:700;color:${b.completed ? "var(--success)" : "var(--muted)"};">${b.completed ? "✓ Yapıldı" : "—"}</div>
+        `;
+        rows.appendChild(row);
+      });
+      document.getElementById("historyModal").classList.add("open");
+    }
+
+    function closeHistoryModal() {
+      inspectingDateKey = null;
+      document.getElementById("historyModal").classList.remove("open");
+    }
+
+    function computePeriodStats(records) {
+      if (!records.length) return { avgRatio: 0, totalHours: 0, count: 0 };
+      const totalRatio = records.reduce((acc, r) => acc + (Number(r.ratio) || 0), 0);
+      const totalHours = records.reduce((acc, r) => acc + (Number(r.completedCount) || 0), 0);
+      return { avgRatio: Math.round(totalRatio / records.length), totalHours, count: records.length };
+    }
+
+    function renderStatsScreen(now) {
+      const last7 = historyRecords.slice(0, 7);
+      const last30 = historyRecords.slice(0, 30);
+      const ymPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-`;
+      const monthRecords = historyRecords.filter((r) => r.dateKey.startsWith(ymPrefix));
+
+      const s7 = computePeriodStats(last7);
+      const s30 = computePeriodStats(last30);
+      const sMonth = computePeriodStats(monthRecords);
+
+      document.getElementById("historyCountLabel").textContent = `${historyRecords.length} kayıt`;
+      document.getElementById("avg7DaysValue").textContent = `%${s7.avgRatio}`;
+      document.getElementById("avg7DaysSub").textContent = `${s7.count} gün • ${s7.totalHours} sa`;
+      document.getElementById("avg30DaysValue").textContent = `%${s30.avgRatio}`;
+      document.getElementById("avg30DaysSub").textContent = `${s30.count} gün • ${s30.totalHours} sa`;
+      document.getElementById("monthSummaryValue").textContent = `%${sMonth.avgRatio}`;
+
+      let streak = 0;
+      for (const rec of historyRecords) {
+        if ((Number(rec.ratio) || 0) >= 50) streak++;
+        else break;
+      }
+      document.getElementById("streakValue").textContent = `${streak} gün seri • ${sMonth.count} kayıt`;
+
+      const summaryBox = document.getElementById("smartSummaryBox");
+      if (!historyRecords.length) {
+        summaryBox.innerHTML =
+          `<strong>Özet &amp; Öneri:</strong> Planında 10:00–14:00 kitap okuma ve 14:00–16:00 dizi film dengesi kurulu. Gün sonunda <strong>Günü Arşivle</strong> ile ilk kaydını ekleyebilirsin.`;
+      } else {
+        const missedByHour = new Map();
+        last30.forEach((rec) => {
+          if (Array.isArray(rec.blocks)) {
+            rec.blocks.forEach((b) => {
+              if (!b.completed && b.category !== "Dinlenme") {
+                const key = `${formatHourRange(b.hour)} ${b.title}`;
+                missedByHour.set(key, (missedByHour.get(key) || 0) + 1);
+              }
+            });
+          }
+        });
+        const topMissed = [...missedByHour.entries()].sort((a, b) => b[1] - a[1])[0];
+        const frictionNote = topMissed
+          ? `En çok aksayan aktif blok: <strong>${escapeHtml(topMissed[0])}</strong> (${topMissed[1]} gün). Saatini veya süresini esnetmeyi deneyebilirsin.`
+          : "Aktif bloklarda belirgin bir aksama görünmüyor; ritim dengeli.";
+
+        summaryBox.innerHTML =
+          `<strong>Dönemsel Özet:</strong> 7 gün <strong>%${s7.avgRatio}</strong> • 30 gün <strong>%${s30.avgRatio}</strong> • Bu ay <strong>${sMonth.totalHours} saat</strong>.<br>` +
+          `<span style="color:var(--muted);"><strong>Ritim Notu:</strong> ${frictionNote}</span>`;
+      }
+
+      const titleEl = document.getElementById("monthCalendarTitle");
+      const gridEl = document.getElementById("monthCalendarGrid");
+      const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      const todayKey = getTodayKey(now);
+      titleEl.textContent = `${now.toLocaleDateString("tr-TR", { month: "long", year: "numeric" })} Takvimi`;
+
+      const mapByDate = new Map(historyRecords.map((r) => [r.dateKey, r]));
+      gridEl.innerHTML = "";
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${ymPrefix}${String(d).padStart(2, "0")}`;
+        const rec = mapByDate.get(key);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "month-day-btn";
+        if (key === todayKey) cls += " is-today";
+        if (rec) cls += rec.ratio >= 60 ? " high-score" : " has-data";
+        btn.className = cls;
+        btn.innerHTML = `<span>${d}</span><span>${rec ? `%${rec.ratio}` : "-"}</span>`;
+        btn.addEventListener("click", () => {
+          if (rec) openHistoryModal(key);
+        });
+        gridEl.appendChild(btn);
+      }
+
+      const listEl = document.getElementById("historyList");
+      listEl.innerHTML = "";
+      if (!historyRecords.length) {
+        listEl.innerHTML = `<div style="font-size:0.84rem;color:var(--muted);padding:6px 0;">Henüz arşivlenmiş gün yok.</div>`;
+        return;
+      }
+      historyRecords.forEach((rec) => {
+        const item = document.createElement("div");
+        item.className = "history-item";
+        item.innerHTML = `
+          <div>
+            <div style="font-size:0.9rem;font-weight:700;">${rec.dateKey} • ${escapeHtml(formatDisplayDate(rec.dateKey))}</div>
+            <div style="font-size:0.78rem;color:var(--muted);">Tamamlanma: %${rec.ratio} (${rec.completedCount}/24 sa)</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn view-btn" type="button">İncele</button>
+            <button class="btn btn-danger del-btn" type="button">Sil</button>
+          </div>
+        `;
+        item.querySelector(".view-btn").addEventListener("click", () => openHistoryModal(rec.dateKey));
+        item.querySelector(".del-btn").addEventListener("click", () => {
+          historyRecords = historyRecords.filter((r) => r.dateKey !== rec.dateKey);
+          saveHistory();
+          renderStatsScreen(new Date());
+        });
+        listEl.appendChild(item);
+      });
+    }
+
+    function buildHourCardMarkup(block, now, currentHour, nextHour, isEditable) {
+      const isCurrent = block.hour === currentHour;
+      const isNext = block.hour === nextHour;
+      const progress = getHourProgress(block.hour, now);
+      return `
+        <div class="hour-top">
+          <button class="check-btn${block.completed ? " done" : ""}" type="button" aria-label="Tamamlandı">${block.completed ? "✓" : ""}</button>
+          <div class="hour-main">
+            <div class="hour-meta">
+              <span>${formatHourRange(block.hour)}</span>
+              ${isCurrent ? `<span class="pill-now">ŞİMDİ</span>` : ""}
+              ${!isCurrent && isNext ? `<span class="pill-next">SIRADAKİ</span>` : ""}
+              <span class="pill-cat">${block.category}</span>
+            </div>
+            <div class="hour-title${block.completed ? " done" : ""}">${escapeHtml(block.title)}</div>
+          </div>
+          ${isEditable ? `<button class="btn edit-btn" type="button" style="padding:6px 10px;">Düzenle</button>` : ""}
+        </div>
+        <div class="hour-progress-track">
+          <div class="hour-progress-fill" style="width:${progress.toFixed(1)}%"></div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      checkMidnightReset();
+      const now = new Date();
+      const currentHour = now.getHours();
+      const nextHour = (currentHour + 1) % 24;
+
+      document.getElementById("liveClock").textContent =
+        now.toLocaleString("tr-TR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+
+      const currentBlock = blocks[currentHour];
+      const nextBlock = blocks[nextHour];
+      const nowProgress = getHourProgress(currentHour, now);
+      const remainingMin = Math.max(0, 59 - now.getMinutes());
+
+      document.getElementById("nowRemainingMin").textContent = `${remainingMin} dk kaldı`;
+      document.getElementById("nowBlockTime").textContent = `${formatHourRange(currentBlock.hour)} • ${currentBlock.category}`;
+      document.getElementById("nowBlockTitle").textContent = currentBlock.title;
+      document.getElementById("nowBlockProgressLabel").textContent = `%${Math.round(nowProgress)}`;
+      document.getElementById("nowBlockProgressBar").style.width = `${nowProgress.toFixed(1)}%`;
+      document.getElementById("toggleNowDoneBtn").textContent = currentBlock.completed ? "Tamamlandı ✓" : "Tamamlandı Yap";
+
+      document.getElementById("nextBlockTime").textContent =
+        currentHour === 23 ? `${formatHourRange(nextBlock.hour)} (Yarın)` : formatHourRange(nextBlock.hour);
+      document.getElementById("nextBlockTitle").textContent = nextBlock.title;
+      document.getElementById("nextBlockCategory").textContent = `Kategori: ${nextBlock.category}`;
+
+      const completedCount = blocks.filter((b) => b.completed).length;
+      const ratio = Math.round((completedCount / 24) * 100);
+      const remainingHours = Math.max(0, 23 - currentHour);
+
+      document.getElementById("completionPercent").textContent = `${ratio}%`;
+      document.getElementById("overallProgress").style.width = `${ratio}%`;
+      document.getElementById("completedStat").textContent = `${completedCount}/24 saat`;
+      document.getElementById("completedMinutesStat").textContent = `${completedCount * 60} dk`;
+      document.getElementById("remainingHoursStat").textContent = `${remainingHours} sa kaldı`;
+
+      const toggleCardsBtn = document.getElementById("toggleHourCardsBtn");
+      const hourListEl = document.getElementById("hourList");
+      toggleCardsBtn.textContent = showHourCards ? "Saat Kartlarını Gizle" : "Saat Kartları Göster (24 Saat)";
+      hourListEl.classList.toggle("open", showHourCards);
+      hourListEl.innerHTML = "";
+
+      const editableListEl = document.getElementById("editableHourList");
+      editableListEl.innerHTML = "";
+
+      blocks.forEach((block) => {
+        if (showHourCards) {
+          const card = document.createElement("div");
+          card.className = `hour-card${block.hour === currentHour ? " current" : ""}`;
+          card.innerHTML = buildHourCardMarkup(block, now, currentHour, nextHour, false);
+          card.querySelector(".check-btn").addEventListener("click", () => {
+            block.completed = !block.completed;
+            saveBlocks();
+            renderAll();
+          });
+          hourListEl.appendChild(card);
+        }
+
+        const editCard = document.createElement("div");
+        editCard.className = `hour-card${block.hour === currentHour ? " current" : ""}`;
+        editCard.innerHTML = buildHourCardMarkup(block, now, currentHour, nextHour, true);
+        editCard.querySelector(".check-btn").addEventListener("click", () => {
+          block.completed = !block.completed;
+          saveBlocks();
+          renderAll();
+        });
+        editCard.querySelector(".edit-btn").addEventListener("click", () => openEditModal(block.hour));
+        editableListEl.appendChild(editCard);
+      });
+
+      renderStatsScreen(now);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.target;
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === targetId));
+      });
+    });
+
+    document.getElementById("toggleHourCardsBtn").addEventListener("click", () => {
+      showHourCards = !showHourCards;
+      renderAll();
+    });
+
+    document.getElementById("toggleNowDoneBtn").addEventListener("click", () => {
+      const h = new Date().getHours();
+      blocks[h].completed = !blocks[h].completed;
+      saveBlocks();
+      renderAll();
+    });
+
+    const archiveAction = () => {
       const todayKey = getTodayKey();
       upsertHistoryRecord(todayKey, blocks);
-      renderHistorySection();
-      document.getElementById("quickPlanStatus").textContent =
-        `${todayKey} tarihli plan ve yapılanlar arşive kaydedildi.`;
+      renderStatsScreen(new Date());
+      setStatus(`${todayKey} günü arşive kaydedildi.`);
+    };
+    document.getElementById("quickArchiveTopBtn").addEventListener("click", archiveAction);
+    document.getElementById("archiveTodayBtn").addEventListener("click", archiveAction);
+
+    document.getElementById("applyQuickPlanBtn").addEventListener("click", () => {
+      applyQuickPlanText(document.getElementById("quickPlanInput").value);
+    });
+
+    document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
+    document.getElementById("saveEditBtn").addEventListener("click", () => {
+      if (editingHour === null) return;
+      const target = blocks.find((b) => b.hour === editingHour);
+      if (!target) return;
+      target.title = document.getElementById("blockTitleInput").value.trim() || "Serbest zaman";
+      target.category = document.getElementById("blockCategoryInput").value;
+      saveBlocks();
+      closeEditModal();
+      renderAll();
+    });
+
+    document.getElementById("applyRangeEditBtn").addEventListener("click", () => {
+      const title = document.getElementById("blockTitleInput").value.trim() || "Serbest zaman";
+      const cat = document.getElementById("blockCategoryInput").value;
+      const startH = parseInt(document.getElementById("blockStartHourInput").value, 10);
+      const endH = parseInt(document.getElementById("blockEndHourInput").value, 10);
+      applyRangeToArray(blocks, startH, endH, title, cat, false);
+      saveBlocks();
+      closeEditModal();
+      renderAll();
+      setStatus(`${String(startH).padStart(2, "0")}:00 - ${String((endH + 1) % 24).padStart(2, "0")}:00 aralığı güncellendi.`);
+    });
+
+    document.getElementById("closeHistoryModalBtn").addEventListener("click", closeHistoryModal);
+    document.getElementById("cloneHistoryToTodayBtn").addEventListener("click", () => {
+      const rec = historyRecords.find((r) => r.dateKey === inspectingDateKey);
+      if (!rec || !Array.isArray(rec.blocks) || rec.blocks.length !== 24) return;
+      blocks = rec.blocks.map((b) => ({ hour: b.hour, title: b.title, category: b.category, completed: false }));
+      saveBlocks();
+      closeHistoryModal();
+      renderAll();
+      setStatus(`${rec.dateKey} planı bugüne kopyalandı.`);
     });
 
     document.getElementById("exportBackupBtn").addEventListener("click", () => {
-      const payload = {
-        version: "4.3",
-        exportedAt: new Date().toISOString(),
-        blocks,
-        historyRecords
-      };
+      const payload = { version: "5.0", exportedAt: new Date().toISOString(), blocks, historyRecords };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1449,7 +1394,7 @@
       a.download = `gun-akisi-yedek-${getTodayKey()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      document.getElementById("quickPlanStatus").textContent = "Yedek dosyası indirildi.";
+      setStatus("JSON yedeği indirildi.");
     });
 
     document.getElementById("importBackupBtn").addEventListener("click", () => {
@@ -1460,8 +1405,7 @@
       const file = e.target.files?.[0];
       if (!file) return;
       try {
-        const text = await file.text();
-        const data = JSON.parse(text);
+        const data = JSON.parse(await file.text());
         if (Array.isArray(data.blocks) && data.blocks.length === 24) {
           blocks = data.blocks;
           saveBlocks();
@@ -1471,66 +1415,11 @@
           saveHistory();
         }
         renderAll();
-        document.getElementById("quickPlanStatus").textContent = "Yedek başarıyla geri yüklendi.";
+        setStatus("Yedek geri yüklendi.");
       } catch {
-        document.getElementById("quickPlanStatus").textContent = "Geçersiz yedek dosyası.";
+        setStatus("Geçersiz yedek dosyası.");
       } finally {
         e.target.value = "";
-      }
-    });
-
-    document.getElementById("closeHistoryModalBtn").addEventListener("click", closeHistoryModal);
-    document.getElementById("cloneHistoryToTodayBtn").addEventListener("click", () => {
-      if (inspectingDateKey) {
-        cloneHistoryPlanToToday(inspectingDateKey);
-      }
-    });
-
-    document.getElementById("jumpToNowBtn").addEventListener("click", jumpToCurrentHourBlock);
-
-    document.getElementById("toggleNowDoneBtn").addEventListener("click", () => {
-      const currentHour = new Date().getHours();
-      blocks[currentHour].completed = !blocks[currentHour].completed;
-      saveBlocks();
-      renderAll();
-    });
-
-    document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
-
-    document.getElementById("saveEditBtn").addEventListener("click", () => {
-      if (editingHour === null) return;
-      const target = blocks.find((b) => b.hour === editingHour);
-      if (!target) return;
-      const newTitle = document.getElementById("blockTitleInput").value.trim();
-      const newCategory = document.getElementById("blockCategoryInput").value;
-      target.title = newTitle || "Serbest zaman";
-      target.category = newCategory;
-      saveBlocks();
-      closeEditModal();
-      renderAll();
-    });
-
-    document.getElementById("applyRangeEditBtn").addEventListener("click", () => {
-      const newTitle = document.getElementById("blockTitleInput").value.trim() || "Serbest zaman";
-      const newCategory = document.getElementById("blockCategoryInput").value;
-      const startH = parseInt(document.getElementById("blockStartHourInput").value, 10);
-      const endH = parseInt(document.getElementById("blockEndHourInput").value, 10);
-      applyRangeToArray(blocks, startH, endH, newTitle, newCategory, false);
-      saveBlocks();
-      closeEditModal();
-      renderAll();
-      document.getElementById("quickPlanStatus").textContent =
-        `${String(startH).padStart(2, "0")}:00 - ${String((endH + 1) % 24).padStart(2, "0")}:00 aralığı güncellendi.`;
-    });
-
-    document.getElementById("applyQuickPlanBtn").addEventListener("click", () => {
-      const input = document.getElementById("quickPlanInput");
-      applyQuickPlanText(input.value);
-    });
-
-    document.getElementById("quickPlanInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        applyQuickPlanText(e.target.value);
       }
     });
 
@@ -1538,20 +1427,20 @@
       blocks.forEach((b) => { b.completed = false; });
       saveBlocks();
       renderAll();
+      setStatus("Tüm tikler temizlendi.");
     });
 
     document.getElementById("copySummaryBtn").addEventListener("click", async () => {
-      const doneBlocks = blocks.filter((b) => b.completed);
-      const lines = [
-        `Günlük Tamamlanma: %${Math.round((doneBlocks.length / 24) * 100)} (${doneBlocks.length}/24 saat)`,
-        ...doneBlocks.map((b) => `- ${formatHourRange(b.hour)}: ${b.title} (${b.category})`)
-      ];
-      const text = lines.join("\n");
+      const done = blocks.filter((b) => b.completed);
+      const text = [
+        `Günlük Tamamlanma: %${Math.round((done.length / 24) * 100)} (${done.length}/24 saat)`,
+        ...done.map((b) => `- ${formatHourRange(b.hour)}: ${b.title}`)
+      ].join("\n");
       try {
         await navigator.clipboard.writeText(text);
-        document.getElementById("quickPlanStatus").textContent = "Günlük özet panoya kopyalandı.";
+        setStatus("Özet panoya kopyalandı.");
       } catch {
-        document.getElementById("quickPlanStatus").textContent = "Kopyalama izni verilemedi.";
+        setStatus("Kopyalama izni verilemedi.");
       }
     });
 
@@ -1559,7 +1448,7 @@
       blocks = createDefaultBlocks();
       saveBlocks();
       renderAll();
-      document.getElementById("quickPlanStatus").textContent = "Güncel 24 saatlik plan yüklendi.";
+      setStatus("Varsayılan plan yüklendi.");
     });
 
     renderAll();
