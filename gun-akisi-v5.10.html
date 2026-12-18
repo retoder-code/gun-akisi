@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gün Akışı" />
+  <meta name="theme-color" content="#070a12" />
+  <title>Gün Akışı</title>
+  <style>
+    :root {
+      --bg: #070a12;
+      --surface: #0e1322;
+      --surface-elev: #13192d;
+      --text: #f3f6fc;
+      --muted: #8c98b0;
+      --border: rgba(148, 163, 184, 0.16);
+      --purple: #7c5cff;
+      --purple-glow: rgba(124, 92, 255, 0.2);
+      --purple-border: rgba(139, 92, 246, 0.52);
+      --amber: #f59e0b;
+      --amber-border: rgba(245, 158, 11, 0.36);
+      --green: #10b981;
+      --cyan: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 22% 0%, rgba(124, 92, 255, 0.13), transparent 44%),
+        radial-gradient(circle at 86% 6%, rgba(56, 189, 248, 0.05), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 20px;
+    }
+
+    /* Üst Başlık */
+    .app-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #f8fafc;
+      line-height: 1.1;
+    }
+
+    .header-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(124, 92, 255, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.36);
+      color: #e9d5ff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill-date-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a78bfa;
+    }
+
+    .pill-streak {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(120, 53, 15, 0.28);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      color: #fbbf24;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill-summary {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #cbd5e1;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-archive-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(24, 30, 48, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* Şu An Yapılan */
+    .now-card {
+      background: linear-gradient(165deg, rgba(24, 23, 54, 0.95), rgba(13, 17, 32, 0.98));
+      border: 1.5px solid var(--purple-border);
+      box-shadow: 0 0 30px var(--purple-glow);
+      border-radius: 20px;
+      padding: 15px 16px 14px;
+      margin-bottom: 12px;
+    }
+
+    .now-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .now-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #a78bfa;
+    }
+
+    .rem-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+      font-size: 0.73rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .now-subtime {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .now-heading {
+      margin: 4px 0 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .now-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .done-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(124, 92, 255, 0.24);
+      border: 1px solid rgba(139, 92, 246, 0.48);
+      color: #ede9fe;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .done-toggle-pill.completed {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.48);
+      color: #a7f3d0;
+    }
+
+    .now-pct {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #a78bfa;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .now-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.92);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .now-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7c5cff, #a855f7);
+      transition: width 0.35s ease;
+    }
+
+    .now-note {
+      margin-top: 10px;
+      font-size: 0.77rem;
+      color: #94a3b8;
+    }
+
+    .now-log-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      font-size: 0.77rem;
+      color: #e2e8f0;
+    }
+
+    /* Sıradaki Blok */
+    .next-card {
+      background: linear-gradient(165deg, rgba(33, 25, 22, 0.86), rgba(15, 18, 32, 0.96));
+      border: 1.5px solid var(--amber-border);
+      border-radius: 20px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+
+    .next-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .next-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f59e0b;
+    }
+
+    .cat-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .next-subtime {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .next-heading {
+      margin: 4px 0 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .next-detail {
+      margin-top: 8px;
+      font-size: 0.77rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+
+    /* Günün Tamamlanan Progress'i */
+    .prog-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+
+    .prog-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .prog-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .prog-pct {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #34d399;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.92);
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      transition: width 0.35s ease;
+    }
+
+    .prog-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+      padding: 0 2px;
+    }
+
+    .prog-ticks span {
+      width: 1px;
+      height: 5px;
+      background: rgba(148, 163, 184, 0.25);
+    }
+
+    .prog-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+      flex-wrap: wrap;
+    }
+
+    /* Canlı Zaman Akışı */
+    .stream-card {
+      background: linear-gradient(165deg, rgba(22, 27, 48, 0.95), rgba(13, 17, 31, 0.98));
+      border: 1.5px solid rgba(129, 140, 248, 0.34);
+      border-radius: 20px;
+      padding: 15px 16px 13px;
+      margin-bottom: 12px;
+    }
+
+    .stream-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stream-kicker {
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .flowing-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(120, 53, 15, 0.3);
+      border: 1px solid rgba(217, 119, 6, 0.42);
+      color: #fbbf24;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .stream-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.76);
+      border: 1px solid rgba(99, 102, 241, 0.44);
+      color: #f1f5f9;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wave-box {
+      margin-top: 12px;
+    }
+
+    .wave-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+      font-size: 0.69rem;
+      color: #64748b;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stream-hr {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.12);
+      margin: 10px 0 9px;
+    }
+
+    .stream-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.77rem;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stream-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .stream-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    .stream-pct {
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    /* Saat Kartları Çekmecesi */
+    .drawer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .drawer-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+
+    .drawer-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(19, 25, 45, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: #e2e8f0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .drawer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.22);
+      border: 1px solid rgba(129, 140, 248, 0.36);
+      color: #c7d2fe;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .hour-list {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .hour-list.open { display: flex; }
+
+    .hour-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+
+    .hour-card.current {
+      border-color: var(--purple-border);
+      background: rgba(124, 92, 255, 0.1);
+    }
+
+    .hour-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #475569;
+      background: transparent;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .check-btn.done {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .hour-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .hour-title.done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Alt Navigasyon */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 14, 26, 0.95);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 7px 16px calc(7px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      border: none;
+      background: transparent;
+      color: #8c98b0;
+      padding: 5px 4px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: #c4b5fd;
+      background: rgba(124, 92, 255, 0.14);
+    }
+
+    /* İkincil Ekranlar & Modallar */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .period-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .period-grid { grid-template-columns: 1fr; }
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-label { font-size: 0.73rem; color: var(--muted); }
+    .stat-value { font-size: 1.1rem; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .stat-sub { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
+
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .month-day-btn {
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .month-day-btn.has-data {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+
+    .month-day-btn.high-score {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #34d399;
+    }
+
+    .month-day-btn.is-today { outline: 2px solid var(--purple); }
+
+    .history-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+
+    .history-item {
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .btn-soft { background: rgba(124, 92, 255, 0.16); border-color: var(--purple-border); color: #ede9fe; }
+    .btn-danger { background: rgba(220, 38, 38, 0.16); border-color: rgba(248, 113, 113, 0.35); color: #fca5a5; }
+
+    .quick-plan-row { display: flex; gap: 8px; margin-top: 10px; }
+    .quick-plan-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      background: #0b1020;
+      color: var(--text);
+    }
+
+    .status-msg { margin-top: 8px; font-size: 0.78rem; color: #38bdf8; min-height: 18px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.76);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #101627;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      background: #090e1c;
+      color: var(--text);
+    }
+
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .archive-row { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.82rem; display: flex; justify-content: space-between; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div>
+        <div class="brand-row">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <circle cx="13" cy="13" r="11.5" fill="url(#brandOrb)" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+            <defs>
+              <radialGradient id="brandOrb" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="65%" stop-color="#cbd5e1"/>
+                <stop offset="100%" stop-color="#64748b"/>
+              </radialGradient>
+            </defs>
+          </svg>
+          <h1 class="app-title">Gün Akışı</h1>
+        </div>
+        <div class="header-pills">
+          <span class="pill-date">
+            <span class="pill-date-dot"></span>
+            <span id="headerDateLabel">18 Aralık Cuma • 04:59</span>
+          </span>
+          <span class="pill-streak" id="headerStreakPill">🔥 0 Gün Seri</span>
+          <span class="pill-summary" id="headerSummaryPill">Özet: %0</span>
+        </div>
+      </div>
+
+      <button class="btn-archive-top" id="quickArchiveTopBtn" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="5" rx="1.5"/>
+          <path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/>
+          <path d="M10 13h4"/>
+        </svg>
+        <span>Günü Arşivle</span>
+      </button>
+    </header>
+
+    <main class="screen active" id="screen-flow">
+      <!-- Şu An Yapılan -->
+      <section class="now-card">
+        <div class="now-top">
+          <span class="now-kicker">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span>ŞU AN YAPILAN</span>
+          </span>
+          <span class="rem-pill" id="nowRemainingMin">1 dk kaldı</span>
+        </div>
+
+        <div class="now-subtime">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+          </svg>
+          <span id="nowBlockTime">04:00 - 05:00 • Dinlenme</span>
+        </div>
+
+        <div class="now-heading" id="nowBlockTitle">Uyku</div>
+
+        <div class="now-action-row">
+          <button class="done-toggle-pill" id="toggleNowDoneBtn" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>
+            </svg>
+            <span id="toggleNowDoneText">Tamamlandı Yap</span>
+          </button>
+          <span class="now-pct" id="nowBlockProgressLabel">%82</span>
+        </div>
+
+        <div class="now-track">
+          <div class="now-fill" id="nowBlockProgressBar" style="width: 82%;"></div>
+        </div>
+
+        <div class="now-note" id="nowTransitionNote">Sıradaki bloğa geçişe 1 dk • Dinlenme tamamlanıyor</div>
+        <div class="now-log-box" id="nowDayLogPreview" style="display:none;"></div>
+        <div style="margin-top:8px;" id="openNowEvalWrap" hidden>
+          <button class="btn btn-soft" id="openNowEvalBtn" type="button">Gün Değerlendirmesi</button>
+        </div>
+      </section>
+
+      <!-- Sıradaki Blok -->
+      <section class="next-card">
+        <div class="next-top">
+          <span class="next-kicker">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/>
+            </svg>
+            <span>SIRADAKİ BLOK</span>
+          </span>
+          <span class="cat-badge" id="nextBlockCategory">Kategori: Kişisel</span>
+        </div>
+
+        <div class="next-subtime">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+          </svg>
+          <span id="nextBlockTime">05:00 - 06:00 (05:00'te Başlıyor)</span>
+        </div>
+
+        <div class="next-heading" id="nextBlockTitle">Kişisel Bakım &amp; Kahvaltı</div>
+        <div class="next-detail" id="nextBlockNote">• Sabah duşu ve kişisel bakım &nbsp;• Sağlıklı sabah kahvaltısı<br>• Güne hazırlık</div>
+      </section>
+
+      <!-- Günün Tamamlanan Progress'i -->
+      <section class="prog-card">
+        <div class="prog-head">
+          <span class="prog-title">Günün Tamamlanan Progress’i</span>
+          <span class="prog-pct" id="completionPercent">0%</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" id="overallProgress" style="width: 0%;"></div>
+        </div>
+        <div class="prog-ticks" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="prog-meta">
+          <span id="completedStat">🕒 0/24 saat</span>
+          <span id="completedMinutesStat">🕒 0 dk tamamlandı</span>
+          <span id="remainingHoursStat">🕒 24 sa kaldı</span>
+        </div>
+      </section>
+
+      <!-- Canlı Zaman Akışı -->
+      <section class="stream-card">
+        <div class="stream-top">
+          <span class="stream-kicker">CANLI ZAMAN AKIŞI</span>
+          <span class="flowing-tag">
+            <span>Zaman Akıyor...</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2h12"/><path d="M6 22h12"/><path d="M18 2v4a6 6 0 0 1-6 6 6 6 0 0 1-6-6V2"/><path d="M6 22v-4a6 6 0 0 1 6-6 6 6 0 0 1 6 6v4"/>
+            </svg>
+          </span>
+        </div>
+
+        <div>
+          <span class="stream-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>
+            </svg>
+            <span id="streamDateTimeLabel">18 Aralık Cuma • 04:59</span>
+          </span>
+        </div>
+
+        <div class="wave-box">
+          <svg viewBox="0 0 600 54" width="100%" height="54" style="display:block;overflow:visible;">
+            <defs>
+              <linearGradient id="waveGrad59" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8b5cf6" />
+                <stop offset="22%" stop-color="#38bdf8" />
+                <stop offset="50%" stop-color="#10b981" />
+                <stop offset="76%" stop-color="#eab308" />
+                <stop offset="100%" stop-color="#fb7185" />
+              </linearGradient>
+              <filter id="waveGlow59" x="-15%" y="-50%" width="130%" height="200%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <radialGradient id="haloGrad59" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="45%" stop-color="#7dd3fc" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <path
+              id="streamWavePath"
+              d="M 10 34 C 85 34, 120 14, 195 14 C 270 14, 305 32, 385 26 C 460 20, 515 22, 590 28"
+              fill="none"
+              stroke="url(#waveGrad59)"
+              stroke-width="3.6"
+              stroke-linecap="round"
+              filter="url(#waveGlow59)"
+            />
+            <circle id="streamHalo" cx="10" cy="34" r="14" fill="url(#haloGrad59)" />
+            <circle id="streamDot" cx="10" cy="34" r="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2.4" />
+          </svg>
+          <div class="wave-labels">
+            <span>00:00</span>
+            <span>04:00</span>
+            <span>08:00</span>
+            <span>12:00</span>
+            <span>16:00</span>
+            <span>20:00</span>
+            <span>24:00</span>
+          </div>
+        </div>
+
+        <div class="stream-hr"></div>
+
+        <div class="stream-bottom">
+          <span class="stream-left">
+            <span class="stream-dot"></span>
+            <span id="streamHourInfo">Günün 5. saatindeyiz • Akış kesintisiz devam ediyor</span>
+          </span>
+          <span class="stream-pct" id="streamDayPct">%21</span>
+        </div>
+      </section>
+
+      <!-- Saat Kartları (24 Saat) -->
+      <section class="drawer-card">
+        <div class="drawer-kicker">SAAT KARTLARI (24 SAAT)</div>
+        <button class="drawer-btn" id="toggleHourCardsBtn" type="button">
+          <span id="toggleHourCardsText">Saat Kartları Göster (24 Saat)</span>
+          <span class="drawer-pill" id="toggleHourCardsMeta">24 Blok ⌄</span>
+        </button>
+      </section>
+
+      <section class="hour-list" id="hourList"></section>
+    </main>
+
+    <!-- Takip Ekranı -->
+    <section class="screen" id="screen-stats">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <div style="font-size:1rem;font-weight:700;">7 Günlük • 30 Günlük • Aylık Takip</div>
+          <span style="font-size:0.78rem;color:var(--muted);" id="historyCountLabel">0 kayıt</span>
+        </div>
+        <div class="period-grid">
+          <div class="stat-box">
+            <div class="stat-label">Son 7 Gün</div>
+            <div class="stat-value" id="avg7DaysValue">%0</div>
+            <div class="stat-sub" id="avg7DaysSub">0 gün • 0 sa</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Son 30 Gün</div>
+            <div class="stat-value" id="avg30DaysValue">%0</div>
+            <div class="stat-sub" id="avg30DaysSub">0 gün • 0 sa</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Bu Ay &amp; Seri</div>
+            <div class="stat-value" id="monthSummaryValue">%0</div>
+            <div class="stat-sub" id="streakValue">0 gün seri</div>
+          </div>
+        </div>
+        <div class="metric-grid">
+          <div class="stat-box">
+            <div class="stat-label">Toplam Adım (7g / 30g / Ay)</div>
+            <div class="stat-value" id="stepsSummaryValue">0</div>
+            <div class="stat-sub" id="stepsSummarySub">30g: 0 • Ay: 0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Okunan Sayfa (7g / 30g / Ay)</div>
+            <div class="stat-value" id="pagesSummaryValue">0 sf</div>
+            <div class="stat-sub" id="pagesSummarySub">30g: 0 sf • Ay: 0 sf</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <div style="font-size:1rem;font-weight:700;" id="monthCalendarTitle">Aylık Takvim</div>
+          <span style="font-size:0.74rem;color:var(--muted);">Güne dokun</span>
+        </div>
+        <div class="month-grid" id="monthCalendarGrid"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:1rem;font-weight:700;">Arşiv Kayıtları</div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- Ayarlar Ekranı -->
+    <section class="screen" id="screen-settings">
+      <div class="card">
+        <div style="font-size:1rem;font-weight:700;">Hızlı Plan Yerleştir</div>
+        <div class="quick-plan-row">
+          <input id="quickPlanInput" class="quick-plan-input" type="text" placeholder="Örn: 06:00-07:00 kahvaltı, 10:00-14:00 kitap okuma" />
+          <button class="btn btn-primary" id="applyQuickPlanBtn" type="button">Yerleştir</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:1rem;font-weight:700;margin-bottom:10px;">Yedekleme ve Gün İşlemleri</div>
+        <div class="btn-row">
+          <button class="btn btn-soft" id="archiveTodayBtn" type="button">Günü Arşivle</button>
+          <button class="btn" id="exportBackupBtn" type="button">Yedek Al (JSON)</button>
+          <button class="btn" id="importBackupBtn" type="button">Yedek Yükle</button>
+          <button class="btn" id="clearChecksBtn" type="button">Tikleri Temizle</button>
+          <button class="btn" id="copySummaryBtn" type="button">Özeti Kopyala</button>
+          <button class="btn btn-danger" id="resetBtn" type="button">Varsayılan Plana Dön</button>
+        </div>
+        <input id="backupFileInput" type="file" accept="application/json,.json" style="display:none;" />
+        <div class="status-msg" id="statusMessage"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:1rem;font-weight:700;margin-bottom:10px;">Tüm Saatleri Düzenle</div>
+        <div class="hour-list open" id="editableHourList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Alt Navigasyon -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-target="screen-flow" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="15" y2="18"/>
+        </svg>
+        <span>Akış</span>
+      </button>
+      <button class="nav-btn" data-target="screen-stats" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/>
+        </svg>
+        <span>Takip</span>
+      </button>
+      <button class="nav-btn" data-target="screen-settings" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Ayarlar</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modals -->
+  <div class="modal-backdrop" id="evalModal">
+    <div class="modal">
+      <h3 style="margin:0 0 8px;font-size:1.05rem;">20:00 - 21:00 Günü Değerlendirme</h3>
+      <div class="field">
+        <label for="evalStepsInput">Adım Sayısı</label>
+        <input id="evalStepsInput" type="number" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="evalPagesInput">Okunan Sayfa Sayısı</label>
+        <input id="evalPagesInput" type="number" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="evalMediaInput">Hangi Film ya da Kaç Bölüm / Ne Dizisi?</label>
+        <input id="evalMediaInput" type="text" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="cancelEvalBtn" type="button">İptal</button>
+        <button class="btn btn-primary" id="saveEvalBtn" type="button">Kaydet ve Tamamlandı Yap</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <h3 id="modalTitle" style="margin:0 0 12px;font-size:1.05rem;">Saat Bloğunu Düzenle</h3>
+      <div class="field">
+        <label for="blockTitleInput">Aktivite / Plan</label>
+        <input id="blockTitleInput" type="text" />
+      </div>
+      <div class="field">
+        <label for="blockCategoryInput">Kategori</label>
+        <select id="blockCategoryInput">
+          <option value="Kişisel">Kişisel</option>
+          <option value="Sağlık & Yürüyüş">Sağlık &amp; Yürüyüş</option>
+          <option value="Odak & İş">Odak &amp; İş</option>
+          <option value="Dinlenme">Dinlenme</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field" style="margin-bottom:0;">
+          <label for="blockStartHourInput">Başlangıç Saati</label>
+          <select id="blockStartHourInput"></select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="blockEndHourInput">Bitiş Saati (Dahil)</label>
+          <select id="blockEndHourInput"></select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="cancelEditBtn" type="button">İptal</button>
+        <button class="btn btn-soft" id="applyRangeEditBtn" type="button">Aralığa Uygula</button>
+        <button class="btn btn-primary" id="saveEditBtn" type="button">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal">
+      <h3 id="historyModalTitle" style="margin:0 0 8px;font-size:1.05rem;">Arşiv Detayı</h3>
+      <p id="historyModalSummary" style="font-size:0.82rem;color:var(--muted);margin-top:0;"></p>
+      <div id="historyModalLogBox" class="now-log-box" style="display:none;margin-bottom:10px;"></div>
+      <div id="historyModalRows"></div>
+      <div class="modal-actions">
+        <button class="btn btn-soft" id="cloneHistoryToTodayBtn" type="button">Planı Bugüne Kopyala</button>
+        <button class="btn btn-primary" id="closeHistoryModalBtn" type="button">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BLOCKS_STORAGE_KEY = "day_flow_24h_blocks_v59";
+    const DATE_STORAGE_KEY = "day_flow_24h_last_date_v59";
+    const HISTORY_STORAGE_KEY = "day_flow_24h_history_v59";
+    const DAY_LOG_STORAGE_KEY = "day_flow_24h_day_log_v59";
+    const EVAL_HOUR = 20;
+
+    const CUSTOM_PLAN_RANGES = [
+      { start: 22, end: 5, title: "Uyku", category: "Dinlenme" },
+      { start: 6, end: 6, title: "Kişisel Bakım & Kahvaltı", category: "Kişisel" },
+      { start: 7, end: 8, title: "Yürüyüş", category: "Sağlık & Yürüyüş" },
+      { start: 9, end: 9, title: "Kişisel Bakım & Duş", category: "Kişisel" },
+      { start: 10, end: 13, title: "Kitap Okuma", category: "Odak & İş" },
+      { start: 14, end: 15, title: "Dizi / Film", category: "Dinlenme" },
+      { start: 16, end: 18, title: "Serbest Zaman", category: "Dinlenme" },
+      { start: 19, end: 19, title: "Dil Gelişimi (İngilizce)", category: "Odak & İş" },
+      { start: 20, end: 20, title: "Günü Değerlendirme", category: "Kişisel" },
+      { start: 21, end: 21, title: "Uykuya Hazırlık", category: "Dinlenme" }
+    ];
+
+    let showHourCards = false;
+    let editingHour = null;
+    let inspectingDateKey = null;
+
+    function createEmptyDayLog() { return { steps: 0, pages: 0, media: "" }; }
+    function setStatus(msg) { const el = document.getElementById("statusMessage"); if (el) el.textContent = msg; }
+    function escapeHtml(str) {
+      return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function getTodayKey(date = new Date()) {
+      return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+    }
+
+    function applyRangeToArray(arr, startH, endH, title, category, resetCompleted = false) {
+      const fn = (h) => { arr[h] = { hour: h, title, category, completed: resetCompleted ? false : Boolean(arr[h]?.completed) }; };
+      if (startH <= endH) { for (let h = startH; h <= endH; h++) fn(h); }
+      else { for (let h = startH; h < 24; h++) fn(h); for (let h = 0; h <= endH; h++) fn(h); }
+    }
+
+    function createDefaultBlocks() {
+      const base = Array.from({ length: 24 }, (_, hour) => ({ hour, title: "Serbest Zaman", category: "Dinlenme", completed: false }));
+      CUSTOM_PLAN_RANGES.forEach((r) => applyRangeToArray(base, r.start, r.end, r.title, r.category, true));
+      return base;
+    }
+
+    function loadJSON(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+    }
+
+    let blocks = (() => { const d = loadJSON(BLOCKS_STORAGE_KEY, null); return Array.isArray(d) && d.length === 24 ? d : createDefaultBlocks(); })();
+    let historyRecords = (() => { const d = loadJSON(HISTORY_STORAGE_KEY, []); return Array.isArray(d) ? d : []; })();
+    let todayLog = (() => { const d = loadJSON(DAY_LOG_STORAGE_KEY, null); return d && typeof d === "object" ? { steps: Math.max(0, Number(d.steps)||0), pages: Math.max(0, Number(d.pages)||0), media: String(d.media||"") } : createEmptyDayLog(); })();
+
+    function saveAll() {
+      try {
+        localStorage.setItem(BLOCKS_STORAGE_KEY, JSON.stringify(blocks));
+        localStorage.setItem(DATE_STORAGE_KEY, getTodayKey());
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyRecords));
+        localStorage.setItem(DAY_LOG_STORAGE_KEY, JSON.stringify(todayLog));
+      } catch {}
+    }
+
+    function formatHourRange(hour) {
+      return `${String(hour).padStart(2,"0")}:00 - ${String((hour+1)%24).padStart(2,"0")}:00`;
+    }
+
+    function getHourProgress(hour, now) {
+      const ch = now.getHours();
+      if (hour < ch) return 100;
+      if (hour > ch) return 0;
+      return Math.min(100, Math.max(0, ((now.getMinutes() + now.getSeconds() / 60) / 60) * 100));
+    }
+
+    function formatDayLogText(log) {
+      if (!log) return "";
+      const p = [];
+      if (Number(log.steps) > 0) p.push(`Adım: ${Number(log.steps).toLocaleString("tr-TR")}`);
+      if (Number(log.pages) > 0) p.push(`Sayfa: ${Number(log.pages)}`);
+      if (log.media && String(log.media).trim()) p.push(`Dizi/Film: ${String(log.media).trim()}`);
+      return p.join(" • ");
+    }
+
+    function parseDateKeyLocal(dateKey) {
+      const m = String(dateKey || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return null;
+      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+
+    function diffCalendarDays(laterDate, earlierDate) {
+      const utcLater = Date.UTC(laterDate.getFullYear(), laterDate.getMonth(), laterDate.getDate());
+      const utcEarlier = Date.UTC(earlierDate.getFullYear(), earlierDate.getMonth(), earlierDate.getDate());
+      return Math.round((utcLater - utcEarlier) / 86400000);
+    }
+
+    function isDayQualifyingForStreak(ratio) {
+      return (Number(ratio) || 0) >= 50;
+    }
+
+    function getStreak(now = new Date()) {
+      const todayKey = getTodayKey(now);
+      const todayCompletedCount = blocks.filter((b) => b.completed).length;
+      const todayRatio = Math.round((todayCompletedCount / 24) * 100);
+      const todayQualifies = isDayQualifyingForStreak(todayRatio);
+
+      const byDate = new Map();
+      for (const r of historyRecords) {
+        if (r && r.dateKey) {
+          byDate.set(r.dateKey, {
+            dateKey: r.dateKey,
+            ratio: Number(r.ratio) || 0,
+            fromHistory: true
+          });
+        }
+      }
+      // Bugün arşivlenmişse güncel gün verisiyle hizala
+      if (byDate.has(todayKey)) {
+        byDate.set(todayKey, {
+          dateKey: todayKey,
+          ratio: todayRatio,
+          fromHistory: true
+        });
+      }
+
+      const sortedKeys = Array.from(byDate.keys()).sort((a, b) => b.localeCompare(a));
+      if (!sortedKeys.length) {
+        return todayQualifies ? 1 : 0;
+      }
+
+      // En güncel kayıt bugünden 1 günden daha eskiyse seri kopmuş demektir
+      const latestDate = parseDateKeyLocal(sortedKeys[0]);
+      if (!latestDate) return todayQualifies ? 1 : 0;
+      const gapFromToday = diffCalendarDays(now, latestDate);
+      if (gapFromToday > 1) {
+        return todayQualifies ? 1 : 0;
+      }
+
+      let streak = 0;
+      let expectedDate = gapFromToday === 0 ? new Date(now.getFullYear(), now.getMonth(), now.getDate()) : latestDate;
+
+      for (const key of sortedKeys) {
+        const d = parseDateKeyLocal(key);
+        if (!d) break;
+        const dayDiff = diffCalendarDays(expectedDate, d);
+        if (dayDiff === 0) {
+          const rec = byDate.get(key);
+          if (!isDayQualifyingForStreak(rec.ratio)) break;
+          streak++;
+          expectedDate = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+        } else if (dayDiff > 0) {
+          // Arada eksik/arşivlenmemiş gün varsa seri kırılır
+          break;
+        }
+      }
+
+      // Bugün henüz arşivlenmemişse ama bugün %50+ tamamlandıysa ve seri kopuk değilse bugünü de say
+      if (!byDate.has(todayKey) && todayQualifies) {
+        if (gapFromToday === 1) {
+          streak += 1;
+        } else if (streak === 0) {
+          streak = 1;
+        }
+      }
+
+      return streak;
+    }
+
+    function upsertHistory(dateKey) {
+      const completedCount = blocks.filter((b) => b.completed).length;
+      const ratio = Math.round((completedCount / 24) * 100);
+      const snap = { dateKey, savedAt: new Date().toISOString(), completedCount, ratio, dayLog: { ...todayLog }, blocks: blocks.map((b) => ({ ...b })) };
+      const idx = historyRecords.findIndex((r) => r.dateKey === dateKey);
+      if (idx >= 0) historyRecords[idx] = snap; else historyRecords.unshift(snap);
+      historyRecords.sort((a, b) => b.dateKey.localeCompare(a.dateKey));
+      saveAll();
+    }
+
+    function renderStats(now) {
+      const s7 = historyRecords.slice(0, 7);
+      const s30 = historyRecords.slice(0, 30);
+      const ym = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-`;
+      const sm = historyRecords.filter((r) => r.dateKey.startsWith(ym));
+      const calc = (arr) => arr.length ? {
+        ratio: Math.round(arr.reduce((a,b)=>a+(Number(b.ratio)||0),0)/arr.length),
+        hours: arr.reduce((a,b)=>a+(Number(b.completedCount)||0),0),
+        steps: arr.reduce((a,b)=>a+(Number(b.dayLog?.steps)||0),0),
+        pages: arr.reduce((a,b)=>a+(Number(b.dayLog?.pages)||0),0),
+        cnt: arr.length
+      } : { ratio:0, hours:0, steps:0, pages:0, cnt:0 };
+      const r7 = calc(s7), r30 = calc(s30), rm = calc(sm);
+      document.getElementById("historyCountLabel").textContent = `${historyRecords.length} kayıt`;
+      document.getElementById("avg7DaysValue").textContent = `%${r7.ratio}`;
+      document.getElementById("avg7DaysSub").textContent = `${r7.cnt} gün • ${r7.hours} sa`;
+      document.getElementById("avg30DaysValue").textContent = `%${r30.ratio}`;
+      document.getElementById("avg30DaysSub").textContent = `${r30.cnt} gün • ${r30.hours} sa`;
+      document.getElementById("monthSummaryValue").textContent = `%${rm.ratio}`;
+      const streak = getStreak(now);
+      document.getElementById("streakValue").textContent = `${streak} gün seri • ${rm.cnt} kayıt`;
+      document.getElementById("stepsSummaryValue").textContent = `${r7.steps.toLocaleString("tr-TR")} (7g)`;
+      document.getElementById("stepsSummarySub").textContent = `30g: ${r30.steps.toLocaleString("tr-TR")} • Ay: ${rm.steps.toLocaleString("tr-TR")}`;
+      document.getElementById("pagesSummaryValue").textContent = `${r7.pages} sf (7g)`;
+      document.getElementById("pagesSummarySub").textContent = `30g: ${r30.pages} sf • Ay: ${rm.pages} sf`;
+
+      const titleEl = document.getElementById("monthCalendarTitle");
+      const gridEl = document.getElementById("monthCalendarGrid");
+      const daysInMonth = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
+      const todayKey = getTodayKey(now);
+      titleEl.textContent = `${now.toLocaleDateString("tr-TR", { month: "long", year: "numeric" })} Takvimi`;
+      const map = new Map(historyRecords.map((r) => [r.dateKey, r]));
+      gridEl.innerHTML = "";
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${ym}${String(d).padStart(2,"0")}`;
+        const rec = map.get(key);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `month-day-btn${key===todayKey?" is-today":""}${rec?(rec.ratio>=60?" high-score":" has-data"):""}`;
+        btn.innerHTML = `<span>${d}</span><span>${rec?`%${rec.ratio}`:"-"}</span>`;
+        btn.addEventListener("click", () => { if (rec) openHistoryModal(key); });
+        gridEl.appendChild(btn);
+      }
+
+      const listEl = document.getElementById("historyList");
+      listEl.innerHTML = historyRecords.length ? "" : `<div style="font-size:0.82rem;color:var(--muted);">Henüz arşiv kaydı yok.</div>`;
+      historyRecords.forEach((rec) => {
+        const item = document.createElement("div");
+        item.className = "history-item";
+        const logTxt = formatDayLogText(rec.dayLog);
+        item.innerHTML = `<div><strong>${rec.dateKey}</strong> • %${rec.ratio} (${rec.completedCount}/24 sa)${logTxt?`<div style="font-size:0.74rem;color:var(--muted);">${escapeHtml(logTxt)}</div>`:""}</div><div class="btn-row"><button class="btn view-btn" type="button">İncele</button><button class="btn btn-danger del-btn" type="button">Sil</button></div>`;
+        item.querySelector(".view-btn").addEventListener("click", () => openHistoryModal(rec.dateKey));
+        item.querySelector(".del-btn").addEventListener("click", () => { historyRecords = historyRecords.filter((x)=>x.dateKey!==rec.dateKey); saveAll(); renderStats(new Date()); });
+        listEl.appendChild(item);
+      });
+    }
+
+    function renderAll() {
+      const now = new Date();
+      const ch = now.getHours();
+      const nh = (ch + 1) % 24;
+      const dateStr = now.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" });
+      const timeStr = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+      const dtLabel = `${dateStr} • ${timeStr}`;
+
+      const completedCount = blocks.filter((b) => b.completed).length;
+      const ratio = Math.round((completedCount / 24) * 100);
+      const streak = getStreak(now);
+
+      document.getElementById("headerDateLabel").textContent = dtLabel;
+      document.getElementById("headerStreakPill").textContent = `🔥 ${streak} Gün Seri`;
+      document.getElementById("headerSummaryPill").textContent = `Özet: %${ratio}`;
+      document.getElementById("streamDateTimeLabel").textContent = dtLabel;
+
+      const cur = blocks[ch];
+      const nxt = blocks[nh];
+      const curPct = getHourProgress(ch, now);
+      const remMin = Math.max(0, 59 - now.getMinutes());
+
+      document.getElementById("nowRemainingMin").textContent = `${remMin} dk kaldı`;
+      document.getElementById("nowBlockTime").textContent = `${formatHourRange(cur.hour)} • ${cur.category}`;
+      document.getElementById("nowBlockTitle").textContent = cur.title;
+      document.getElementById("nowBlockProgressLabel").textContent = `%${Math.round(curPct)}`;
+      document.getElementById("nowBlockProgressBar").style.width = `${curPct.toFixed(1)}%`;
+      document.getElementById("toggleNowDoneBtn").classList.toggle("completed", cur.completed);
+      document.getElementById("toggleNowDoneText").textContent = cur.completed ? "Tamamlandı ✓" : "Tamamlandı Yap";
+      document.getElementById("nowTransitionNote").textContent =
+        `Sıradaki bloğa geçişe ${remMin} dk • ${cur.title} tamamlanıyor`;
+
+      const logTxt = formatDayLogText(todayLog);
+      const logBox = document.getElementById("nowDayLogPreview");
+      if (logTxt && ch >= EVAL_HOUR) { logBox.style.display = "block"; logBox.textContent = logTxt; }
+      else { logBox.style.display = "none"; }
+      document.getElementById("openNowEvalWrap").hidden = ch !== EVAL_HOUR;
+
+      const nextStart = `${String(nh).padStart(2,"0")}:00`;
+      document.getElementById("nextBlockTime").textContent = `${formatHourRange(nxt.hour)} (${nextStart}'te Başlıyor)`;
+      document.getElementById("nextBlockTitle").textContent = nxt.title;
+      document.getElementById("nextBlockCategory").textContent = `Kategori: ${nxt.category}`;
+
+      const bulletsMap = {
+        "Kişisel Bakım & Kahvaltı": "• Sabah duşu ve kişisel bakım &nbsp;• Sağlıklı sabah kahvaltısı<br>• Güne hazırlık",
+        "Yürüyüş": "• Açık havada tempolu yürüyüş &nbsp;• Temiz hava ve enerji<br>• Günlük adım hedefi",
+        "Kitap Okuma": "• Odaklı okuma süresi &nbsp;• Yeni fikirler ve notlar"
+      };
+      document.getElementById("nextBlockNote").innerHTML = bulletsMap[nxt.title] || `• ${nxt.category} bloğuna hazırlık`;
+
+      document.getElementById("completionPercent").textContent = `${ratio}%`;
+      document.getElementById("overallProgress").style.width = `${ratio}%`;
+      document.getElementById("completedStat").textContent = `🕒 ${completedCount}/24 saat`;
+      document.getElementById("completedMinutesStat").textContent = `🕒 ${completedCount * 60} dk tamamlandı`;
+      document.getElementById("remainingHoursStat").textContent = `🕒 ${Math.max(0, 23 - ch)} sa kaldı`;
+
+      const dayFrac = Math.min(1, Math.max(0, (ch * 60 + now.getMinutes() + now.getSeconds() / 60) / 1440));
+      const path = document.getElementById("streamWavePath");
+      const dot = document.getElementById("streamDot");
+      const halo = document.getElementById("streamHalo");
+      if (path && dot && typeof path.getTotalLength === "function") {
+        const pt = path.getPointAtLength(path.getTotalLength() * dayFrac);
+        dot.setAttribute("cx", pt.x.toFixed(1));
+        dot.setAttribute("cy", pt.y.toFixed(1));
+        if (halo) { halo.setAttribute("cx", pt.x.toFixed(1)); halo.setAttribute("cy", pt.y.toFixed(1)); }
+      }
+      document.getElementById("streamHourInfo").textContent = `Günün ${ch + 1}. saatindeyiz • Akış kesintisiz devam ediyor`;
+      document.getElementById("streamDayPct").textContent = `%${Math.round(dayFrac * 100)}`;
+
+      document.getElementById("toggleHourCardsText").textContent = showHourCards ? "Saat Kartlarını Gizle (24 Saat)" : "Saat Kartları Göster (24 Saat)";
+      document.getElementById("toggleHourCardsMeta").textContent = showHourCards ? "Açık ⌃" : "24 Blok ⌄";
+
+      const hourListEl = document.getElementById("hourList");
+      hourListEl.classList.toggle("open", showHourCards);
+      hourListEl.innerHTML = "";
+      const editListEl = document.getElementById("editableHourList");
+      editListEl.innerHTML = "";
+
+      blocks.forEach((b) => {
+        const makeCard = (editable) => {
+          const div = document.createElement("div");
+          div.className = `hour-card${b.hour === ch ? " current" : ""}`;
+          div.innerHTML = `<div class="hour-top"><button class="check-btn${b.completed?" done":""}" type="button">${b.completed?"✓":""}</button><div style="flex:1;"><div style="font-size:0.75rem;color:var(--muted);">${formatHourRange(b.hour)} • ${escapeHtml(b.category)}</div><div class="hour-title${b.completed?" done":""}">${escapeHtml(b.title)}</div></div>${editable?`<button class="btn edit-btn" type="button">Düzenle</button>`:""}</div>`;
+          div.querySelector(".check-btn").addEventListener("click", () => {
+            if (b.hour === EVAL_HOUR && !b.completed) { openEvalModal(); return; }
+            b.completed = !b.completed; saveAll(); renderAll();
+          });
+          if (editable) div.querySelector(".edit-btn").addEventListener("click", () => openEditModal(b.hour));
+          return div;
+        };
+        if (showHourCards) hourListEl.appendChild(makeCard(false));
+        editListEl.appendChild(makeCard(true));
+      });
+
+      renderStats(now);
+    }
+
+    function openEvalModal() {
+      document.getElementById("evalStepsInput").value = todayLog.steps > 0 ? String(todayLog.steps) : "";
+      document.getElementById("evalPagesInput").value = todayLog.pages > 0 ? String(todayLog.pages) : "";
+      document.getElementById("evalMediaInput").value = todayLog.media || "";
+      document.getElementById("evalModal").classList.add("open");
+    }
+    function closeEvalModal() { document.getElementById("evalModal").classList.remove("open"); }
+
+    function populateHourSelects() {
+      const s = document.getElementById("blockStartHourInput"), e = document.getElementById("blockEndHourInput");
+      if (s.options.length === 24) return;
+      for (let h = 0; h < 24; h++) {
+        const lbl = `${String(h).padStart(2,"0")}:00`;
+        s.add(new Option(lbl, h)); e.add(new Option(`${lbl} sonu`, h));
+      }
+    }
+
+    function openEditModal(hour) {
+      if (hour === EVAL_HOUR) { openEvalModal(); return; }
+      populateHourSelects();
+      const b = blocks.find((x) => x.hour === hour); if (!b) return;
+      editingHour = hour;
+      document.getElementById("modalTitle").textContent = `${formatHourRange(hour)} Düzenle`;
+      document.getElementById("blockTitleInput").value = b.title;
+      document.getElementById("blockCategoryInput").value = b.category;
+      document.getElementById("blockStartHourInput").value = String(hour);
+      document.getElementById("blockEndHourInput").value = String(hour);
+      document.getElementById("editModal").classList.add("open");
+    }
+    function closeEditModal() { editingHour = null; document.getElementById("editModal").classList.remove("open"); }
+
+    function openHistoryModal(dateKey) {
+      const rec = historyRecords.find((r) => r.dateKey === dateKey); if (!rec) return;
+      inspectingDateKey = dateKey;
+      document.getElementById("historyModalTitle").textContent = `${rec.dateKey} Arşivi`;
+      document.getElementById("historyModalSummary").textContent = `Tamamlanan: ${rec.completedCount}/24 saat (%${rec.ratio})`;
+      const box = document.getElementById("historyModalLogBox"), txt = formatDayLogText(rec.dayLog);
+      box.style.display = txt ? "block" : "none"; box.textContent = txt;
+      const rows = document.getElementById("historyModalRows"); rows.innerHTML = "";
+      rec.blocks.forEach((b) => {
+        const d = document.createElement("div"); d.className = "archive-row";
+        d.innerHTML = `<div><strong>${formatHourRange(b.hour)}</strong> • ${escapeHtml(b.title)}</div><div>${b.completed?"✓":"—"}</div>`;
+        rows.appendChild(d);
+      });
+      document.getElementById("historyModal").classList.add("open");
+    }
+    function closeHistoryModal() { inspectingDateKey = null; document.getElementById("historyModal").classList.remove("open"); }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === btn.dataset.target));
+      });
+    });
+
+    document.getElementById("toggleHourCardsBtn").addEventListener("click", () => { showHourCards = !showHourCards; renderAll(); });
+    document.getElementById("toggleNowDoneBtn").addEventListener("click", () => {
+      const h = new Date().getHours();
+      if (h === EVAL_HOUR && !blocks[h].completed) { openEvalModal(); return; }
+      blocks[h].completed = !blocks[h].completed; saveAll(); renderAll();
+    });
+    document.getElementById("openNowEvalBtn").addEventListener("click", openEvalModal);
+    document.getElementById("cancelEvalBtn").addEventListener("click", closeEvalModal);
+    document.getElementById("saveEvalBtn").addEventListener("click", () => {
+      todayLog = {
+        steps: Math.max(0, parseInt(document.getElementById("evalStepsInput").value || "0", 10) || 0),
+        pages: Math.max(0, parseInt(document.getElementById("evalPagesInput").value || "0", 10) || 0),
+        media: document.getElementById("evalMediaInput").value.trim()
+      };
+      blocks[EVAL_HOUR].completed = true; saveAll(); closeEvalModal(); renderAll();
+    });
+
+    const doArchive = () => { upsertHistory(getTodayKey()); renderStats(new Date()); setStatus("Gün arşive kaydedildi."); };
+    document.getElementById("quickArchiveTopBtn").addEventListener("click", doArchive);
+    document.getElementById("archiveTodayBtn").addEventListener("click", doArchive);
+
+    document.getElementById("applyQuickPlanBtn").addEventListener("click", () => {
+      const raw = document.getElementById("quickPlanInput").value;
+      raw.split(/[,;
+]+/).map((s)=>s.trim()).filter(Boolean).forEach((seg) => {
+        const rm = seg.match(/^(\d{1,2})(?::\d{2})?\s*[-–]\s*(\d{1,2})(?::\d{2})?\s+(.+)$/);
+        const sm = seg.match(/^(\d{1,2})(?::\d{2})?\s+(.+)$/);
+        if (rm) applyRangeToArray(blocks, +rm[1], +rm[2], rm[3].trim(), "Kişisel", true);
+        else if (sm) { const h = +sm[1]; if (h>=0&&h<24) { blocks[h].title = sm[2].trim(); blocks[h].completed = false; } }
+      });
+      saveAll(); renderAll(); setStatus("Plan yerleştirildi.");
+    });
+
+    document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
+    document.getElementById("saveEditBtn").addEventListener("click", () => {
+      if (editingHour === null) return;
+      const b = blocks.find((x)=>x.hour===editingHour); if (!b) return;
+      b.title = document.getElementById("blockTitleInput").value.trim() || "Serbest Zaman";
+      b.category = document.getElementById("blockCategoryInput").value;
+      saveAll(); closeEditModal(); renderAll();
+    });
+    document.getElementById("applyRangeEditBtn").addEventListener("click", () => {
+      applyRangeToArray(blocks, +document.getElementById("blockStartHourInput").value, +document.getElementById("blockEndHourInput").value,
+        document.getElementById("blockTitleInput").value.trim() || "Serbest Zaman", document.getElementById("blockCategoryInput").value, false);
+      saveAll(); closeEditModal(); renderAll();
+    });
+
+    document.getElementById("closeHistoryModalBtn").addEventListener("click", closeHistoryModal);
+    document.getElementById("cloneHistoryToTodayBtn").addEventListener("click", () => {
+      const rec = historyRecords.find((r)=>r.dateKey===inspectingDateKey); if (!rec) return;
+      blocks = rec.blocks.map((b)=>({ hour:b.hour, title:b.title, category:b.category, completed:false }));
+      saveAll(); closeHistoryModal(); renderAll();
+    });
+
+    document.getElementById("exportBackupBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ blocks, todayLog, historyRecords }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `gun-akisi-${getTodayKey()}.json`; a.click(); URL.revokeObjectURL(url);
+    });
+    document.getElementById("importBackupBtn").addEventListener("click", () => document.getElementById("backupFileInput").click());
+    document.getElementById("backupFileInput").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      try {
+        const d = JSON.parse(await f.text());
+        if (Array.isArray(d.blocks) && d.blocks.length === 24) blocks = d.blocks;
+        if (d.todayLog) todayLog = { steps: +d.todayLog.steps||0, pages: +d.todayLog.pages||0, media: String(d.todayLog.media||"") };
+        if (Array.isArray(d.historyRecords)) historyRecords = d.historyRecords;
+        saveAll(); renderAll(); setStatus("Yedek yüklendi.");
+      } catch { setStatus("Geçersiz dosya."); }
+      e.target.value = "";
+    });
+    document.getElementById("clearChecksBtn").addEventListener("click", () => { blocks.forEach((b)=>b.completed=false); saveAll(); renderAll(); });
+    document.getElementById("copySummaryBtn").addEventListener("click", async () => {
+      const done = blocks.filter((b)=>b.completed);
+      try { await navigator.clipboard.writeText(`Tamamlanan: %${Math.round((done.length/24)*100)} (${done.length}/24 saat)`); setStatus("Kopyalandı."); } catch {}
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => { blocks = createDefaultBlocks(); todayLog = createEmptyDayLog(); saveAll(); renderAll(); });
+
+    renderAll();
+    setInterval(renderAll, 15000);
+  </script>
+</body>
+</html>
