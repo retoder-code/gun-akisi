@@ -825,7 +825,7 @@
         <div class="header-pills">
           <span class="pill-date">
             <span class="pill-date-dot"></span>
-            <span id="headerDateLabel">18 Aralık Cuma • 04:59</span>
+            <span id="headerDateLabel">18 Aralık Cuma • 05:40:00</span>
           </span>
           <span class="pill-streak" id="headerStreakPill">🔥 0 Gün Seri</span>
           <span class="pill-summary" id="headerSummaryPill">Özet: %0</span>
@@ -852,17 +852,17 @@
             </svg>
             <span>ŞU AN YAPILAN</span>
           </span>
-          <span class="rem-pill" id="nowRemainingMin">1 dk kaldı</span>
+          <span class="rem-pill" id="nowRemainingMin">19 dk kaldı</span>
         </div>
 
         <div class="now-subtime">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
           </svg>
-          <span id="nowBlockTime">04:00 - 05:00 • Dinlenme</span>
+          <span id="nowBlockTime">05:00 - 06:00 • Kişisel</span>
         </div>
 
-        <div class="now-heading" id="nowBlockTitle">Uyku</div>
+        <div class="now-heading" id="nowBlockTitle">Kişisel Bakım &amp; Kahvaltı</div>
 
         <div class="now-action-row">
           <button class="done-toggle-pill" id="toggleNowDoneBtn" type="button">
@@ -871,14 +871,14 @@
             </svg>
             <span id="toggleNowDoneText">Tamamlandı Yap</span>
           </button>
-          <span class="now-pct" id="nowBlockProgressLabel">%82</span>
+          <span class="now-pct" id="nowBlockProgressLabel">%67</span>
         </div>
 
         <div class="now-track">
-          <div class="now-fill" id="nowBlockProgressBar" style="width: 82%;"></div>
+          <div class="now-fill" id="nowBlockProgressBar" style="width: 67%;"></div>
         </div>
 
-        <div class="now-note" id="nowTransitionNote">Sıradaki bloğa geçişe 1 dk • Dinlenme tamamlanıyor</div>
+        <div class="now-note" id="nowTransitionNote">Sıradaki bloğa geçişe 19 dk • Kişisel Bakım &amp; Kahvaltı tamamlanıyor</div>
         <div class="now-log-box" id="nowDayLogPreview" style="display:none;"></div>
         <div style="margin-top:8px;" id="openNowEvalWrap" hidden>
           <button class="btn btn-soft" id="openNowEvalBtn" type="button">Gün Değerlendirmesi</button>
@@ -894,17 +894,17 @@
             </svg>
             <span>SIRADAKİ BLOK</span>
           </span>
-          <span class="cat-badge" id="nextBlockCategory">Kategori: Kişisel</span>
+          <span class="cat-badge" id="nextBlockCategory">Kategori: Sağlık &amp; Yürüyüş</span>
         </div>
 
         <div class="next-subtime">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
           </svg>
-          <span id="nextBlockTime">05:00 - 06:00 (05:00'te Başlıyor)</span>
+          <span id="nextBlockTime">06:00 - 07:00 (06:00'te Başlıyor)</span>
         </div>
 
-        <div class="next-heading" id="nextBlockTitle">Kişisel Bakım &amp; Kahvaltı</div>
+        <div class="next-heading" id="nextBlockTitle">Yürüyüş</div>
         <div class="next-detail" id="nextBlockNote">• Sabah duşu ve kişisel bakım &nbsp;• Sağlıklı sabah kahvaltısı<br>• Güne hazırlık</div>
       </section>
 
@@ -944,7 +944,7 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>
             </svg>
-            <span id="streamDateTimeLabel">18 Aralık Cuma • 04:59</span>
+            <span id="streamDateTimeLabel">18 Aralık Cuma • 05:40:00</span>
           </span>
         </div>
 
@@ -999,9 +999,9 @@
         <div class="stream-bottom">
           <span class="stream-left">
             <span class="stream-dot"></span>
-            <span id="streamHourInfo">Günün 5. saatindeyiz • Akış kesintisiz devam ediyor</span>
+            <span id="streamHourInfo">Günün 6. saatindeyiz • Akış kesintisiz devam ediyor</span>
           </span>
-          <span class="stream-pct" id="streamDayPct">%21</span>
+          <span class="stream-pct" id="streamDayPct">%24</span>
         </div>
       </section>
 
@@ -1195,471 +1195,942 @@
   </div>
 
   <script>
-    const BLOCKS_STORAGE_KEY = "day_flow_24h_blocks_v59";
-    const DATE_STORAGE_KEY = "day_flow_24h_last_date_v59";
-    const HISTORY_STORAGE_KEY = "day_flow_24h_history_v59";
-    const DAY_LOG_STORAGE_KEY = "day_flow_24h_day_log_v59";
-    const EVAL_HOUR = 20;
+(function () {
+  var BLOCKS_KEY = "day_flow_24h_blocks_v516";
+  var DATE_KEY = "day_flow_24h_last_date_v516";
+  var HIST_KEY = "day_flow_24h_history_v516";
+  var LOG_KEY = "day_flow_24h_day_log_v516";
+  var EVAL_HOUR = 20;
 
-    const CUSTOM_PLAN_RANGES = [
-      { start: 22, end: 5, title: "Uyku", category: "Dinlenme" },
-      { start: 6, end: 6, title: "Kişisel Bakım & Kahvaltı", category: "Kişisel" },
-      { start: 7, end: 8, title: "Yürüyüş", category: "Sağlık & Yürüyüş" },
-      { start: 9, end: 9, title: "Kişisel Bakım & Duş", category: "Kişisel" },
-      { start: 10, end: 13, title: "Kitap Okuma", category: "Odak & İş" },
-      { start: 14, end: 15, title: "Dizi / Film", category: "Dinlenme" },
-      { start: 16, end: 18, title: "Serbest Zaman", category: "Dinlenme" },
-      { start: 19, end: 19, title: "Dil Gelişimi (İngilizce)", category: "Odak & İş" },
-      { start: 20, end: 20, title: "Günü Değerlendirme", category: "Kişisel" },
-      { start: 21, end: 21, title: "Uykuya Hazırlık", category: "Dinlenme" }
+  var CUSTOM_PLAN_RANGES = [
+    { start: 22, end: 5, title: "Uyku", category: "Dinlenme" },
+    { start: 6, end: 6, title: "Kişisel Bakım & Kahvaltı", category: "Kişisel" },
+    { start: 7, end: 8, title: "Yürüyüş", category: "Sağlık & Yürüyüş" },
+    { start: 9, end: 9, title: "Kişisel Bakım & Duş", category: "Kişisel" },
+    { start: 10, end: 13, title: "Kitap Okuma", category: "Odak & İş" },
+    { start: 14, end: 15, title: "Dizi / Film", category: "Dinlenme" },
+    { start: 16, end: 18, title: "Serbest Zaman", category: "Dinlenme" },
+    { start: 19, end: 19, title: "Dil Gelişimi (İngilizce)", category: "Odak & İş" },
+    { start: 20, end: 20, title: "Günü Değerlendirme", category: "Kişisel" },
+    { start: 21, end: 21, title: "Uykuya Hazırlık", category: "Dinlenme" }
+  ];
+
+  var showHourCards = false;
+  var editingHour = null;
+  var inspectingDateKey = null;
+  var mem = {};
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function readVal(k) {
+    try {
+      if (window.localStorage) return window.localStorage.getItem(k);
+    } catch (e) {}
+    try {
+      if (window.sessionStorage) return window.sessionStorage.getItem(k);
+    } catch (e) {}
+    return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+  }
+
+  function writeVal(k, v) {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(k, v);
+      }
+    } catch (e) {}
+    try {
+      if (window.sessionStorage) {
+        window.sessionStorage.setItem(k, v);
+      }
+    } catch (e) {}
+    mem[k] = v;
+  }
+
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + String(n);
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getTodayKey(d) {
+    var dt = d || new Date();
+    return dt.getFullYear() + "-" + pad2(dt.getMonth() + 1) + "-" + pad2(dt.getDate());
+  }
+
+  function applyRangeToArray(arr, startH, endH, title, category, resetCompleted) {
+    var h;
+    if (startH <= endH) {
+      for (h = startH; h <= endH; h++) {
+        arr[h] = {
+          hour: h,
+          title: title,
+          category: category,
+          completed: resetCompleted ? false : Boolean(arr[h] && arr[h].completed)
+        };
+      }
+    } else {
+      for (h = startH; h < 24; h++) {
+        arr[h] = {
+          hour: h,
+          title: title,
+          category: category,
+          completed: resetCompleted ? false : Boolean(arr[h] && arr[h].completed)
+        };
+      }
+      for (h = 0; h <= endH; h++) {
+        arr[h] = {
+          hour: h,
+          title: title,
+          category: category,
+          completed: resetCompleted ? false : Boolean(arr[h] && arr[h].completed)
+        };
+      }
+    }
+  }
+
+  function createDefaultBlocks() {
+    var base = [];
+    var h, i, r;
+    for (h = 0; h < 24; h++) {
+      base.push({ hour: h, title: "Serbest Zaman", category: "Dinlenme", completed: false });
+    }
+    for (i = 0; i < CUSTOM_PLAN_RANGES.length; i++) {
+      r = CUSTOM_PLAN_RANGES[i];
+      applyRangeToArray(base, r.start, r.end, r.title, r.category, true);
+    }
+    return base;
+  }
+
+  function createEmptyLog() {
+    return { steps: 0, pages: 0, media: "" };
+  }
+
+  function loadJson(key, fallback) {
+    try {
+      var raw = readVal(key);
+      if (!raw) return fallback;
+      return JSON.parse(raw);
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  var blocks = loadJson(BLOCKS_KEY, null);
+  if (!Array.isArray(blocks) || blocks.length !== 24) {
+    blocks = createDefaultBlocks();
+  }
+
+  var historyRecords = loadJson(HIST_KEY, []);
+  if (!Array.isArray(historyRecords)) {
+    historyRecords = [];
+  }
+
+  var todayLog = loadJson(LOG_KEY, null);
+  if (!todayLog || typeof todayLog !== "object") {
+    todayLog = createEmptyLog();
+  } else {
+    todayLog = {
+      steps: Math.max(0, Number(todayLog.steps) || 0),
+      pages: Math.max(0, Number(todayLog.pages) || 0),
+      media: String(todayLog.media || "")
+    };
+  }
+
+  function saveAll() {
+    writeVal(BLOCKS_KEY, JSON.stringify(blocks));
+    writeVal(DATE_KEY, getTodayKey(new Date()));
+    writeVal(HIST_KEY, JSON.stringify(historyRecords));
+    writeVal(LOG_KEY, JSON.stringify(todayLog));
+  }
+
+  function formatHourRange(hour) {
+    return pad2(hour) + ":00 - " + pad2((hour + 1) % 24) + ":00";
+  }
+
+  function getHourProgress(hour, now) {
+    var ch = now.getHours();
+    if (hour < ch) return 100;
+    if (hour > ch) return 0;
+    return Math.min(100, Math.max(0, ((now.getMinutes() + now.getSeconds() / 60) / 60) * 100));
+  }
+
+  function formatDayLogText(log) {
+    var parts = [];
+    if (!log) return "";
+    if (Number(log.steps) > 0) parts.push("Adım: " + Number(log.steps).toLocaleString("tr-TR"));
+    if (Number(log.pages) > 0) parts.push("Sayfa: " + Number(log.pages));
+    if (log.media && String(log.media).replace(/\s+/g, "").length > 0) {
+      parts.push("Dizi/Film: " + String(log.media).replace(/^\s+|\s+$/g, ""));
+    }
+    return parts.join(" • ");
+  }
+
+  function parseDateKeyLocal(dateKey) {
+    var parts = String(dateKey || "").split("-");
+    var d;
+    if (parts.length !== 3) return null;
+    d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function diffCalendarDays(laterDate, earlierDate) {
+    var u1 = Date.UTC(laterDate.getFullYear(), laterDate.getMonth(), laterDate.getDate());
+    var u2 = Date.UTC(earlierDate.getFullYear(), earlierDate.getMonth(), earlierDate.getDate());
+    return Math.round((u1 - u2) / 86400000);
+  }
+
+  function getStreak(now) {
+    var curNow = now || new Date();
+    var todayKey = getTodayKey(curNow);
+    var doneCnt = 0;
+    var i, ratio, qualifies, map, keys, latestDate, gap, streak, expected, d, diff;
+    for (i = 0; i < blocks.length; i++) {
+      if (blocks[i].completed) doneCnt++;
+    }
+    ratio = Math.round((doneCnt / 24) * 100);
+    qualifies = ratio >= 50;
+
+    map = {};
+    for (i = 0; i < historyRecords.length; i++) {
+      if (historyRecords[i] && historyRecords[i].dateKey) {
+        map[historyRecords[i].dateKey] = Number(historyRecords[i].ratio) || 0;
+      }
+    }
+    if (Object.prototype.hasOwnProperty.call(map, todayKey)) {
+      map[todayKey] = ratio;
+    }
+
+    keys = Object.keys(map).sort().reverse();
+    if (!keys.length) return qualifies ? 1 : 0;
+
+    latestDate = parseDateKeyLocal(keys[0]);
+    if (!latestDate) return qualifies ? 1 : 0;
+    gap = diffCalendarDays(curNow, latestDate);
+    if (gap > 1) return qualifies ? 1 : 0;
+
+    streak = 0;
+    expected = gap === 0
+      ? new Date(curNow.getFullYear(), curNow.getMonth(), curNow.getDate())
+      : latestDate;
+
+    for (i = 0; i < keys.length; i++) {
+      d = parseDateKeyLocal(keys[i]);
+      if (!d) break;
+      diff = diffCalendarDays(expected, d);
+      if (diff === 0) {
+        if ((Number(map[keys[i]]) || 0) < 50) break;
+        streak++;
+        expected = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+      } else if (diff > 0) {
+        break;
+      }
+    }
+
+    if (!Object.prototype.hasOwnProperty.call(map, todayKey) && qualifies) {
+      if (gap === 1) streak += 1;
+      else if (streak === 0) streak = 1;
+    }
+    return streak;
+  }
+
+  function upsertHistory(dateKey) {
+    var doneCnt = 0;
+    var i, ratio, snap, idx, copyBlocks;
+    for (i = 0; i < blocks.length; i++) {
+      if (blocks[i].completed) doneCnt++;
+    }
+    ratio = Math.round((doneCnt / 24) * 100);
+    copyBlocks = [];
+    for (i = 0; i < blocks.length; i++) {
+      copyBlocks.push({
+        hour: blocks[i].hour,
+        title: blocks[i].title,
+        category: blocks[i].category,
+        completed: Boolean(blocks[i].completed)
+      });
+    }
+    snap = {
+      dateKey: dateKey,
+      savedAt: new Date().toISOString(),
+      completedCount: doneCnt,
+      ratio: ratio,
+      dayLog: { steps: todayLog.steps, pages: todayLog.pages, media: todayLog.media },
+      blocks: copyBlocks
+    };
+    idx = -1;
+    for (i = 0; i < historyRecords.length; i++) {
+      if (historyRecords[i].dateKey === dateKey) {
+        idx = i;
+        break;
+      }
+    }
+    if (idx >= 0) historyRecords[idx] = snap;
+    else historyRecords.unshift(snap);
+    historyRecords.sort(function (a, b) {
+      return a.dateKey < b.dateKey ? 1 : (a.dateKey > b.dateKey ? -1 : 0);
+    });
+    saveAll();
+  }
+
+  function formatTurkishDate(now) {
+    var months = [
+      "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+      "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
     ];
+    var days = [
+      "Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
+    ];
+    return now.getDate() + " " + months[now.getMonth()] + " " + days[now.getDay()];
+  }
 
-    let showHourCards = false;
-    let editingHour = null;
-    let inspectingDateKey = null;
+  function formatTurkishMonthYear(now) {
+    var months = [
+      "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+      "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+    ];
+    return months[now.getMonth()] + " " + now.getFullYear();
+  }
 
-    function createEmptyDayLog() { return { steps: 0, pages: 0, media: "" }; }
-    function setStatus(msg) { const el = document.getElementById("statusMessage"); if (el) el.textContent = msg; }
-    function escapeHtml(str) {
-      return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    }
+  function renderStats(now) {
+    var curNow = now || new Date();
+    var s7 = historyRecords.slice(0, 7);
+    var s30 = historyRecords.slice(0, 30);
+    var ym = curNow.getFullYear() + "-" + pad2(curNow.getMonth() + 1) + "-";
+    var sm = [];
+    var i, r7, r30, rm, streak, titleEl, gridEl, daysInMonth, todayKey, map, d, key, rec, btn, listEl, item, logTxt;
 
-    function getTodayKey(date = new Date()) {
-      return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
-    }
-
-    function applyRangeToArray(arr, startH, endH, title, category, resetCompleted = false) {
-      const fn = (h) => { arr[h] = { hour: h, title, category, completed: resetCompleted ? false : Boolean(arr[h]?.completed) }; };
-      if (startH <= endH) { for (let h = startH; h <= endH; h++) fn(h); }
-      else { for (let h = startH; h < 24; h++) fn(h); for (let h = 0; h <= endH; h++) fn(h); }
-    }
-
-    function createDefaultBlocks() {
-      const base = Array.from({ length: 24 }, (_, hour) => ({ hour, title: "Serbest Zaman", category: "Dinlenme", completed: false }));
-      CUSTOM_PLAN_RANGES.forEach((r) => applyRangeToArray(base, r.start, r.end, r.title, r.category, true));
-      return base;
-    }
-
-    function loadJSON(key, fallback) {
-      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
-    }
-
-    let blocks = (() => { const d = loadJSON(BLOCKS_STORAGE_KEY, null); return Array.isArray(d) && d.length === 24 ? d : createDefaultBlocks(); })();
-    let historyRecords = (() => { const d = loadJSON(HISTORY_STORAGE_KEY, []); return Array.isArray(d) ? d : []; })();
-    let todayLog = (() => { const d = loadJSON(DAY_LOG_STORAGE_KEY, null); return d && typeof d === "object" ? { steps: Math.max(0, Number(d.steps)||0), pages: Math.max(0, Number(d.pages)||0), media: String(d.media||"") } : createEmptyDayLog(); })();
-
-    function saveAll() {
-      try {
-        localStorage.setItem(BLOCKS_STORAGE_KEY, JSON.stringify(blocks));
-        localStorage.setItem(DATE_STORAGE_KEY, getTodayKey());
-        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyRecords));
-        localStorage.setItem(DAY_LOG_STORAGE_KEY, JSON.stringify(todayLog));
-      } catch {}
-    }
-
-    function formatHourRange(hour) {
-      return `${String(hour).padStart(2,"0")}:00 - ${String((hour+1)%24).padStart(2,"0")}:00`;
-    }
-
-    function getHourProgress(hour, now) {
-      const ch = now.getHours();
-      if (hour < ch) return 100;
-      if (hour > ch) return 0;
-      return Math.min(100, Math.max(0, ((now.getMinutes() + now.getSeconds() / 60) / 60) * 100));
-    }
-
-    function formatDayLogText(log) {
-      if (!log) return "";
-      const p = [];
-      if (Number(log.steps) > 0) p.push(`Adım: ${Number(log.steps).toLocaleString("tr-TR")}`);
-      if (Number(log.pages) > 0) p.push(`Sayfa: ${Number(log.pages)}`);
-      if (log.media && String(log.media).trim()) p.push(`Dizi/Film: ${String(log.media).trim()}`);
-      return p.join(" • ");
-    }
-
-    function parseDateKeyLocal(dateKey) {
-      const m = String(dateKey || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (!m) return null;
-      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-      return Number.isNaN(d.getTime()) ? null : d;
-    }
-
-    function diffCalendarDays(laterDate, earlierDate) {
-      const utcLater = Date.UTC(laterDate.getFullYear(), laterDate.getMonth(), laterDate.getDate());
-      const utcEarlier = Date.UTC(earlierDate.getFullYear(), earlierDate.getMonth(), earlierDate.getDate());
-      return Math.round((utcLater - utcEarlier) / 86400000);
-    }
-
-    function isDayQualifyingForStreak(ratio) {
-      return (Number(ratio) || 0) >= 50;
-    }
-
-    function getStreak(now = new Date()) {
-      const todayKey = getTodayKey(now);
-      const todayCompletedCount = blocks.filter((b) => b.completed).length;
-      const todayRatio = Math.round((todayCompletedCount / 24) * 100);
-      const todayQualifies = isDayQualifyingForStreak(todayRatio);
-
-      const byDate = new Map();
-      for (const r of historyRecords) {
-        if (r && r.dateKey) {
-          byDate.set(r.dateKey, {
-            dateKey: r.dateKey,
-            ratio: Number(r.ratio) || 0,
-            fromHistory: true
-          });
-        }
+    for (i = 0; i < historyRecords.length; i++) {
+      if (String(historyRecords[i].dateKey || "").indexOf(ym) === 0) {
+        sm.push(historyRecords[i]);
       }
-      // Bugün arşivlenmişse güncel gün verisiyle hizala
-      if (byDate.has(todayKey)) {
-        byDate.set(todayKey, {
-          dateKey: todayKey,
-          ratio: todayRatio,
-          fromHistory: true
-        });
-      }
-
-      const sortedKeys = Array.from(byDate.keys()).sort((a, b) => b.localeCompare(a));
-      if (!sortedKeys.length) {
-        return todayQualifies ? 1 : 0;
-      }
-
-      // En güncel kayıt bugünden 1 günden daha eskiyse seri kopmuş demektir
-      const latestDate = parseDateKeyLocal(sortedKeys[0]);
-      if (!latestDate) return todayQualifies ? 1 : 0;
-      const gapFromToday = diffCalendarDays(now, latestDate);
-      if (gapFromToday > 1) {
-        return todayQualifies ? 1 : 0;
-      }
-
-      let streak = 0;
-      let expectedDate = gapFromToday === 0 ? new Date(now.getFullYear(), now.getMonth(), now.getDate()) : latestDate;
-
-      for (const key of sortedKeys) {
-        const d = parseDateKeyLocal(key);
-        if (!d) break;
-        const dayDiff = diffCalendarDays(expectedDate, d);
-        if (dayDiff === 0) {
-          const rec = byDate.get(key);
-          if (!isDayQualifyingForStreak(rec.ratio)) break;
-          streak++;
-          expectedDate = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
-        } else if (dayDiff > 0) {
-          // Arada eksik/arşivlenmemiş gün varsa seri kırılır
-          break;
-        }
-      }
-
-      // Bugün henüz arşivlenmemişse ama bugün %50+ tamamlandıysa ve seri kopuk değilse bugünü de say
-      if (!byDate.has(todayKey) && todayQualifies) {
-        if (gapFromToday === 1) {
-          streak += 1;
-        } else if (streak === 0) {
-          streak = 1;
-        }
-      }
-
-      return streak;
     }
 
-    function upsertHistory(dateKey) {
-      const completedCount = blocks.filter((b) => b.completed).length;
-      const ratio = Math.round((completedCount / 24) * 100);
-      const snap = { dateKey, savedAt: new Date().toISOString(), completedCount, ratio, dayLog: { ...todayLog }, blocks: blocks.map((b) => ({ ...b })) };
-      const idx = historyRecords.findIndex((r) => r.dateKey === dateKey);
-      if (idx >= 0) historyRecords[idx] = snap; else historyRecords.unshift(snap);
-      historyRecords.sort((a, b) => b.dateKey.localeCompare(a.dateKey));
-      saveAll();
-    }
-
-    function renderStats(now) {
-      const s7 = historyRecords.slice(0, 7);
-      const s30 = historyRecords.slice(0, 30);
-      const ym = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-`;
-      const sm = historyRecords.filter((r) => r.dateKey.startsWith(ym));
-      const calc = (arr) => arr.length ? {
-        ratio: Math.round(arr.reduce((a,b)=>a+(Number(b.ratio)||0),0)/arr.length),
-        hours: arr.reduce((a,b)=>a+(Number(b.completedCount)||0),0),
-        steps: arr.reduce((a,b)=>a+(Number(b.dayLog?.steps)||0),0),
-        pages: arr.reduce((a,b)=>a+(Number(b.dayLog?.pages)||0),0),
+    function calc(arr) {
+      var sumRatio = 0, sumHours = 0, sumSteps = 0, sumPages = 0, k;
+      if (!arr.length) return { ratio: 0, hours: 0, steps: 0, pages: 0, cnt: 0 };
+      for (k = 0; k < arr.length; k++) {
+        sumRatio += Number(arr[k].ratio) || 0;
+        sumHours += Number(arr[k].completedCount) || 0;
+        sumSteps += Number(arr[k].dayLog && arr[k].dayLog.steps) || 0;
+        sumPages += Number(arr[k].dayLog && arr[k].dayLog.pages) || 0;
+      }
+      return {
+        ratio: Math.round(sumRatio / arr.length),
+        hours: sumHours,
+        steps: sumSteps,
+        pages: sumPages,
         cnt: arr.length
-      } : { ratio:0, hours:0, steps:0, pages:0, cnt:0 };
-      const r7 = calc(s7), r30 = calc(s30), rm = calc(sm);
-      document.getElementById("historyCountLabel").textContent = `${historyRecords.length} kayıt`;
-      document.getElementById("avg7DaysValue").textContent = `%${r7.ratio}`;
-      document.getElementById("avg7DaysSub").textContent = `${r7.cnt} gün • ${r7.hours} sa`;
-      document.getElementById("avg30DaysValue").textContent = `%${r30.ratio}`;
-      document.getElementById("avg30DaysSub").textContent = `${r30.cnt} gün • ${r30.hours} sa`;
-      document.getElementById("monthSummaryValue").textContent = `%${rm.ratio}`;
-      const streak = getStreak(now);
-      document.getElementById("streakValue").textContent = `${streak} gün seri • ${rm.cnt} kayıt`;
-      document.getElementById("stepsSummaryValue").textContent = `${r7.steps.toLocaleString("tr-TR")} (7g)`;
-      document.getElementById("stepsSummarySub").textContent = `30g: ${r30.steps.toLocaleString("tr-TR")} • Ay: ${rm.steps.toLocaleString("tr-TR")}`;
-      document.getElementById("pagesSummaryValue").textContent = `${r7.pages} sf (7g)`;
-      document.getElementById("pagesSummarySub").textContent = `30g: ${r30.pages} sf • Ay: ${rm.pages} sf`;
+      };
+    }
 
-      const titleEl = document.getElementById("monthCalendarTitle");
-      const gridEl = document.getElementById("monthCalendarGrid");
-      const daysInMonth = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
-      const todayKey = getTodayKey(now);
-      titleEl.textContent = `${now.toLocaleDateString("tr-TR", { month: "long", year: "numeric" })} Takvimi`;
-      const map = new Map(historyRecords.map((r) => [r.dateKey, r]));
+    r7 = calc(s7);
+    r30 = calc(s30);
+    rm = calc(sm);
+    streak = getStreak(curNow);
+
+    if (byId("historyCountLabel")) byId("historyCountLabel").textContent = historyRecords.length + " kayıt";
+    if (byId("avg7DaysValue")) byId("avg7DaysValue").textContent = "%" + r7.ratio;
+    if (byId("avg7DaysSub")) byId("avg7DaysSub").textContent = r7.cnt + " gün • " + r7.hours + " sa";
+    if (byId("avg30DaysValue")) byId("avg30DaysValue").textContent = "%" + r30.ratio;
+    if (byId("avg30DaysSub")) byId("avg30DaysSub").textContent = r30.cnt + " gün • " + r30.hours + " sa";
+    if (byId("monthSummaryValue")) byId("monthSummaryValue").textContent = "%" + rm.ratio;
+    if (byId("streakValue")) byId("streakValue").textContent = streak + " gün seri • " + rm.cnt + " kayıt";
+    if (byId("stepsSummaryValue")) byId("stepsSummaryValue").textContent = r7.steps.toLocaleString("tr-TR") + " (7g)";
+    if (byId("stepsSummarySub")) byId("stepsSummarySub").textContent = "30g: " + r30.steps.toLocaleString("tr-TR") + " • Ay: " + rm.steps.toLocaleString("tr-TR");
+    if (byId("pagesSummaryValue")) byId("pagesSummaryValue").textContent = r7.pages + " sf (7g)";
+    if (byId("pagesSummarySub")) byId("pagesSummarySub").textContent = "30g: " + r30.pages + " sf • Ay: " + rm.pages + " sf";
+
+    titleEl = byId("monthCalendarTitle");
+    gridEl = byId("monthCalendarGrid");
+    daysInMonth = new Date(curNow.getFullYear(), curNow.getMonth() + 1, 0).getDate();
+    todayKey = getTodayKey(curNow);
+    if (titleEl) titleEl.textContent = formatTurkishMonthYear(curNow) + " Takvimi";
+
+    map = {};
+    for (i = 0; i < historyRecords.length; i++) {
+      if (historyRecords[i] && historyRecords[i].dateKey) {
+        map[historyRecords[i].dateKey] = historyRecords[i];
+      }
+    }
+
+    if (gridEl) {
       gridEl.innerHTML = "";
-      for (let d = 1; d <= daysInMonth; d++) {
-        const key = `${ym}${String(d).padStart(2,"0")}`;
-        const rec = map.get(key);
-        const btn = document.createElement("button");
+      for (d = 1; d <= daysInMonth; d++) {
+        key = ym + pad2(d);
+        rec = Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null;
+        btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `month-day-btn${key===todayKey?" is-today":""}${rec?(rec.ratio>=60?" high-score":" has-data"):""}`;
-        btn.innerHTML = `<span>${d}</span><span>${rec?`%${rec.ratio}`:"-"}</span>`;
-        btn.addEventListener("click", () => { if (rec) openHistoryModal(key); });
+        btn.className =
+          "month-day-btn" +
+          (key === todayKey ? " is-today" : "") +
+          (rec ? (rec.ratio >= 60 ? " high-score" : " has-data") : "");
+        btn.innerHTML = "<span>" + d + "</span><span>" + (rec ? ("%" + rec.ratio) : "-") + "</span>";
+        (function (kCopy, hasRec) {
+          btn.onclick = function () {
+            if (hasRec) openHistoryModal(kCopy);
+          };
+        })(key, Boolean(rec));
         gridEl.appendChild(btn);
       }
-
-      const listEl = document.getElementById("historyList");
-      listEl.innerHTML = historyRecords.length ? "" : `<div style="font-size:0.82rem;color:var(--muted);">Henüz arşiv kaydı yok.</div>`;
-      historyRecords.forEach((rec) => {
-        const item = document.createElement("div");
-        item.className = "history-item";
-        const logTxt = formatDayLogText(rec.dayLog);
-        item.innerHTML = `<div><strong>${rec.dateKey}</strong> • %${rec.ratio} (${rec.completedCount}/24 sa)${logTxt?`<div style="font-size:0.74rem;color:var(--muted);">${escapeHtml(logTxt)}</div>`:""}</div><div class="btn-row"><button class="btn view-btn" type="button">İncele</button><button class="btn btn-danger del-btn" type="button">Sil</button></div>`;
-        item.querySelector(".view-btn").addEventListener("click", () => openHistoryModal(rec.dateKey));
-        item.querySelector(".del-btn").addEventListener("click", () => { historyRecords = historyRecords.filter((x)=>x.dateKey!==rec.dateKey); saveAll(); renderStats(new Date()); });
-        listEl.appendChild(item);
-      });
     }
 
-    function renderAll() {
-      const now = new Date();
-      const ch = now.getHours();
-      const nh = (ch + 1) % 24;
-      const dateStr = now.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" });
-      const timeStr = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-      const dtLabel = `${dateStr} • ${timeStr}`;
+    listEl = byId("historyList");
+    if (listEl) {
+      listEl.innerHTML = historyRecords.length
+        ? ""
+        : '<div style="font-size:0.82rem;color:var(--muted);">Henüz arşiv kaydı yok.</div>';
+      for (i = 0; i < historyRecords.length; i++) {
+        rec = historyRecords[i];
+        item = document.createElement("div");
+        item.className = "history-item";
+        logTxt = formatDayLogText(rec.dayLog);
+        item.innerHTML =
+          "<div><strong>" +
+          esc(rec.dateKey) +
+          "</strong> • %" +
+          esc(rec.ratio) +
+          " (" +
+          esc(rec.completedCount) +
+          "/24 sa)" +
+          (logTxt ? '<div style="font-size:0.74rem;color:var(--muted);">' + esc(logTxt) + "</div>" : "") +
+          '</div><div class="btn-row"><button class="btn view-btn" type="button">İncele</button><button class="btn btn-danger del-btn" type="button">Sil</button></div>';
+        (function (dk) {
+          item.querySelector(".view-btn").onclick = function () {
+            openHistoryModal(dk);
+          };
+          item.querySelector(".del-btn").onclick = function () {
+            var nextHist = [];
+            var j;
+            for (j = 0; j < historyRecords.length; j++) {
+              if (historyRecords[j].dateKey !== dk) nextHist.push(historyRecords[j]);
+            }
+            historyRecords = nextHist;
+            saveAll();
+            renderStats(new Date());
+          };
+        })(rec.dateKey);
+        listEl.appendChild(item);
+      }
+    }
+  }
 
-      const completedCount = blocks.filter((b) => b.completed).length;
-      const ratio = Math.round((completedCount / 24) * 100);
-      const streak = getStreak(now);
+  function renderAll() {
+    var now = new Date();
+    var ch = now.getHours();
+    var nh = (ch + 1) % 24;
+    var dtLabel = formatTurkishDate(now) + " • " + pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + ":" + pad2(now.getSeconds());
+    var doneCnt = 0;
+    var i, ratio, streak, cur, nxt, curPct, remMin, logTxt, logBox, evalWrap, nextStart, bulletsMap, dayFrac, path, dot, halo, pt, hourListEl, editListEl;
 
-      document.getElementById("headerDateLabel").textContent = dtLabel;
-      document.getElementById("headerStreakPill").textContent = `🔥 ${streak} Gün Seri`;
-      document.getElementById("headerSummaryPill").textContent = `Özet: %${ratio}`;
-      document.getElementById("streamDateTimeLabel").textContent = dtLabel;
+    for (i = 0; i < blocks.length; i++) {
+      if (blocks[i].completed) doneCnt++;
+    }
+    ratio = Math.round((doneCnt / 24) * 100);
+    streak = getStreak(now);
 
-      const cur = blocks[ch];
-      const nxt = blocks[nh];
-      const curPct = getHourProgress(ch, now);
-      const remMin = Math.max(0, 59 - now.getMinutes());
+    if (byId("headerDateLabel")) byId("headerDateLabel").textContent = dtLabel;
+    if (byId("headerStreakPill")) byId("headerStreakPill").textContent = "🔥 " + streak + " Gün Seri";
+    if (byId("headerSummaryPill")) byId("headerSummaryPill").textContent = "Özet: %" + ratio;
+    if (byId("streamDateTimeLabel")) byId("streamDateTimeLabel").textContent = dtLabel;
 
-      document.getElementById("nowRemainingMin").textContent = `${remMin} dk kaldı`;
-      document.getElementById("nowBlockTime").textContent = `${formatHourRange(cur.hour)} • ${cur.category}`;
-      document.getElementById("nowBlockTitle").textContent = cur.title;
-      document.getElementById("nowBlockProgressLabel").textContent = `%${Math.round(curPct)}`;
-      document.getElementById("nowBlockProgressBar").style.width = `${curPct.toFixed(1)}%`;
-      document.getElementById("toggleNowDoneBtn").classList.toggle("completed", cur.completed);
-      document.getElementById("toggleNowDoneText").textContent = cur.completed ? "Tamamlandı ✓" : "Tamamlandı Yap";
-      document.getElementById("nowTransitionNote").textContent =
-        `Sıradaki bloğa geçişe ${remMin} dk • ${cur.title} tamamlanıyor`;
+    cur = blocks[ch];
+    nxt = blocks[nh];
+    curPct = getHourProgress(ch, now);
+    remMin = Math.max(0, 59 - now.getMinutes());
 
-      const logTxt = formatDayLogText(todayLog);
-      const logBox = document.getElementById("nowDayLogPreview");
-      if (logTxt && ch >= EVAL_HOUR) { logBox.style.display = "block"; logBox.textContent = logTxt; }
-      else { logBox.style.display = "none"; }
-      document.getElementById("openNowEvalWrap").hidden = ch !== EVAL_HOUR;
+    if (byId("nowRemainingMin")) byId("nowRemainingMin").textContent = remMin + " dk kaldı";
+    if (byId("nowBlockTime")) byId("nowBlockTime").textContent = formatHourRange(cur.hour) + " • " + cur.category;
+    if (byId("nowBlockTitle")) byId("nowBlockTitle").textContent = cur.title;
+    if (byId("nowBlockProgressLabel")) byId("nowBlockProgressLabel").textContent = "%" + Math.round(curPct);
+    if (byId("nowBlockProgressBar")) byId("nowBlockProgressBar").style.width = curPct.toFixed(1) + "%";
+    if (byId("toggleNowDoneBtn")) {
+      if (cur.completed) byId("toggleNowDoneBtn").className = "done-toggle-pill completed";
+      else byId("toggleNowDoneBtn").className = "done-toggle-pill";
+    }
+    if (byId("toggleNowDoneText")) {
+      byId("toggleNowDoneText").textContent = cur.completed ? "Tamamlandı ✓" : "Tamamlandı Yap";
+    }
+    if (byId("nowTransitionNote")) {
+      byId("nowTransitionNote").textContent = "Sıradaki bloğa geçişe " + remMin + " dk • " + cur.title + " tamamlanıyor";
+    }
 
-      const nextStart = `${String(nh).padStart(2,"0")}:00`;
-      document.getElementById("nextBlockTime").textContent = `${formatHourRange(nxt.hour)} (${nextStart}'te Başlıyor)`;
-      document.getElementById("nextBlockTitle").textContent = nxt.title;
-      document.getElementById("nextBlockCategory").textContent = `Kategori: ${nxt.category}`;
+    logTxt = formatDayLogText(todayLog);
+    logBox = byId("nowDayLogPreview");
+    if (logBox) {
+      if (logTxt && ch >= EVAL_HOUR) {
+        logBox.style.display = "block";
+        logBox.textContent = logTxt;
+      } else {
+        logBox.style.display = "none";
+      }
+    }
+    evalWrap = byId("openNowEvalWrap");
+    if (evalWrap) evalWrap.hidden = (ch !== EVAL_HOUR);
 
-      const bulletsMap = {
-        "Kişisel Bakım & Kahvaltı": "• Sabah duşu ve kişisel bakım &nbsp;• Sağlıklı sabah kahvaltısı<br>• Güne hazırlık",
-        "Yürüyüş": "• Açık havada tempolu yürüyüş &nbsp;• Temiz hava ve enerji<br>• Günlük adım hedefi",
-        "Kitap Okuma": "• Odaklı okuma süresi &nbsp;• Yeni fikirler ve notlar"
-      };
-      document.getElementById("nextBlockNote").innerHTML = bulletsMap[nxt.title] || `• ${nxt.category} bloğuna hazırlık`;
+    nextStart = pad2(nh) + ":00";
+    if (byId("nextBlockTime")) byId("nextBlockTime").textContent = formatHourRange(nxt.hour) + " (" + nextStart + "'te Başlıyor)";
+    if (byId("nextBlockTitle")) byId("nextBlockTitle").textContent = nxt.title;
+    if (byId("nextBlockCategory")) byId("nextBlockCategory").textContent = "Kategori: " + nxt.category;
 
-      document.getElementById("completionPercent").textContent = `${ratio}%`;
-      document.getElementById("overallProgress").style.width = `${ratio}%`;
-      document.getElementById("completedStat").textContent = `🕒 ${completedCount}/24 saat`;
-      document.getElementById("completedMinutesStat").textContent = `🕒 ${completedCount * 60} dk tamamlandı`;
-      document.getElementById("remainingHoursStat").textContent = `🕒 ${Math.max(0, 23 - ch)} sa kaldı`;
+    bulletsMap = {
+      "Kişisel Bakım & Kahvaltı": "• Sabah duşu ve kişisel bakım &nbsp;• Sağlıklı sabah kahvaltısı<br>• Güne hazırlık",
+      "Yürüyüş": "• Açık havada tempolu yürüyüş &nbsp;• Temiz hava ve enerji<br>• Günlük adım hedefi",
+      "Kitap Okuma": "• Odaklı okuma süresi &nbsp;• Yeni fikirler ve notlar"
+    };
+    if (byId("nextBlockNote")) {
+      byId("nextBlockNote").innerHTML = Object.prototype.hasOwnProperty.call(bulletsMap, nxt.title)
+        ? bulletsMap[nxt.title]
+        : "• " + esc(nxt.category) + " bloğuna hazırlık";
+    }
 
-      const dayFrac = Math.min(1, Math.max(0, (ch * 60 + now.getMinutes() + now.getSeconds() / 60) / 1440));
-      const path = document.getElementById("streamWavePath");
-      const dot = document.getElementById("streamDot");
-      const halo = document.getElementById("streamHalo");
+    if (byId("completionPercent")) byId("completionPercent").textContent = ratio + "%";
+    if (byId("overallProgress")) byId("overallProgress").style.width = ratio + "%";
+    if (byId("completedStat")) byId("completedStat").textContent = "🕒 " + doneCnt + "/24 saat";
+    if (byId("completedMinutesStat")) byId("completedMinutesStat").textContent = "🕒 " + (doneCnt * 60) + " dk tamamlandı";
+    if (byId("remainingHoursStat")) byId("remainingHoursStat").textContent = "🕒 " + Math.max(0, 23 - ch) + " sa kaldı";
+
+    dayFrac = Math.min(1, Math.max(0, (ch * 60 + now.getMinutes() + now.getSeconds() / 60) / 1440));
+    path = byId("streamWavePath");
+    dot = byId("streamDot");
+    halo = byId("streamHalo");
+    try {
       if (path && dot && typeof path.getTotalLength === "function") {
-        const pt = path.getPointAtLength(path.getTotalLength() * dayFrac);
+        pt = path.getPointAtLength(path.getTotalLength() * dayFrac);
         dot.setAttribute("cx", pt.x.toFixed(1));
         dot.setAttribute("cy", pt.y.toFixed(1));
-        if (halo) { halo.setAttribute("cx", pt.x.toFixed(1)); halo.setAttribute("cy", pt.y.toFixed(1)); }
+        if (halo) {
+          halo.setAttribute("cx", pt.x.toFixed(1));
+          halo.setAttribute("cy", pt.y.toFixed(1));
+        }
       }
-      document.getElementById("streamHourInfo").textContent = `Günün ${ch + 1}. saatindeyiz • Akış kesintisiz devam ediyor`;
-      document.getElementById("streamDayPct").textContent = `%${Math.round(dayFrac * 100)}`;
+    } catch (e) {}
 
-      document.getElementById("toggleHourCardsText").textContent = showHourCards ? "Saat Kartlarını Gizle (24 Saat)" : "Saat Kartları Göster (24 Saat)";
-      document.getElementById("toggleHourCardsMeta").textContent = showHourCards ? "Açık ⌃" : "24 Blok ⌄";
+    if (byId("streamHourInfo")) {
+      byId("streamHourInfo").textContent = "Günün " + (ch + 1) + ". saatindeyiz • Akış kesintisiz devam ediyor";
+    }
+    if (byId("streamDayPct")) {
+      byId("streamDayPct").textContent = "%" + Math.round(dayFrac * 100);
+    }
 
-      const hourListEl = document.getElementById("hourList");
-      hourListEl.classList.toggle("open", showHourCards);
+    if (byId("toggleHourCardsText")) {
+      byId("toggleHourCardsText").textContent = showHourCards ? "Saat Kartlarını Gizle (24 Saat)" : "Saat Kartları Göster (24 Saat)";
+    }
+    if (byId("toggleHourCardsMeta")) {
+      byId("toggleHourCardsMeta").textContent = showHourCards ? "Açık ⌃" : "24 Blok ⌄";
+    }
+
+    hourListEl = byId("hourList");
+    editListEl = byId("editableHourList");
+    if (hourListEl) {
+      hourListEl.className = showHourCards ? "hour-list open" : "hour-list";
       hourListEl.innerHTML = "";
-      const editListEl = document.getElementById("editableHourList");
+    }
+    if (editListEl) {
       editListEl.innerHTML = "";
+    }
 
-      blocks.forEach((b) => {
-        const makeCard = (editable) => {
-          const div = document.createElement("div");
-          div.className = `hour-card${b.hour === ch ? " current" : ""}`;
-          div.innerHTML = `<div class="hour-top"><button class="check-btn${b.completed?" done":""}" type="button">${b.completed?"✓":""}</button><div style="flex:1;"><div style="font-size:0.75rem;color:var(--muted);">${formatHourRange(b.hour)} • ${escapeHtml(b.category)}</div><div class="hour-title${b.completed?" done":""}">${escapeHtml(b.title)}</div></div>${editable?`<button class="btn edit-btn" type="button">Düzenle</button>`:""}</div>`;
-          div.querySelector(".check-btn").addEventListener("click", () => {
-            if (b.hour === EVAL_HOUR && !b.completed) { openEvalModal(); return; }
-            b.completed = !b.completed; saveAll(); renderAll();
-          });
-          if (editable) div.querySelector(".edit-btn").addEventListener("click", () => openEditModal(b.hour));
+    for (i = 0; i < blocks.length; i++) {
+      (function (b) {
+        function makeCard(editable) {
+          var div = document.createElement("div");
+          div.className = "hour-card" + (b.hour === ch ? " current" : "");
+          div.innerHTML =
+            '<div class="hour-top"><button class="check-btn' +
+            (b.completed ? " done" : "") +
+            '" type="button">' +
+            (b.completed ? "✓" : "") +
+            '</button><div style="flex:1;"><div style="font-size:0.75rem;color:var(--muted);">' +
+            formatHourRange(b.hour) +
+            " • " +
+            esc(b.category) +
+            '</div><div class="hour-title' +
+            (b.completed ? " done" : "") +
+            '">' +
+            esc(b.title) +
+            "</div></div>" +
+            (editable ? '<button class="btn edit-btn" type="button">Düzenle</button>' : "") +
+            "</div>";
+          div.querySelector(".check-btn").onclick = function () {
+            if (b.hour === EVAL_HOUR && !b.completed) {
+              openEvalModal();
+              return;
+            }
+            b.completed = !b.completed;
+            saveAll();
+            renderAll();
+          };
+          if (editable) {
+            div.querySelector(".edit-btn").onclick = function () {
+              openEditModal(b.hour);
+            };
+          }
           return div;
-        };
-        if (showHourCards) hourListEl.appendChild(makeCard(false));
-        editListEl.appendChild(makeCard(true));
-      });
-
-      renderStats(now);
+        }
+        if (showHourCards && hourListEl) hourListEl.appendChild(makeCard(false));
+        if (editListEl) editListEl.appendChild(makeCard(true));
+      })(blocks[i]);
     }
 
-    function openEvalModal() {
-      document.getElementById("evalStepsInput").value = todayLog.steps > 0 ? String(todayLog.steps) : "";
-      document.getElementById("evalPagesInput").value = todayLog.pages > 0 ? String(todayLog.pages) : "";
-      document.getElementById("evalMediaInput").value = todayLog.media || "";
-      document.getElementById("evalModal").classList.add("open");
-    }
-    function closeEvalModal() { document.getElementById("evalModal").classList.remove("open"); }
+    renderStats(now);
+  }
 
-    function populateHourSelects() {
-      const s = document.getElementById("blockStartHourInput"), e = document.getElementById("blockEndHourInput");
-      if (s.options.length === 24) return;
-      for (let h = 0; h < 24; h++) {
-        const lbl = `${String(h).padStart(2,"0")}:00`;
-        s.add(new Option(lbl, h)); e.add(new Option(`${lbl} sonu`, h));
+  function openEvalModal() {
+    byId("evalStepsInput").value = todayLog.steps > 0 ? String(todayLog.steps) : "";
+    byId("evalPagesInput").value = todayLog.pages > 0 ? String(todayLog.pages) : "";
+    byId("evalMediaInput").value = todayLog.media || "";
+    byId("evalModal").className = "modal-backdrop open";
+  }
+
+  function closeEvalModal() {
+    byId("evalModal").className = "modal-backdrop";
+  }
+
+  function populateHourSelects() {
+    var s = byId("blockStartHourInput");
+    var e = byId("blockEndHourInput");
+    var h, lbl, opt1, opt2;
+    if (!s || !e || s.options.length === 24) return;
+    for (h = 0; h < 24; h++) {
+      lbl = pad2(h) + ":00";
+      opt1 = document.createElement("option");
+      opt1.value = String(h);
+      opt1.text = lbl;
+      s.appendChild(opt1);
+
+      opt2 = document.createElement("option");
+      opt2.value = String(h);
+      opt2.text = lbl + " sonu";
+      e.appendChild(opt2);
+    }
+  }
+
+  function openEditModal(hour) {
+    var b = null, i;
+    if (hour === EVAL_HOUR) {
+      openEvalModal();
+      return;
+    }
+    populateHourSelects();
+    for (i = 0; i < blocks.length; i++) {
+      if (blocks[i].hour === hour) {
+        b = blocks[i];
+        break;
       }
     }
+    if (!b) return;
+    editingHour = hour;
+    byId("modalTitle").textContent = formatHourRange(hour) + " Düzenle";
+    byId("blockTitleInput").value = b.title;
+    byId("blockCategoryInput").value = b.category;
+    byId("blockStartHourInput").value = String(hour);
+    byId("blockEndHourInput").value = String(hour);
+    byId("editModal").className = "modal-backdrop open";
+  }
 
-    function openEditModal(hour) {
-      if (hour === EVAL_HOUR) { openEvalModal(); return; }
-      populateHourSelects();
-      const b = blocks.find((x) => x.hour === hour); if (!b) return;
-      editingHour = hour;
-      document.getElementById("modalTitle").textContent = `${formatHourRange(hour)} Düzenle`;
-      document.getElementById("blockTitleInput").value = b.title;
-      document.getElementById("blockCategoryInput").value = b.category;
-      document.getElementById("blockStartHourInput").value = String(hour);
-      document.getElementById("blockEndHourInput").value = String(hour);
-      document.getElementById("editModal").classList.add("open");
+  function closeEditModal() {
+    editingHour = null;
+    byId("editModal").className = "modal-backdrop";
+  }
+
+  function openHistoryModal(dateKey) {
+    var rec = null, i, box, txt, rows, d;
+    for (i = 0; i < historyRecords.length; i++) {
+      if (historyRecords[i].dateKey === dateKey) {
+        rec = historyRecords[i];
+        break;
+      }
     }
-    function closeEditModal() { editingHour = null; document.getElementById("editModal").classList.remove("open"); }
-
-    function openHistoryModal(dateKey) {
-      const rec = historyRecords.find((r) => r.dateKey === dateKey); if (!rec) return;
-      inspectingDateKey = dateKey;
-      document.getElementById("historyModalTitle").textContent = `${rec.dateKey} Arşivi`;
-      document.getElementById("historyModalSummary").textContent = `Tamamlanan: ${rec.completedCount}/24 saat (%${rec.ratio})`;
-      const box = document.getElementById("historyModalLogBox"), txt = formatDayLogText(rec.dayLog);
-      box.style.display = txt ? "block" : "none"; box.textContent = txt;
-      const rows = document.getElementById("historyModalRows"); rows.innerHTML = "";
-      rec.blocks.forEach((b) => {
-        const d = document.createElement("div"); d.className = "archive-row";
-        d.innerHTML = `<div><strong>${formatHourRange(b.hour)}</strong> • ${escapeHtml(b.title)}</div><div>${b.completed?"✓":"—"}</div>`;
+    if (!rec) return;
+    inspectingDateKey = dateKey;
+    byId("historyModalTitle").textContent = rec.dateKey + " Arşivi";
+    byId("historyModalSummary").textContent = "Tamamlanan: " + rec.completedCount + "/24 saat (%" + rec.ratio + ")";
+    box = byId("historyModalLogBox");
+    txt = formatDayLogText(rec.dayLog);
+    if (box) {
+      box.style.display = txt ? "block" : "none";
+      box.textContent = txt;
+    }
+    rows = byId("historyModalRows");
+    if (rows) {
+      rows.innerHTML = "";
+      for (i = 0; i < rec.blocks.length; i++) {
+        d = document.createElement("div");
+        d.className = "archive-row";
+        d.innerHTML =
+          "<div><strong>" +
+          formatHourRange(rec.blocks[i].hour) +
+          "</strong> • " +
+          esc(rec.blocks[i].title) +
+          "</div><div>" +
+          (rec.blocks[i].completed ? "✓" : "—") +
+          "</div>";
         rows.appendChild(d);
-      });
-      document.getElementById("historyModal").classList.add("open");
+      }
     }
-    function closeHistoryModal() { inspectingDateKey = null; document.getElementById("historyModal").classList.remove("open"); }
+    byId("historyModal").className = "modal-backdrop open";
+  }
 
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === btn.dataset.target));
-      });
-    });
+  function closeHistoryModal() {
+    inspectingDateKey = null;
+    byId("historyModal").className = "modal-backdrop";
+  }
 
-    document.getElementById("toggleHourCardsBtn").addEventListener("click", () => { showHourCards = !showHourCards; renderAll(); });
-    document.getElementById("toggleNowDoneBtn").addEventListener("click", () => {
-      const h = new Date().getHours();
-      if (h === EVAL_HOUR && !blocks[h].completed) { openEvalModal(); return; }
-      blocks[h].completed = !blocks[h].completed; saveAll(); renderAll();
-    });
-    document.getElementById("openNowEvalBtn").addEventListener("click", openEvalModal);
-    document.getElementById("cancelEvalBtn").addEventListener("click", closeEvalModal);
-    document.getElementById("saveEvalBtn").addEventListener("click", () => {
-      todayLog = {
-        steps: Math.max(0, parseInt(document.getElementById("evalStepsInput").value || "0", 10) || 0),
-        pages: Math.max(0, parseInt(document.getElementById("evalPagesInput").value || "0", 10) || 0),
-        media: document.getElementById("evalMediaInput").value.trim()
-      };
-      blocks[EVAL_HOUR].completed = true; saveAll(); closeEvalModal(); renderAll();
-    });
-
-    const doArchive = () => { upsertHistory(getTodayKey()); renderStats(new Date()); setStatus("Gün arşive kaydedildi."); };
-    document.getElementById("quickArchiveTopBtn").addEventListener("click", doArchive);
-    document.getElementById("archiveTodayBtn").addEventListener("click", doArchive);
-
-    document.getElementById("applyQuickPlanBtn").addEventListener("click", () => {
-      const raw = document.getElementById("quickPlanInput").value;
-      raw.split(/[,;
-]+/).map((s)=>s.trim()).filter(Boolean).forEach((seg) => {
-        const rm = seg.match(/^(\d{1,2})(?::\d{2})?\s*[-–]\s*(\d{1,2})(?::\d{2})?\s+(.+)$/);
-        const sm = seg.match(/^(\d{1,2})(?::\d{2})?\s+(.+)$/);
-        if (rm) applyRangeToArray(blocks, +rm[1], +rm[2], rm[3].trim(), "Kişisel", true);
-        else if (sm) { const h = +sm[1]; if (h>=0&&h<24) { blocks[h].title = sm[2].trim(); blocks[h].completed = false; } }
-      });
-      saveAll(); renderAll(); setStatus("Plan yerleştirildi.");
-    });
-
-    document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
-    document.getElementById("saveEditBtn").addEventListener("click", () => {
-      if (editingHour === null) return;
-      const b = blocks.find((x)=>x.hour===editingHour); if (!b) return;
-      b.title = document.getElementById("blockTitleInput").value.trim() || "Serbest Zaman";
-      b.category = document.getElementById("blockCategoryInput").value;
-      saveAll(); closeEditModal(); renderAll();
-    });
-    document.getElementById("applyRangeEditBtn").addEventListener("click", () => {
-      applyRangeToArray(blocks, +document.getElementById("blockStartHourInput").value, +document.getElementById("blockEndHourInput").value,
-        document.getElementById("blockTitleInput").value.trim() || "Serbest Zaman", document.getElementById("blockCategoryInput").value, false);
-      saveAll(); closeEditModal(); renderAll();
-    });
-
-    document.getElementById("closeHistoryModalBtn").addEventListener("click", closeHistoryModal);
-    document.getElementById("cloneHistoryToTodayBtn").addEventListener("click", () => {
-      const rec = historyRecords.find((r)=>r.dateKey===inspectingDateKey); if (!rec) return;
-      blocks = rec.blocks.map((b)=>({ hour:b.hour, title:b.title, category:b.category, completed:false }));
-      saveAll(); closeHistoryModal(); renderAll();
-    });
-
-    document.getElementById("exportBackupBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify({ blocks, todayLog, historyRecords }, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `gun-akisi-${getTodayKey()}.json`; a.click(); URL.revokeObjectURL(url);
-    });
-    document.getElementById("importBackupBtn").addEventListener("click", () => document.getElementById("backupFileInput").click());
-    document.getElementById("backupFileInput").addEventListener("change", async (e) => {
-      const f = e.target.files?.[0]; if (!f) return;
-      try {
-        const d = JSON.parse(await f.text());
-        if (Array.isArray(d.blocks) && d.blocks.length === 24) blocks = d.blocks;
-        if (d.todayLog) todayLog = { steps: +d.todayLog.steps||0, pages: +d.todayLog.pages||0, media: String(d.todayLog.media||"") };
-        if (Array.isArray(d.historyRecords)) historyRecords = d.historyRecords;
-        saveAll(); renderAll(); setStatus("Yedek yüklendi.");
-      } catch { setStatus("Geçersiz dosya."); }
-      e.target.value = "";
-    });
-    document.getElementById("clearChecksBtn").addEventListener("click", () => { blocks.forEach((b)=>b.completed=false); saveAll(); renderAll(); });
-    document.getElementById("copySummaryBtn").addEventListener("click", async () => {
-      const done = blocks.filter((b)=>b.completed);
-      try { await navigator.clipboard.writeText(`Tamamlanan: %${Math.round((done.length/24)*100)} (${done.length}/24 saat)`); setStatus("Kopyalandı."); } catch {}
-    });
-    document.getElementById("resetBtn").addEventListener("click", () => { blocks = createDefaultBlocks(); todayLog = createEmptyDayLog(); saveAll(); renderAll(); });
-
+  function switchTab(targetId) {
+    var navBtns = document.querySelectorAll(".nav-btn");
+    var screens = document.querySelectorAll(".screen");
+    var i;
+    for (i = 0; i < navBtns.length; i++) {
+      var t = navBtns[i].getAttribute("data-target");
+      navBtns[i].className = (t === targetId) ? "nav-btn active" : "nav-btn";
+    }
+    for (i = 0; i < screens.length; i++) {
+      screens[i].className = (screens[i].id === targetId) ? "screen active" : "screen";
+    }
     renderAll();
-    setInterval(renderAll, 15000);
-  </script>
+  }
+
+  function bindEvents() {
+    var navBtns = document.querySelectorAll(".nav-btn");
+    var i, doArchive;
+    for (i = 0; i < navBtns.length; i++) {
+      (function (btn) {
+        btn.onclick = function () {
+          switchTab(btn.getAttribute("data-target"));
+        };
+      })(navBtns[i]);
+    }
+
+    if (byId("toggleHourCardsBtn")) {
+      byId("toggleHourCardsBtn").onclick = function () {
+        showHourCards = !showHourCards;
+        renderAll();
+      };
+    }
+
+    if (byId("toggleNowDoneBtn")) {
+      byId("toggleNowDoneBtn").onclick = function () {
+        var h = new Date().getHours();
+        if (h === EVAL_HOUR && !blocks[h].completed) {
+          openEvalModal();
+          return;
+        }
+        blocks[h].completed = !blocks[h].completed;
+        saveAll();
+        renderAll();
+      };
+    }
+
+    if (byId("openNowEvalBtn")) byId("openNowEvalBtn").onclick = openEvalModal;
+    if (byId("cancelEvalBtn")) byId("cancelEvalBtn").onclick = closeEvalModal;
+    if (byId("saveEvalBtn")) {
+      byId("saveEvalBtn").onclick = function () {
+        todayLog = {
+          steps: Math.max(0, parseInt(byId("evalStepsInput").value || "0", 10) || 0),
+          pages: Math.max(0, parseInt(byId("evalPagesInput").value || "0", 10) || 0),
+          media: String(byId("evalMediaInput").value || "").replace(/^\s+|\s+$/g, "")
+        };
+        blocks[EVAL_HOUR].completed = true;
+        saveAll();
+        closeEvalModal();
+        renderAll();
+      };
+    }
+
+    doArchive = function () {
+      upsertHistory(getTodayKey(new Date()));
+      renderAll();
+      if (byId("statusMessage")) byId("statusMessage").textContent = "Gün arşive kaydedildi.";
+    };
+
+    if (byId("quickArchiveTopBtn")) byId("quickArchiveTopBtn").onclick = doArchive;
+    if (byId("archiveTodayBtn")) byId("archiveTodayBtn").onclick = doArchive;
+
+    if (byId("applyQuickPlanBtn")) {
+      byId("applyQuickPlanBtn").onclick = function () {
+        var raw = String(byId("quickPlanInput").value || "");
+        var parts = raw.split(",");
+        var j, seg, rm, sm, h;
+        for (j = 0; j < parts.length; j++) {
+          seg = parts[j].replace(/^\s+|\s+$/g, "");
+          if (!seg) continue;
+          rm = seg.match(/^(\d{1,2})(?::\d{2})?\s*-\s*(\d{1,2})(?::\d{2})?\s+(.+)$/);
+          sm = seg.match(/^(\d{1,2})(?::\d{2})?\s+(.+)$/);
+          if (rm) {
+            applyRangeToArray(blocks, Number(rm[1]), Number(rm[2]), rm[3].replace(/^\s+|\s+$/g, ""), "Kişisel", true);
+          } else if (sm) {
+            h = Number(sm[1]);
+            if (h >= 0 && h < 24) {
+              blocks[h].title = sm[2].replace(/^\s+|\s+$/g, "");
+              blocks[h].completed = false;
+            }
+          }
+        }
+        saveAll();
+        renderAll();
+        if (byId("statusMessage")) byId("statusMessage").textContent = "Plan yerleştirildi.";
+      };
+    }
+
+    if (byId("cancelEditBtn")) byId("cancelEditBtn").onclick = closeEditModal;
+    if (byId("saveEditBtn")) {
+      byId("saveEditBtn").onclick = function () {
+        var b = null, j;
+        if (editingHour === null) return;
+        for (j = 0; j < blocks.length; j++) {
+          if (blocks[j].hour === editingHour) {
+            b = blocks[j];
+            break;
+          }
+        }
+        if (!b) return;
+        b.title = String(byId("blockTitleInput").value || "").replace(/^\s+|\s+$/g, "") || "Serbest Zaman";
+        b.category = byId("blockCategoryInput").value;
+        saveAll();
+        closeEditModal();
+        renderAll();
+      };
+    }
+    if (byId("applyRangeEditBtn")) {
+      byId("applyRangeEditBtn").onclick = function () {
+        applyRangeToArray(
+          blocks,
+          Number(byId("blockStartHourInput").value),
+          Number(byId("blockEndHourInput").value),
+          String(byId("blockTitleInput").value || "").replace(/^\s+|\s+$/g, "") || "Serbest Zaman",
+          byId("blockCategoryInput").value,
+          false
+        );
+        saveAll();
+        closeEditModal();
+        renderAll();
+      };
+    }
+
+    if (byId("closeHistoryModalBtn")) byId("closeHistoryModalBtn").onclick = closeHistoryModal;
+    if (byId("cloneHistoryToTodayBtn")) {
+      byId("cloneHistoryToTodayBtn").onclick = function () {
+        var rec = null, j, k;
+        for (j = 0; j < historyRecords.length; j++) {
+          if (historyRecords[j].dateKey === inspectingDateKey) {
+            rec = historyRecords[j];
+            break;
+          }
+        }
+        if (!rec) return;
+        blocks = [];
+        for (k = 0; k < rec.blocks.length; k++) {
+          blocks.push({
+            hour: rec.blocks[k].hour,
+            title: rec.blocks[k].title,
+            category: rec.blocks[k].category,
+            completed: false
+          });
+        }
+        saveAll();
+        closeHistoryModal();
+        renderAll();
+      };
+    }
+
+    if (byId("exportBackupBtn")) {
+      byId("exportBackupBtn").onclick = function () {
+        var blob, url, a;
+        try {
+          blob = new Blob([JSON.stringify({ blocks: blocks, todayLog: todayLog, historyRecords: historyRecords }, null, 2)], { type: "application/json" });
+          url = URL.createObjectURL(blob);
+          a = document.createElement("a");
+          a.href = url;
+          a.download = "gun-akisi-" + getTodayKey(new Date()) + ".json";
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        } catch (e) {}
+      };
+    }
+    if (byId("importBackupBtn")) {
+      byId("importBackupBtn").onclick = function () {
+        if (byId("backupFileInput")) byId("backupFileInput").click();
+      };
+    }
+    if (byId("backupFileInput")) {
+      byId("backupFileInput").onchange = function (e) {
+        var f = e.target.files && e.target.files[0];
+        var reader;
+        if (!f || typeof FileReader === "undefined") return;
+        reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var d = JSON.parse(String(reader.result || "{}"));
+            if (Array.isArray(d.blocks) && d.blocks.length === 24) blocks = d.blocks;
+            if (d.todayLog) {
+              todayLog = {
+                steps: Number(d.todayLog.steps) || 0,
+                pages: Number(d.todayLog.pages) || 0,
+                media: String(d.todayLog.media || "")
+              };
+            }
+            if (Array.isArray(d.historyRecords)) historyRecords = d.historyRecords;
+            saveAll();
+            renderAll();
+            if (byId("statusMessage")) byId("statusMessage").textContent = "Yedek yüklendi.";
+          } catch (err) {
+            if (byId("statusMessage")) byId("statusMessage").textContent = "Geçersiz dosya.";
+          }
+        };
+        reader.readAsText(f);
+        e.target.value = "";
+      };
+    }
+    if (byId("clearChecksBtn")) {
+      byId("clearChecksBtn").onclick = function () {
+        var j;
+        for (j = 0; j < blocks.length; j++) blocks[j].completed = false;
+        saveAll();
+        renderAll();
+      };
+    }
+    if (byId("copySummaryBtn")) {
+      byId("copySummaryBtn").onclick = function () {
+        var doneCnt = 0, j, text;
+        for (j = 0; j < blocks.length; j++) if (blocks[j].completed) doneCnt++;
+        text = "Tamamlanan: %" + Math.round((doneCnt / 24) * 100) + " (" + doneCnt + "/24 saat)";
+        if (byId("statusMessage")) byId("statusMessage").textContent = text;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text);
+          }
+        } catch (e) {}
+      };
+    }
+    if (byId("resetBtn")) {
+      byId("resetBtn").onclick = function () {
+        blocks = createDefaultBlocks();
+        todayLog = createEmptyLog();
+        saveAll();
+        renderAll();
+      };
+    }
+  }
+
+  function startApp() {
+    bindEvents();
+    renderAll();
+    setInterval(renderAll, 1000);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startApp);
+  } else {
+    startApp();
+  }
+})();
+</script>
 </body>
 </html>
