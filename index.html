@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Gün Akışı" />
   <meta name="theme-color" content="#14161b" />
-  <title>24 Saatlik Gün Akışı v5.0</title>
+  <title>24 Saatlik Gün Akışı v5.1</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -152,12 +152,24 @@
       margin-top: 4px;
     }
 
+    .focus-log-preview {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      border-radius: 10px;
+      padding: 8px 10px;
+      line-height: 1.4;
+    }
+
     .focus-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       margin-top: 12px;
+      flex-wrap: wrap;
     }
 
     .focus-pct {
@@ -355,6 +367,13 @@
     .period-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin-top: 10px;
     }
@@ -628,7 +647,7 @@
     }
   </style>
 </head>
-<body>
+  <body>
   <div class="container">
     <div class="top-bar">
       <div>
@@ -648,8 +667,12 @@
           </div>
           <div class="focus-time" id="nowBlockTime">--:-- - --:--</div>
           <div class="focus-title" id="nowBlockTitle">Yükleniyor...</div>
+          <div class="focus-log-preview" id="nowDayLogPreview" style="display:none;"></div>
           <div class="focus-actions">
-            <button class="btn btn-primary" id="toggleNowDoneBtn" type="button">Tamamlandı Yap</button>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="toggleNowDoneBtn" type="button">Tamamlandı Yap</button>
+              <button class="btn btn-soft" id="openNowEvalBtn" type="button" style="display:none;">Gün Değerlendirmesi</button>
+            </div>
             <span class="focus-pct" id="nowBlockProgressLabel">%0</span>
           </div>
           <div class="progress-track" style="margin-top: 10px; height: 7px;">
@@ -697,7 +720,7 @@
           <span style="font-size:0.78rem;color:var(--muted);" id="historyCountLabel">0 kayıt</span>
         </div>
         <div style="font-size:0.8rem;color:var(--muted);">
-          Arşivlenen günlere göre dönemsel performansın ve ritim özetin.
+          Arşivlenen günlere ve gün değerlendirme kayıtlarına göre dönemsel performansın.
         </div>
 
         <div class="period-grid">
@@ -718,8 +741,21 @@
           </div>
         </div>
 
+        <div class="metric-grid">
+          <div class="stat-box">
+            <div class="stat-label">Toplam Adım (7g / 30g / Ay)</div>
+            <div class="stat-value" id="stepsSummaryValue">0</div>
+            <div class="stat-sub" id="stepsSummarySub">30g: 0 • Ay: 0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Okunan Sayfa (7g / 30g / Ay)</div>
+            <div class="stat-value" id="pagesSummaryValue">0 sf</div>
+            <div class="stat-sub" id="pagesSummarySub">30g: 0 sf • Ay: 0 sf</div>
+          </div>
+        </div>
+
         <div class="insight-box" id="smartSummaryBox">
-          <strong>Özet &amp; Öneri:</strong> Henüz arşiv kaydı yok. Bugünü arşivledikçe 7/30 günlük ortalaman ve en güçlü/aksayan blokların burada görünecek.
+          <strong>Özet &amp; Öneri:</strong> Henüz arşiv kaydı yok. 20:00–21:00 gün değerlendirmesini doldurup <strong>Günü Arşivle</strong> ile ilk kaydını ekleyebilirsin.
         </div>
       </div>
 
@@ -772,7 +808,7 @@
       <div class="card">
         <div class="dashboard-title" style="margin-bottom: 4px;">Tüm Saatleri Düzenle</div>
         <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">
-          İstediğin saat bloğuna basarak başlığı, kategoriyi veya saat aralığını değiştirebilirsin.
+          20:00–21:00 Günü değerlendirme bloğunda adım, sayfa ve dizi/film girebilir; diğer bloklarda planı düzenleyebilirsin.
         </div>
         <div class="hour-list open" id="editableHourList"></div>
       </div>
@@ -787,6 +823,32 @@
       <button class="nav-btn" data-target="screen-settings" type="button">Ayarlar</button>
     </div>
   </nav>
+
+  <!-- GÜN DEĞERLENDİRME MODALI (20:00 - 21:00) -->
+  <div class="modal-backdrop" id="evalModal">
+    <div class="modal">
+      <h3 style="margin:0 0 6px;font-size:1.05rem;">20:00 - 21:00 Günü Değerlendirme</h3>
+      <p style="font-size:0.8rem;color:var(--muted);margin:0 0 12px;">
+        Bugünkü yürüyüş adımını, okuduğun sayfa sayısını ve izlediğin dizi/filmi kaydedip bloğu tamamlandı işaretleyebilirsin.
+      </p>
+      <div class="field">
+        <label for="evalStepsInput">Adım Sayısı</label>
+        <input id="evalStepsInput" type="number" min="0" step="1" placeholder="Örn: 8500" />
+      </div>
+      <div class="field">
+        <label for="evalPagesInput">Okunan Sayfa Sayısı</label>
+        <input id="evalPagesInput" type="number" min="0" step="1" placeholder="Örn: 40" />
+      </div>
+      <div class="field">
+        <label for="evalMediaInput">Hangi Film ya da Kaç Bölüm / Ne Dizisi?</label>
+        <input id="evalMediaInput" type="text" placeholder="Örn: Severance 1. sezon 3. bölüm veya Interstellar (film)" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="cancelEvalBtn" type="button">İptal</button>
+        <button class="btn btn-primary" id="saveEvalBtn" type="button">Kaydet ve Tamamlandı Yap</button>
+      </div>
+    </div>
+  </div>
 
   <!-- SAAT BLOĞU / ARALIK DÜZENLEME MODALI -->
   <div class="modal-backdrop" id="editModal">
@@ -828,6 +890,7 @@
     <div class="modal">
       <h3 id="historyModalTitle" style="margin:0 0 8px;font-size:1.05rem;">Arşiv Detayı</h3>
       <p id="historyModalSummary" style="font-size:0.84rem;color:var(--muted);margin-top:0;"></p>
+      <div id="historyModalLogBox" class="focus-log-preview" style="display:none;margin-bottom:10px;"></div>
       <div id="historyModalRows"></div>
       <div class="modal-actions">
         <button class="btn btn-soft" id="cloneHistoryToTodayBtn" type="button">Planı Bugüne Kopyala</button>
@@ -837,10 +900,12 @@
   </div>
 
   <script>
-    const BLOCKS_STORAGE_KEY = "day_flow_24h_blocks_v50";
-    const DATE_STORAGE_KEY = "day_flow_24h_last_date_v50";
-    const HISTORY_STORAGE_KEY = "day_flow_24h_history_v50";
+    const BLOCKS_STORAGE_KEY = "day_flow_24h_blocks_v51";
+    const DATE_STORAGE_KEY = "day_flow_24h_last_date_v51";
+    const HISTORY_STORAGE_KEY = "day_flow_24h_history_v51";
+    const DAY_LOG_STORAGE_KEY = "day_flow_24h_day_log_v51";
     const CATEGORIES = ["Kişisel", "Sağlık & Yürüyüş", "Odak & İş", "Dinlenme"];
+    const EVAL_HOUR = 20;
 
     const CUSTOM_PLAN_RANGES = [
       { start: 22, end: 5, title: "Uyku", category: "Dinlenme" },
@@ -858,6 +923,10 @@
     let showHourCards = false;
     let editingHour = null;
     let inspectingDateKey = null;
+
+    function createEmptyDayLog() {
+      return { steps: 0, pages: 0, media: "" };
+    }
 
     function setStatus(msg) {
       const el = document.getElementById("statusMessage");
@@ -935,8 +1004,24 @@
       }
     }
 
+    function loadDayLog() {
+      try {
+        const raw = localStorage.getItem(DAY_LOG_STORAGE_KEY);
+        if (!raw) return createEmptyDayLog();
+        const parsed = JSON.parse(raw);
+        return {
+          steps: Math.max(0, Number(parsed.steps) || 0),
+          pages: Math.max(0, Number(parsed.pages) || 0),
+          media: String(parsed.media || "")
+        };
+      } catch {
+        return createEmptyDayLog();
+      }
+    }
+
     let blocks = loadBlocks();
     let historyRecords = loadHistory();
+    let todayLog = loadDayLog();
 
     function saveBlocks() {
       try {
@@ -951,7 +1036,22 @@
       } catch {}
     }
 
-    function upsertHistoryRecord(dateKey, sourceBlocks) {
+    function saveDayLog() {
+      try {
+        localStorage.setItem(DAY_LOG_STORAGE_KEY, JSON.stringify(todayLog));
+      } catch {}
+    }
+
+    function formatDayLogText(log) {
+      if (!log) return "";
+      const parts = [];
+      if (Number(log.steps) > 0) parts.push(`Adım: ${Number(log.steps).toLocaleString("tr-TR")}`);
+      if (Number(log.pages) > 0) parts.push(`Sayfa: ${Number(log.pages)}`);
+      if (log.media && String(log.media).trim()) parts.push(`Dizi/Film: ${String(log.media).trim()}`);
+      return parts.join(" • ");
+    }
+
+    function upsertHistoryRecord(dateKey, sourceBlocks, sourceLog) {
       const completedCount = sourceBlocks.filter((b) => b.completed).length;
       const ratio = Math.round((completedCount / 24) * 100);
       const snapshot = {
@@ -959,6 +1059,11 @@
         savedAt: new Date().toISOString(),
         completedCount,
         ratio,
+        dayLog: {
+          steps: Math.max(0, Number(sourceLog?.steps) || 0),
+          pages: Math.max(0, Number(sourceLog?.pages) || 0),
+          media: String(sourceLog?.media || "")
+        },
         blocks: sourceBlocks.map((b) => ({ ...b }))
       };
       const idx = historyRecords.findIndex((r) => r.dateKey === dateKey);
@@ -974,9 +1079,11 @@
       try {
         const savedDate = localStorage.getItem(DATE_STORAGE_KEY);
         if (savedDate && savedDate !== todayKey) {
-          upsertHistoryRecord(savedDate, blocks);
+          upsertHistoryRecord(savedDate, blocks, todayLog);
           blocks = blocks.map((b) => ({ ...b, completed: false }));
+          todayLog = createEmptyDayLog();
           saveBlocks();
+          saveDayLog();
         } else if (!savedDate) {
           localStorage.setItem(DATE_STORAGE_KEY, todayKey);
         }
@@ -1044,6 +1151,17 @@
       }
     }
 
+    function openEvalModal() {
+      document.getElementById("evalStepsInput").value = todayLog.steps > 0 ? String(todayLog.steps) : "";
+      document.getElementById("evalPagesInput").value = todayLog.pages > 0 ? String(todayLog.pages) : "";
+      document.getElementById("evalMediaInput").value = todayLog.media || "";
+      document.getElementById("evalModal").classList.add("open");
+    }
+
+    function closeEvalModal() {
+      document.getElementById("evalModal").classList.remove("open");
+    }
+
     function populateHourSelects() {
       const startSel = document.getElementById("blockStartHourInput");
       const endSel = document.getElementById("blockEndHourInput");
@@ -1056,6 +1174,10 @@
     }
 
     function openEditModal(hour) {
+      if (hour === EVAL_HOUR) {
+        openEvalModal();
+        return;
+      }
       populateHourSelects();
       const target = blocks.find((b) => b.hour === hour);
       if (!target) return;
@@ -1080,6 +1202,16 @@
       document.getElementById("historyModalTitle").textContent = `${rec.dateKey} Arşivi`;
       document.getElementById("historyModalSummary").textContent =
         `${formatDisplayDate(rec.dateKey)} — Tamamlanan: ${rec.completedCount}/24 saat (%${rec.ratio})`;
+
+      const logBox = document.getElementById("historyModalLogBox");
+      const logText = formatDayLogText(rec.dayLog);
+      if (logText) {
+        logBox.style.display = "block";
+        logBox.textContent = logText;
+      } else {
+        logBox.style.display = "none";
+      }
+
       const rows = document.getElementById("historyModalRows");
       rows.innerHTML = "";
       rec.blocks.forEach((b) => {
@@ -1103,10 +1235,22 @@
     }
 
     function computePeriodStats(records) {
-      if (!records.length) return { avgRatio: 0, totalHours: 0, count: 0 };
+      if (!records.length) return { avgRatio: 0, totalHours: 0, totalSteps: 0, totalPages: 0, mediaList: [], count: 0 };
       const totalRatio = records.reduce((acc, r) => acc + (Number(r.ratio) || 0), 0);
       const totalHours = records.reduce((acc, r) => acc + (Number(r.completedCount) || 0), 0);
-      return { avgRatio: Math.round(totalRatio / records.length), totalHours, count: records.length };
+      const totalSteps = records.reduce((acc, r) => acc + (Number(r.dayLog?.steps) || 0), 0);
+      const totalPages = records.reduce((acc, r) => acc + (Number(r.dayLog?.pages) || 0), 0);
+      const mediaList = records
+        .map((r) => r.dayLog?.media && String(r.dayLog.media).trim())
+        .filter(Boolean);
+      return {
+        avgRatio: Math.round(totalRatio / records.length),
+        totalHours,
+        totalSteps,
+        totalPages,
+        mediaList,
+        count: records.length
+      };
     }
 
     function renderStatsScreen(now) {
@@ -1133,30 +1277,26 @@
       }
       document.getElementById("streakValue").textContent = `${streak} gün seri • ${sMonth.count} kayıt`;
 
+      document.getElementById("stepsSummaryValue").textContent = `${s7.totalSteps.toLocaleString("tr-TR")} (7g)`;
+      document.getElementById("stepsSummarySub").textContent =
+        `30g: ${s30.totalSteps.toLocaleString("tr-TR")} • Ay: ${sMonth.totalSteps.toLocaleString("tr-TR")}`;
+
+      document.getElementById("pagesSummaryValue").textContent = `${s7.totalPages} sf (7g)`;
+      document.getElementById("pagesSummarySub").textContent =
+        `30g: ${s30.totalPages} sf • Ay: ${sMonth.totalPages} sf`;
+
       const summaryBox = document.getElementById("smartSummaryBox");
       if (!historyRecords.length) {
+        const liveLogText = formatDayLogText(todayLog);
         summaryBox.innerHTML =
-          `<strong>Özet &amp; Öneri:</strong> Planında 10:00–14:00 kitap okuma ve 14:00–16:00 dizi film dengesi kurulu. Gün sonunda <strong>Günü Arşivle</strong> ile ilk kaydını ekleyebilirsin.`;
+          `<strong>Özet &amp; Öneri:</strong> Henüz arşiv kaydı yok${liveLogText ? ` (Bugün notun: <strong>${escapeHtml(liveLogText)}</strong>)` : ""}. ` +
+          `20:00–21:00 gün değerlendirmesini doldurup <strong>Günü Arşivle</strong> ile ilk kaydını ekleyebilirsin.`;
       } else {
-        const missedByHour = new Map();
-        last30.forEach((rec) => {
-          if (Array.isArray(rec.blocks)) {
-            rec.blocks.forEach((b) => {
-              if (!b.completed && b.category !== "Dinlenme") {
-                const key = `${formatHourRange(b.hour)} ${b.title}`;
-                missedByHour.set(key, (missedByHour.get(key) || 0) + 1);
-              }
-            });
-          }
-        });
-        const topMissed = [...missedByHour.entries()].sort((a, b) => b[1] - a[1])[0];
-        const frictionNote = topMissed
-          ? `En çok aksayan aktif blok: <strong>${escapeHtml(topMissed[0])}</strong> (${topMissed[1]} gün). Saatini veya süresini esnetmeyi deneyebilirsin.`
-          : "Aktif bloklarda belirgin bir aksama görünmüyor; ritim dengeli.";
-
+        const recentMedia = s7.mediaList.slice(0, 2).join(", ");
+        const mediaText = recentMedia ? ` Son dizi/film: <strong>${escapeHtml(recentMedia)}</strong>.` : "";
         summaryBox.innerHTML =
-          `<strong>Dönemsel Özet:</strong> 7 gün <strong>%${s7.avgRatio}</strong> • 30 gün <strong>%${s30.avgRatio}</strong> • Bu ay <strong>${sMonth.totalHours} saat</strong>.<br>` +
-          `<span style="color:var(--muted);"><strong>Ritim Notu:</strong> ${frictionNote}</span>`;
+          `<strong>Dönemsel Özet:</strong> 7 gün <strong>%${s7.avgRatio}</strong> (${s7.totalSteps.toLocaleString("tr-TR")} adım, ${s7.totalPages} sf) • ` +
+          `30 gün <strong>%${s30.avgRatio}</strong> (${s30.totalSteps.toLocaleString("tr-TR")} adım, ${s30.totalPages} sf).${mediaText}`;
       }
 
       const titleEl = document.getElementById("monthCalendarTitle");
@@ -1192,10 +1332,11 @@
       historyRecords.forEach((rec) => {
         const item = document.createElement("div");
         item.className = "history-item";
+        const logText = formatDayLogText(rec.dayLog);
         item.innerHTML = `
           <div>
             <div style="font-size:0.9rem;font-weight:700;">${rec.dateKey} • ${escapeHtml(formatDisplayDate(rec.dateKey))}</div>
-            <div style="font-size:0.78rem;color:var(--muted);">Tamamlanma: %${rec.ratio} (${rec.completedCount}/24 sa)</div>
+            <div style="font-size:0.78rem;color:var(--muted);">Tamamlanma: %${rec.ratio} (${rec.completedCount}/24 sa)${logText ? ` • ${escapeHtml(logText)}` : ""}</div>
           </div>
           <div class="btn-row">
             <button class="btn view-btn" type="button">İncele</button>
@@ -1216,6 +1357,10 @@
       const isCurrent = block.hour === currentHour;
       const isNext = block.hour === nextHour;
       const progress = getHourProgress(block.hour, now);
+      const isEval = block.hour === EVAL_HOUR;
+      const evalSummary = isEval ? formatDayLogText(todayLog) : "";
+      const actionLabel = isEval ? (evalSummary ? "Değerlendirmeyi Düzenle" : "Değerlendir & Tamamla") : "Düzenle";
+
       return `
         <div class="hour-top">
           <button class="check-btn${block.completed ? " done" : ""}" type="button" aria-label="Tamamlandı">${block.completed ? "✓" : ""}</button>
@@ -1227,8 +1372,9 @@
               <span class="pill-cat">${block.category}</span>
             </div>
             <div class="hour-title${block.completed ? " done" : ""}">${escapeHtml(block.title)}</div>
+            ${evalSummary ? `<div style="font-size:0.78rem;color:var(--accent);margin-top:4px;font-weight:600;">${escapeHtml(evalSummary)}</div>` : ""}
           </div>
-          ${isEditable ? `<button class="btn edit-btn" type="button" style="padding:6px 10px;">Düzenle</button>` : ""}
+          ${isEditable ? `<button class="btn edit-btn" type="button" style="padding:6px 10px;">${actionLabel}</button>` : ""}
         </div>
         <div class="hour-progress-track">
           <div class="hour-progress-fill" style="width:${progress.toFixed(1)}%"></div>
@@ -1256,6 +1402,18 @@
       document.getElementById("nowBlockProgressLabel").textContent = `%${Math.round(nowProgress)}`;
       document.getElementById("nowBlockProgressBar").style.width = `${nowProgress.toFixed(1)}%`;
       document.getElementById("toggleNowDoneBtn").textContent = currentBlock.completed ? "Tamamlandı ✓" : "Tamamlandı Yap";
+
+      const nowEvalBtn = document.getElementById("openNowEvalBtn");
+      const nowLogPreview = document.getElementById("nowDayLogPreview");
+      const isNowEval = currentHour === EVAL_HOUR;
+      nowEvalBtn.style.display = isNowEval ? "inline-block" : "none";
+      const logText = formatDayLogText(todayLog);
+      if (logText && (isNowEval || currentHour > EVAL_HOUR)) {
+        nowLogPreview.style.display = "block";
+        nowLogPreview.textContent = logText;
+      } else {
+        nowLogPreview.style.display = "none";
+      }
 
       document.getElementById("nextBlockTime").textContent =
         currentHour === 23 ? `${formatHourRange(nextBlock.hour)} (Yarın)` : formatHourRange(nextBlock.hour);
@@ -1287,6 +1445,10 @@
           card.className = `hour-card${block.hour === currentHour ? " current" : ""}`;
           card.innerHTML = buildHourCardMarkup(block, now, currentHour, nextHour, false);
           card.querySelector(".check-btn").addEventListener("click", () => {
+            if (block.hour === EVAL_HOUR && !block.completed) {
+              openEvalModal();
+              return;
+            }
             block.completed = !block.completed;
             saveBlocks();
             renderAll();
@@ -1298,6 +1460,10 @@
         editCard.className = `hour-card${block.hour === currentHour ? " current" : ""}`;
         editCard.innerHTML = buildHourCardMarkup(block, now, currentHour, nextHour, true);
         editCard.querySelector(".check-btn").addEventListener("click", () => {
+          if (block.hour === EVAL_HOUR && !block.completed) {
+            openEvalModal();
+            return;
+          }
           block.completed = !block.completed;
           saveBlocks();
           renderAll();
@@ -1330,8 +1496,29 @@
       renderAll();
     });
 
+    document.getElementById("openNowEvalBtn").addEventListener("click", openEvalModal);
+    document.getElementById("cancelEvalBtn").addEventListener("click", closeEvalModal);
+
+    document.getElementById("saveEvalBtn").addEventListener("click", () => {
+      const stepsVal = Math.max(0, parseInt(document.getElementById("evalStepsInput").value || "0", 10) || 0);
+      const pagesVal = Math.max(0, parseInt(document.getElementById("evalPagesInput").value || "0", 10) || 0);
+      const mediaVal = document.getElementById("evalMediaInput").value.trim();
+
+      todayLog = { steps: stepsVal, pages: pagesVal, media: mediaVal };
+      blocks[EVAL_HOUR].completed = true;
+      saveDayLog();
+      saveBlocks();
+      closeEvalModal();
+      renderAll();
+      setStatus("20:00–21:00 gün değerlendirmesi kaydedildi ve tamamlandı işaretlendi.");
+    });
+
     document.getElementById("toggleNowDoneBtn").addEventListener("click", () => {
       const h = new Date().getHours();
+      if (h === EVAL_HOUR && !blocks[h].completed) {
+        openEvalModal();
+        return;
+      }
       blocks[h].completed = !blocks[h].completed;
       saveBlocks();
       renderAll();
@@ -1339,9 +1526,9 @@
 
     const archiveAction = () => {
       const todayKey = getTodayKey();
-      upsertHistoryRecord(todayKey, blocks);
+      upsertHistoryRecord(todayKey, blocks, todayLog);
       renderStatsScreen(new Date());
-      setStatus(`${todayKey} günü arşive kaydedildi.`);
+      setStatus(`${todayKey} günü ve değerlendirme verileri arşive kaydedildi.`);
     };
     document.getElementById("quickArchiveTopBtn").addEventListener("click", archiveAction);
     document.getElementById("archiveTodayBtn").addEventListener("click", archiveAction);
@@ -1386,7 +1573,7 @@
     });
 
     document.getElementById("exportBackupBtn").addEventListener("click", () => {
-      const payload = { version: "5.0", exportedAt: new Date().toISOString(), blocks, historyRecords };
+      const payload = { version: "5.1", exportedAt: new Date().toISOString(), blocks, todayLog, historyRecords };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1410,6 +1597,14 @@
           blocks = data.blocks;
           saveBlocks();
         }
+        if (data.todayLog && typeof data.todayLog === "object") {
+          todayLog = {
+            steps: Math.max(0, Number(data.todayLog.steps) || 0),
+            pages: Math.max(0, Number(data.todayLog.pages) || 0),
+            media: String(data.todayLog.media || "")
+          };
+          saveDayLog();
+        }
         if (Array.isArray(data.historyRecords)) {
           historyRecords = data.historyRecords;
           saveHistory();
@@ -1432,8 +1627,10 @@
 
     document.getElementById("copySummaryBtn").addEventListener("click", async () => {
       const done = blocks.filter((b) => b.completed);
+      const logText = formatDayLogText(todayLog);
       const text = [
         `Günlük Tamamlanma: %${Math.round((done.length / 24) * 100)} (${done.length}/24 saat)`,
+        ...(logText ? [logText] : []),
         ...done.map((b) => `- ${formatHourRange(b.hour)}: ${b.title}`)
       ].join("\n");
       try {
@@ -1446,7 +1643,9 @@
 
     document.getElementById("resetBtn").addEventListener("click", () => {
       blocks = createDefaultBlocks();
+      todayLog = createEmptyDayLog();
       saveBlocks();
+      saveDayLog();
       renderAll();
       setStatus("Varsayılan plan yüklendi.");
     });
