@@ -10,22 +10,30 @@
   <title>Gün Akışı</title>
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4" />
   <link rel="icon" type="image/png" href="apple-touch-icon.png?v=4" />
-
-<style>
+  <style>
     :root {
       --bg: #070a12;
       --surface: #0e1322;
-      --surface-elev: #13192d;
+      --surface-elev: #131a2e;
+      --surface-soft: rgba(15, 23, 42, 0.72);
       --text: #f3f6fc;
       --muted: #8c98b0;
+      --dim: #64748b;
       --border: rgba(148, 163, 184, 0.16);
+      --border-soft: rgba(148, 163, 184, 0.10);
       --purple: #7c5cff;
-      --purple-glow: rgba(124, 92, 255, 0.2);
-      --purple-border: rgba(139, 92, 246, 0.52);
+      --purple-light: #a78bfa;
+      --purple-glow: rgba(124, 92, 255, 0.22);
+      --purple-border: rgba(139, 92, 246, 0.50);
       --amber: #f59e0b;
-      --amber-border: rgba(245, 158, 11, 0.36);
+      --amber-light: #fbbf24;
       --green: #10b981;
-      --cyan: #38bdf8;
+      --green-light: #34d399;
+      --cyan: #22d3ee;
+      --blue: #60a5fa;
+      --pink: #f472b6;
+      --rose: #fb7185;
+      --indigo: #818cf8;
     }
 
     * {
@@ -33,102 +41,89 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      background: var(--bg);
+      color: var(--text);
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 22% 0%, rgba(124, 92, 255, 0.13), transparent 44%),
-        radial-gradient(circle at 86% 6%, rgba(56, 189, 248, 0.05), transparent 38%),
+        radial-gradient(circle at 18% -2%, rgba(124, 92, 255, 0.14), transparent 44%),
+        radial-gradient(circle at 86% 6%, rgba(56, 189, 248, 0.06), transparent 40%),
         var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* iPhone durum çubuğu (black-translucent) blur koruması */
+    .status-bar-blur {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(env(safe-area-inset-top) + 14px);
+      background: linear-gradient(
+        180deg,
+        rgba(7, 10, 18, 0.94) 0%,
+        rgba(7, 10, 18, 0.72) 60%,
+        rgba(7, 10, 18, 0) 100%
+      );
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      pointer-events: none;
+      z-index: 50;
     }
 
     .container {
       max-width: 680px;
       margin: 0 auto;
-      padding: calc(14px + env(safe-area-inset-top)) 16px 20px;
+      padding: calc(14px + env(safe-area-inset-top)) 15px 20px;
     }
 
     /* Üst Başlık */
     .app-header {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 10px;
       margin-bottom: 14px;
+      width: 100%;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
     }
 
     .brand-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      min-width: 0;
     }
 
-    .brand-title {
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(124, 92, 255, 0.28);
+    }
+
+    .app-title {
       margin: 0;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.028em;
       color: #f8fafc;
       line-height: 1.1;
-    }
-
-    .header-pills {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .pill-date {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(124, 92, 255, 0.14);
-      border: 1px solid rgba(139, 92, 246, 0.36);
-      color: #e9d5ff;
-      font-size: 0.76rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pill-date-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #a78bfa;
-    }
-
-    .pill-streak {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(120, 53, 15, 0.28);
-      border: 1px solid rgba(217, 119, 6, 0.35);
-      color: #fbbf24;
-      font-size: 0.74rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pill-summary {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(30, 41, 59, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      color: #cbd5e1;
-      font-size: 0.74rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .btn-archive-top {
@@ -137,26 +132,212 @@
       gap: 6px;
       padding: 8px 12px;
       border-radius: 12px;
-      background: rgba(24, 30, 48, 0.92);
+      background: rgba(24, 31, 50, 0.92);
       border: 1px solid rgba(148, 163, 184, 0.22);
       color: #e2e8f0;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
     }
 
-    .screen { display: none; }
-    .screen.active { display: block; }
+    .btn-archive-top:active {
+      transform: scale(0.96);
+      background: rgba(124, 92, 255, 0.20);
+      border-color: var(--purple-border);
+    }
+
+    .header-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+
+    .pill-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(124, 92, 255, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.36);
+      color: #e9d5ff;
+      font-size: 0.73rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pill-date-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a78bfa;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(167, 139, 250, 0.85);
+    }
+
+    .header-right-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .pill-streak {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(120, 53, 15, 0.28);
+      border: 1px solid rgba(217, 119, 6, 0.36);
+      color: #fbbf24;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pill-summary {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 400px) {
+      .pill-date,
+      .pill-streak,
+      .pill-summary {
+        font-size: 0.67rem;
+        padding: 4px 7px;
+      }
+      .app-title {
+        font-size: 1.38rem;
+      }
+    }
+
+    /* Ekran Geçişleri */
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: screenIn 0.22s ease;
+    }
+
+    @keyframes screenIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Kart Tema Renk Değişkenleri */
+    .theme-sleep {
+      --card-accent: #a78bfa;
+      --card-accent-bg: rgba(124, 92, 255, 0.20);
+      --card-accent-border: rgba(139, 92, 246, 0.50);
+      --card-bar-grad: linear-gradient(90deg, #7c5cff, #a78bfa);
+      --card-bg: linear-gradient(165deg, rgba(24, 23, 54, 0.96), rgba(13, 17, 32, 0.98));
+      --card-glow: 0 0 28px rgba(124, 92, 255, 0.16);
+    }
+
+    .theme-personal {
+      --card-accent: #22d3ee;
+      --card-accent-bg: rgba(34, 211, 238, 0.16);
+      --card-accent-border: rgba(34, 211, 238, 0.44);
+      --card-bar-grad: linear-gradient(90deg, #06b6d4, #22d3ee);
+      --card-bg: linear-gradient(165deg, rgba(16, 40, 48, 0.95), rgba(11, 20, 32, 0.98));
+      --card-glow: 0 0 26px rgba(34, 211, 238, 0.12);
+    }
+
+    .theme-eval {
+      --card-accent: #2dd4bf;
+      --card-accent-bg: rgba(45, 212, 191, 0.16);
+      --card-accent-border: rgba(45, 212, 191, 0.46);
+      --card-bar-grad: linear-gradient(90deg, #0d9488, #2dd4bf);
+      --card-bg: linear-gradient(165deg, rgba(15, 42, 42, 0.95), rgba(11, 21, 30, 0.98));
+      --card-glow: 0 0 26px rgba(45, 212, 191, 0.12);
+    }
+
+    .theme-health {
+      --card-accent: #34d399;
+      --card-accent-bg: rgba(16, 185, 129, 0.18);
+      --card-accent-border: rgba(52, 211, 153, 0.46);
+      --card-bar-grad: linear-gradient(90deg, #059669, #34d399);
+      --card-bg: linear-gradient(165deg, rgba(14, 43, 33, 0.95), rgba(11, 22, 26, 0.98));
+      --card-glow: 0 0 26px rgba(16, 185, 129, 0.13);
+    }
+
+    .theme-focus {
+      --card-accent: #60a5fa;
+      --card-accent-bg: rgba(59, 130, 246, 0.18);
+      --card-accent-border: rgba(96, 165, 250, 0.46);
+      --card-bar-grad: linear-gradient(90deg, #3b82f6, #60a5fa);
+      --card-bg: linear-gradient(165deg, rgba(20, 31, 58, 0.95), rgba(12, 18, 34, 0.98));
+      --card-glow: 0 0 26px rgba(59, 130, 246, 0.13);
+    }
+
+    .theme-media {
+      --card-accent: #f472b6;
+      --card-accent-bg: rgba(236, 72, 153, 0.18);
+      --card-accent-border: rgba(244, 114, 182, 0.46);
+      --card-bar-grad: linear-gradient(90deg, #db2777, #f472b6);
+      --card-bg: linear-gradient(165deg, rgba(46, 20, 44, 0.95), rgba(18, 13, 28, 0.98));
+      --card-glow: 0 0 26px rgba(236, 72, 153, 0.13);
+    }
+
+    .theme-free {
+      --card-accent: #fbbf24;
+      --card-accent-bg: rgba(245, 158, 11, 0.16);
+      --card-accent-border: rgba(251, 191, 36, 0.42);
+      --card-bar-grad: linear-gradient(90deg, #d97706, #fbbf24);
+      --card-bg: linear-gradient(165deg, rgba(44, 31, 18, 0.92), rgba(16, 18, 30, 0.98));
+      --card-glow: 0 0 24px rgba(245, 158, 11, 0.11);
+    }
+
+    .theme-prep {
+      --card-accent: #fb7185;
+      --card-accent-bg: rgba(244, 63, 94, 0.16);
+      --card-accent-border: rgba(251, 113, 133, 0.44);
+      --card-bar-grad: linear-gradient(90deg, #e11d48, #fb7185);
+      --card-bg: linear-gradient(165deg, rgba(46, 24, 34, 0.94), rgba(17, 16, 30, 0.98));
+      --card-glow: 0 0 24px rgba(244, 63, 94, 0.11);
+    }
 
     /* Şu An Yapılan */
     .now-card {
-      background: linear-gradient(165deg, rgba(24, 23, 54, 0.95), rgba(13, 17, 32, 0.98));
-      border: 1.5px solid var(--purple-border);
-      box-shadow: 0 0 30px var(--purple-glow);
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-accent-border);
+      box-shadow: var(--card-glow);
       border-radius: 20px;
       padding: 15px 16px 14px;
       margin-bottom: 12px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .now-top {
@@ -170,11 +351,19 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #a78bfa;
+      color: var(--card-accent);
+    }
+
+    .kicker-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
     }
 
     .rem-pill {
@@ -183,9 +372,10 @@
       background: rgba(30, 41, 59, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.22);
       color: #e2e8f0;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .now-subtime {
@@ -193,16 +383,17 @@
       align-items: center;
       gap: 6px;
       margin-top: 8px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: #94a3b8;
       font-variant-numeric: tabular-nums;
     }
 
     .now-heading {
       margin: 4px 0 0;
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: #f8fafc;
+      letter-spacing: -0.015em;
     }
 
     .now-action-row {
@@ -219,24 +410,29 @@
       gap: 6px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(124, 92, 255, 0.24);
-      border: 1px solid rgba(139, 92, 246, 0.48);
-      color: #ede9fe;
-      font-size: 0.8rem;
+      background: var(--card-accent-bg);
+      border: 1px solid var(--card-accent-border);
+      color: #f8fafc;
+      font-size: 0.79rem;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .done-toggle-pill:active {
+      transform: scale(0.96);
     }
 
     .done-toggle-pill.completed {
       background: rgba(16, 185, 129, 0.22);
-      border-color: rgba(16, 185, 129, 0.48);
+      border-color: rgba(52, 211, 153, 0.55);
       color: #a7f3d0;
     }
 
     .now-pct {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 800;
-      color: #a78bfa;
+      color: var(--card-accent);
       font-variant-numeric: tabular-nums;
     }
 
@@ -246,36 +442,39 @@
       border-radius: 999px;
       background: rgba(30, 41, 59, 0.92);
       overflow: hidden;
-      margin-top: 8px;
+      margin-top: 9px;
     }
 
     .now-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #7c5cff, #a855f7);
+      background: var(--card-bar-grad);
       transition: width 0.35s ease;
     }
 
     .now-note {
       margin-top: 10px;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: #94a3b8;
+      line-height: 1.4;
     }
 
     .now-log-box {
       margin-top: 8px;
       padding: 8px 10px;
       border-radius: 10px;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(139, 92, 246, 0.28);
-      font-size: 0.77rem;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 0.76rem;
       color: #e2e8f0;
+      line-height: 1.4;
     }
 
     /* Sıradaki Blok */
     .next-card {
-      background: linear-gradient(165deg, rgba(33, 25, 22, 0.86), rgba(15, 18, 32, 0.96));
-      border: 1.5px solid var(--amber-border);
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-accent-border);
+      box-shadow: var(--card-glow);
       border-radius: 20px;
       padding: 15px 16px;
       margin-bottom: 12px;
@@ -292,21 +491,22 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #f59e0b;
+      color: var(--card-accent);
     }
 
     .cat-badge {
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(30, 41, 59, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       color: #e2e8f0;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .next-subtime {
@@ -314,26 +514,26 @@
       align-items: center;
       gap: 6px;
       margin-top: 8px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: #94a3b8;
       font-variant-numeric: tabular-nums;
     }
 
     .next-heading {
       margin: 4px 0 0;
-      font-size: 1.18rem;
+      font-size: 1.16rem;
       font-weight: 800;
       color: #f8fafc;
     }
 
     .next-detail {
-      margin-top: 8px;
-      font-size: 0.77rem;
+      margin-top: 7px;
+      font-size: 0.76rem;
       color: #94a3b8;
       line-height: 1.45;
     }
 
-    /* Günün Tamamlanan Progress'i */
+    /* Günün İlerlemesi */
     .prog-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -351,15 +551,15 @@
     }
 
     .prog-title {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: #f1f5f9;
     }
 
     .prog-pct {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 800;
-      color: #34d399;
+      color: var(--green-light);
       font-variant-numeric: tabular-nums;
     }
 
@@ -387,8 +587,8 @@
 
     .prog-ticks span {
       width: 1px;
-      height: 5px;
-      background: rgba(148, 163, 184, 0.25);
+      height: 4px;
+      background: rgba(148, 163, 184, 0.22);
     }
 
     .prog-meta {
@@ -396,11 +596,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 8px;
-      font-size: 0.75rem;
+      margin-top: 9px;
+      font-size: 0.73rem;
       color: #94a3b8;
       font-variant-numeric: tabular-nums;
       flex-wrap: wrap;
+    }
+
+    .prog-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .prog-meta-item svg {
+      color: #64748b;
+      flex-shrink: 0;
     }
 
     /* Canlı Zaman Akışı */
@@ -420,7 +632,7 @@
     }
 
     .stream-kicker {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -430,13 +642,13 @@
     .flowing-tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(120, 53, 15, 0.3);
+      background: rgba(120, 53, 15, 0.30);
       border: 1px solid rgba(217, 119, 6, 0.42);
       color: #fbbf24;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
 
@@ -445,12 +657,12 @@
       align-items: center;
       gap: 7px;
       margin-top: 10px;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: rgba(30, 41, 59, 0.76);
       border: 1px solid rgba(99, 102, 241, 0.44);
       color: #f1f5f9;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
@@ -463,7 +675,7 @@
       display: flex;
       justify-content: space-between;
       margin-top: 4px;
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       color: #64748b;
       font-variant-numeric: tabular-nums;
     }
@@ -479,7 +691,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.77rem;
+      font-size: 0.75rem;
       color: #cbd5e1;
       font-variant-numeric: tabular-nums;
     }
@@ -488,6 +700,10 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .stream-dot {
@@ -496,11 +712,13 @@
       border-radius: 50%;
       background: #38bdf8;
       box-shadow: 0 0 8px #38bdf8;
+      flex-shrink: 0;
     }
 
     .stream-pct {
-      font-weight: 700;
+      font-weight: 800;
       color: #38bdf8;
+      flex-shrink: 0;
     }
 
     /* Saat Kartları Çekmecesi */
@@ -508,17 +726,17 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       margin-bottom: 12px;
     }
 
     .drawer-kicker {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: #94a3b8;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .drawer-btn {
@@ -527,14 +745,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(19, 25, 45, 0.9);
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(19, 25, 45, 0.92);
       border: 1px solid rgba(148, 163, 184, 0.16);
       color: #e2e8f0;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .drawer-btn:active {
+      background: rgba(30, 41, 59, 0.9);
     }
 
     .drawer-pill {
@@ -546,48 +768,124 @@
       background: rgba(99, 102, 241, 0.22);
       border: 1px solid rgba(129, 140, 248, 0.36);
       color: #c7d2fe;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
 
-    .hour-list {
+    .drawer-panel {
       display: none;
+      margin-top: 12px;
+    }
+
+    .drawer-panel.open {
+      display: block;
+    }
+
+    .drawer-toolbar {
+      display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    .hour-list.open { display: flex; }
 
-    .hour-card {
-      background: var(--surface);
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seg-pills {
+      display: inline-flex;
+      background: rgba(9, 14, 28, 0.85);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px 14px;
+      border-radius: 11px;
+      padding: 3px;
+      gap: 2px;
     }
 
-    .hour-card.current {
-      border-color: var(--purple-border);
-      background: rgba(124, 92, 255, 0.1);
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease;
     }
 
-    .hour-top {
+    .seg-btn.active {
+      background: rgba(124, 92, 255, 0.26);
+      color: #ede9fe;
+    }
+
+    .drawer-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Kompakt Saat Satırları (Akış & Ayarlar) */
+    .hour-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .hour-row {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 10px;
+      background: rgba(15, 22, 40, 0.76);
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--card-accent, var(--purple));
+      border-radius: 13px;
+      padding: 9px 11px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .hour-row.current {
+      background: var(--card-accent-bg);
+      border-color: var(--card-accent-border);
+      box-shadow: 0 0 18px rgba(124, 92, 255, 0.14);
+    }
+
+    .hour-row.pulse {
+      animation: rowPulse 1.1s ease;
+    }
+
+    @keyframes rowPulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(124, 92, 255, 0); }
+      40% { box-shadow: 0 0 0 3px var(--card-accent, #a78bfa), 0 0 22px rgba(124, 92, 255, 0.45); }
+    }
+
+    .hour-row.is-done {
+      opacity: 0.78;
     }
 
     .check-btn {
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      border: 2px solid #475569;
-      background: transparent;
+      border: 2px solid rgba(148, 163, 184, 0.42);
+      background: rgba(9, 14, 28, 0.65);
       color: #fff;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
       cursor: pointer;
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .check-btn:active {
+      transform: scale(0.9);
     }
 
     .check-btn.done {
@@ -595,15 +893,684 @@
       border-color: var(--green);
     }
 
+    .hour-meta-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hour-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.71rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .mini-badge.now {
+      background: var(--card-accent-bg);
+      color: var(--card-accent);
+      border: 1px solid var(--card-accent-border);
+    }
+
+    .mini-badge.dur {
+      background: rgba(30, 41, 59, 0.85);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.66rem;
+    }
+
+    .mini-badge.done-stat {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      text-transform: none;
+    }
+
     .hour-title {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      margin-top: 3px;
+      color: #f1f5f9;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .hour-title.done {
       text-decoration: line-through;
       color: var(--muted);
+    }
+
+    .btn-edit-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.78);
+      color: #e2e8f0;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-edit-sm:active {
+      transform: scale(0.95);
+      background: rgba(124, 92, 255, 0.22);
+      border-color: var(--purple-border);
+    }
+
+    /* Genel Kart & Buton Stilleri */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 15px 15px;
+      margin-bottom: 12px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0;
+    }
+
+    .card-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    /* Takip Sekmesi: 3'lü Kompakt KPI Grid */
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .kpi-mini {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .kpi-mini-label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .kpi-mini-val {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+
+    .kpi-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.95);
+      overflow: hidden;
+    }
+
+    .kpi-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .kpi-mini-sub {
+      font-size: 0.64rem;
+      color: var(--dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Takip Sekmesi: Adım & Sayfa Kartları */
+    .metric-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .metric-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 11px 11px 10px;
+      min-width: 0;
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .metric-val-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .metric-val {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-unit {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .metric-pills {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 7px;
+    }
+
+    .m-pill {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Bugünün Hızlı Kaydı */
+    .today-log-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .compact-field label {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .compact-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #090e1c;
+      color: var(--text);
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .compact-input:focus {
+      border-color: var(--purple-border);
+      box-shadow: 0 0 0 2px rgba(124, 92, 255, 0.18);
+    }
+
+    .today-log-foot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Plan Dengesi (Kategori Dağılımı) */
+    .balance-bar {
+      display: flex;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(30, 41, 59, 0.85);
+      gap: 2px;
+    }
+
+    .balance-seg {
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+
+    .balance-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-top: 10px;
+    }
+
+    .balance-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hizalı Isı Haritası Takvim */
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cal-nav-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .cal-nav-btn:active {
+      background: rgba(124, 92, 255, 0.24);
+    }
+
+    .cal-today-btn {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--purple-border);
+      background: rgba(124, 92, 255, 0.14);
+      color: #ddd6fe;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+
+    .cal-weekdays span {
+      text-align: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .month-day-empty {
+      aspect-ratio: 1 / 0.92;
+    }
+
+    .month-day-btn {
+      border: 1px solid rgba(148, 163, 184, 0.10);
+      background: rgba(15, 23, 42, 0.50);
+      color: #94a3b8;
+      border-radius: 10px;
+      padding: 6px 2px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      min-height: 44px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .month-day-btn .day-pct {
+      font-size: 0.61rem;
+      font-weight: 600;
+      opacity: 0.65;
+    }
+
+    .month-day-btn.lvl-low {
+      background: rgba(100, 116, 139, 0.24);
+      border-color: rgba(148, 163, 184, 0.30);
+      color: #e2e8f0;
+    }
+
+    .month-day-btn.lvl-med {
+      background: rgba(56, 189, 248, 0.20);
+      border-color: rgba(56, 189, 248, 0.42);
+      color: #7dd3fc;
+    }
+
+    .month-day-btn.lvl-high {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.48);
+      color: #6ee7b7;
+    }
+
+    .month-day-btn.lvl-low .day-pct,
+    .month-day-btn.lvl-med .day-pct,
+    .month-day-btn.lvl-high .day-pct {
+      opacity: 0.95;
+    }
+
+    .month-day-btn.is-today {
+      border: 2px solid #a78bfa;
+      color: #f8fafc;
+      box-shadow: 0 0 12px rgba(124, 92, 255, 0.45);
+    }
+
+    .cal-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+
+    .cal-legend-items {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .legend-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .swatch-box {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Arşiv Kayıtları */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px 12px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.46);
+      border: 1px dashed rgba(148, 163, 184, 0.22);
+      gap: 7px;
+    }
+
+    .empty-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(124, 92, 255, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.30);
+      color: #c4b5fd;
+      display: grid;
+      place-items: center;
+    }
+
+    .empty-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .empty-desc {
+      font-size: 0.74rem;
+      color: var(--muted);
+      max-width: 260px;
+      line-height: 1.4;
+    }
+
+    .history-item {
+      border: 1px solid var(--border-soft);
+      background: rgba(15, 23, 42, 0.76);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .history-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .history-date {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .history-ratio {
+      font-size: 0.82rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-chips {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    /* Ayarlar: Hızlı Plan & Çipler */
+    .quick-plan-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .quick-plan-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      background: #090e1c;
+      color: var(--text);
+      outline: none;
+    }
+
+    .quick-plan-input:focus {
+      border-color: var(--purple-border);
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+
+    .quick-chip {
+      border: 1px solid rgba(139, 92, 246, 0.30);
+      background: rgba(124, 92, 255, 0.11);
+      color: #ddd6fe;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quick-chip:active {
+      transform: scale(0.95);
+      background: rgba(124, 92, 255, 0.25);
+    }
+
+    .helper-note {
+      margin-top: 8px;
+      font-size: 0.7rem;
+      color: var(--dim);
+    }
+
+    /* Ayarlar: 2x2 İşlem Grid */
+    .ops-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: rgba(25, 34, 54, 0.88);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 0.72rem;
+    }
+
+    .btn-primary {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: rgba(124, 92, 255, 0.16);
+      border-color: var(--purple-border);
+      color: #ede9fe;
+    }
+
+    .btn-danger-outline {
+      width: 100%;
+      margin-top: 8px;
+      background: rgba(220, 38, 38, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.34);
+      color: #fca5a5;
+    }
+
+    .btn-danger {
+      background: rgba(220, 38, 38, 0.20);
+      border-color: rgba(248, 113, 113, 0.42);
+      color: #fecaca;
+    }
+
+    .btn-danger-solid {
+      background: #dc2626;
+      border-color: #ef4444;
+      color: #fff;
+    }
+
+    .backup-note {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      color: var(--dim);
+      font-variant-numeric: tabular-nums;
     }
 
     /* Alt Navigasyon */
@@ -612,10 +1579,11 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(10, 14, 26, 0.95);
-      backdrop-filter: blur(14px);
+      background: rgba(10, 14, 26, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid rgba(148, 163, 184, 0.14);
-      padding: 7px 16px calc(7px + env(safe-area-inset-bottom));
+      padding: 7px 14px calc(7px + env(safe-area-inset-bottom));
       z-index: 40;
     }
 
@@ -632,298 +1600,217 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       color: #8c98b0;
-      padding: 5px 4px;
-      border-radius: 12px;
+      padding: 6px 4px;
+      border-radius: 13px;
       font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.95);
     }
 
     .nav-btn.active {
-      color: #c4b5fd;
-      background: rgba(124, 92, 255, 0.14);
+      color: #ddd6fe;
+      background: rgba(124, 92, 255, 0.18);
+      border-color: rgba(139, 92, 246, 0.30);
     }
 
-    /* İkincil Ekranlar & Modallar */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .period-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .metric-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 520px) {
-      .period-grid { grid-template-columns: 1fr; }
-    }
-
-    .stat-box {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .stat-label { font-size: 0.73rem; color: var(--muted); }
-    .stat-value { font-size: 1.1rem; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .stat-sub { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
-
-    .month-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .month-day-btn {
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.75);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 7px 4px;
-      font-size: 0.73rem;
-      font-weight: 700;
-      cursor: pointer;
+    /* Global Toast */
+    .toast-wrap {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(78px + env(safe-area-inset-bottom));
       display: flex;
-      flex-direction: column;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    .toast {
+      display: inline-flex;
       align-items: center;
-      gap: 2px;
-    }
-
-    .month-day-btn.has-data {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.35);
-      color: #38bdf8;
-    }
-
-    .month-day-btn.high-score {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.35);
-      color: #34d399;
-    }
-
-    .month-day-btn.is-today { outline: 2px solid var(--purple); }
-
-    .history-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-
-    .history-item {
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.75);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: rgba(30, 41, 59, 0.85);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 11px;
-      font-size: 0.78rem;
+      gap: 8px;
+      max-width: 440px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: rgba(15, 22, 42, 0.96);
+      border: 1px solid rgba(139, 92, 246, 0.44);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+      color: #f8fafc;
+      font-size: 0.8rem;
       font-weight: 600;
-      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+      transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
-    .btn-primary { background: var(--purple); border-color: var(--purple); color: #fff; }
-    .btn-soft { background: rgba(124, 92, 255, 0.16); border-color: var(--purple-border); color: #ede9fe; }
-    .btn-danger { background: rgba(220, 38, 38, 0.16); border-color: rgba(248, 113, 113, 0.35); color: #fca5a5; }
-
-    .quick-plan-row { display: flex; gap: 8px; margin-top: 10px; }
-    .quick-plan-input {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-size: 0.86rem;
-      background: #0b1020;
-      color: var(--text);
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
-    .status-msg { margin-top: 8px; font-size: 0.78rem; color: #38bdf8; min-height: 18px; }
+    .toast.success {
+      border-color: rgba(52, 211, 153, 0.48);
+    }
 
+    .toast.warn {
+      border-color: rgba(251, 191, 36, 0.48);
+    }
+
+    .toast.danger {
+      border-color: rgba(248, 113, 113, 0.48);
+    }
+
+    /* Modallar */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.76);
-      backdrop-filter: blur(6px);
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 70;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.16s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
 
     .modal {
       width: 100%;
-      max-width: 460px;
-      max-height: 85vh;
+      max-width: 440px;
+      max-height: 84vh;
       overflow-y: auto;
       background: #101627;
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 18px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
     }
 
-    .field { margin-bottom: 12px; }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
-    .field input, .field select {
+    .modal h3 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       background: #090e1c;
       color: var(--text);
+      outline: none;
     }
 
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--purple-border);
+    }
 
-    .app-header {
+    .range-preview {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(124, 92, 255, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      font-size: 0.75rem;
+      color: #ddd6fe;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-actions {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-      width: 100%;
-    }
-
-    .header-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      width: 100%;
-    }
-
-    .btn-archive-top {
-      margin-left: auto;
-    }
-
-    .header-meta-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 8px;
-      width: 100%;
-      flex-wrap: nowrap;
+      margin-top: 14px;
+      flex-wrap: wrap;
     }
 
-    .pill-date {
-      white-space: nowrap;
-      flex-shrink: 1;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .header-right-pills {
+    .archive-row {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.8rem;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      margin-left: auto;
-      flex-shrink: 0;
+      gap: 8px;
     }
 
-    @media (max-width: 430px) {
-      .pill-date,
-      .pill-streak,
-      .pill-summary {
-        font-size: 0.7rem;
-        padding: 4px 8px;
-      }
+    .archive-row:last-child {
+      border-bottom: none;
     }
 
-    /* Farklı kart ve kategori renk temaları */
-    .theme-sleep {
-      background: linear-gradient(165deg, rgba(24, 23, 54, 0.96), rgba(13, 17, 32, 0.98)) !important;
-      border-color: rgba(139, 92, 246, 0.52) !important;
-      box-shadow: 0 0 28px rgba(124, 92, 255, 0.18);
+    .confirm-msg {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.5;
     }
-
-    .theme-personal {
-      background: linear-gradient(165deg, rgba(16, 42, 48, 0.95), rgba(11, 20, 32, 0.98)) !important;
-      border-color: rgba(34, 211, 238, 0.45) !important;
-      box-shadow: 0 0 26px rgba(34, 211, 238, 0.13);
-    }
-
-    .theme-health {
-      background: linear-gradient(165deg, rgba(14, 43, 33, 0.95), rgba(11, 22, 26, 0.98)) !important;
-      border-color: rgba(52, 211, 153, 0.46) !important;
-      box-shadow: 0 0 26px rgba(16, 185, 129, 0.14);
-    }
-
-    .theme-focus {
-      background: linear-gradient(165deg, rgba(20, 31, 58, 0.95), rgba(12, 18, 34, 0.98)) !important;
-      border-color: rgba(96, 165, 250, 0.46) !important;
-      box-shadow: 0 0 26px rgba(59, 130, 246, 0.14);
-    }
-
-    .theme-media {
-      background: linear-gradient(165deg, rgba(48, 22, 46, 0.95), rgba(20, 14, 30, 0.98)) !important;
-      border-color: rgba(244, 114, 182, 0.46) !important;
-      box-shadow: 0 0 26px rgba(236, 72, 153, 0.14);
-    }
-
-    .theme-free {
-      background: linear-gradient(165deg, rgba(44, 31, 18, 0.92), rgba(16, 18, 30, 0.98)) !important;
-      border-color: rgba(251, 191, 36, 0.42) !important;
-      box-shadow: 0 0 24px rgba(245, 158, 11, 0.12);
-    }
-
-    .theme-prep {
-      background: linear-gradient(165deg, rgba(46, 24, 34, 0.94), rgba(17, 16, 30, 0.98)) !important;
-      border-color: rgba(251, 113, 133, 0.44) !important;
-      box-shadow: 0 0 24px rgba(244, 63, 94, 0.12);
-    }
-
-    .cat-pill-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      background: rgba(15, 23, 42, 0.72);
-      color: #e2e8f0;
-    }
-
-    .archive-row { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.82rem; display: flex; justify-content: space-between; gap: 8px; }
   </style>
 </head>
 <body>
+  <div class="status-bar-blur" aria-hidden="true"></div>
+
   <div class="container">
     <header class="app-header">
       <div class="header-top-row">
         <div class="brand-row">
-<svg class="brand-logo" width="28" height="28" viewBox="0 0 1024 1024" aria-hidden="true" style="border-radius:7px;flex-shrink:0;"><defs><linearGradient id="hdrWave" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect x="44" y="44" width="936" height="936" rx="228" fill="#121833" stroke="#8b5cf6" stroke-width="24"/><circle cx="512" cy="512" r="290" fill="none" stroke="#a78bfa" stroke-width="24"/><path d="M512 512 L512 318" stroke="#f8fafc" stroke-width="40" stroke-linecap="round"/><path d="M512 512 L650 590" stroke="#c4b5fd" stroke-width="32" stroke-linecap="round"/><path d="M230 660 C360 540, 560 720, 790 590" fill="none" stroke="url(#hdrWave)" stroke-width="34" stroke-linecap="round"/></svg>
+          <svg class="brand-logo" width="30" height="30" viewBox="0 0 1024 1024" aria-hidden="true">
+            <defs>
+              <linearGradient id="hdrWave" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8b5cf6"/>
+                <stop offset="50%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+            <rect x="44" y="44" width="936" height="936" rx="228" fill="#121833" stroke="#8b5cf6" stroke-width="24"/>
+            <circle cx="512" cy="512" r="290" fill="none" stroke="#a78bfa" stroke-width="24"/>
+            <path d="M512 512 L512 318" stroke="#f8fafc" stroke-width="40" stroke-linecap="round"/>
+            <path d="M512 512 L650 590" stroke="#c4b5fd" stroke-width="32" stroke-linecap="round"/>
+            <path d="M230 660 C360 540, 560 720, 790 590" fill="none" stroke="url(#hdrWave)" stroke-width="34" stroke-linecap="round"/>
+          </svg>
           <h1 class="app-title">Gün Akışı</h1>
         </div>
 
@@ -940,7 +1827,7 @@
       <div class="header-meta-bar">
         <span class="pill-date">
           <span class="pill-date-dot"></span>
-          <span id="headerDateLabel">18 Aralık Cuma • 05:45:00</span>
+          <span id="headerDateLabel">-- • --:--:--</span>
         </span>
         <div class="header-right-pills">
           <span class="pill-streak" id="headerStreakPill">🔥 0 Gün Seri</span>
@@ -949,27 +1836,26 @@
       </div>
     </header>
 
+    <!-- AKIŞ EKRANI -->
     <main class="screen active" id="screen-flow">
       <!-- Şu An Yapılan -->
-      <section class="now-card">
+      <section class="now-card theme-sleep" id="nowCard">
         <div class="now-top">
           <span class="now-kicker">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
+            <span class="kicker-icon" id="nowKickerIcon"></span>
             <span>ŞU AN YAPILAN</span>
           </span>
-          <span class="rem-pill" id="nowRemainingMin">19 dk kaldı</span>
+          <span class="rem-pill" id="nowRemainingMin">-- dk kaldı</span>
         </div>
 
         <div class="now-subtime">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
           </svg>
-          <span id="nowBlockTime">05:00 - 06:00 • Kişisel</span>
+          <span id="nowBlockTime">--:-- - --:-- • --</span>
         </div>
 
-        <div class="now-heading" id="nowBlockTitle">Kişisel Bakım &amp; Kahvaltı</div>
+        <div class="now-heading" id="nowBlockTitle">--</div>
 
         <div class="now-action-row">
           <button class="done-toggle-pill" id="toggleNowDoneBtn" type="button">
@@ -978,47 +1864,45 @@
             </svg>
             <span id="toggleNowDoneText">Tamamlandı Yap</span>
           </button>
-          <span class="now-pct" id="nowBlockProgressLabel">%67</span>
+          <span class="now-pct" id="nowBlockProgressLabel">%0</span>
         </div>
 
         <div class="now-track">
-          <div class="now-fill" id="nowBlockProgressBar" style="width: 67%;"></div>
+          <div class="now-fill" id="nowBlockProgressBar" style="width: 0%;"></div>
         </div>
 
-        <div class="now-note" id="nowTransitionNote">Sıradaki bloğa geçişe 19 dk • Kişisel Bakım &amp; Kahvaltı tamamlanıyor</div>
+        <div class="now-note" id="nowTransitionNote">--</div>
         <div class="now-log-box" id="nowDayLogPreview" style="display:none;"></div>
-        <div style="margin-top:8px;" id="openNowEvalWrap" hidden>
-          <button class="btn btn-soft" id="openNowEvalBtn" type="button">Gün Değerlendirmesi</button>
+        <div style="margin-top:9px;" id="openNowEvalWrap" hidden>
+          <button class="btn btn-soft btn-sm" id="openNowEvalBtn" type="button">Gün Değerlendirmesi Gir</button>
         </div>
       </section>
 
       <!-- Sıradaki Blok -->
-      <section class="next-card">
+      <section class="next-card theme-focus" id="nextCard">
         <div class="next-top">
           <span class="next-kicker">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/>
-            </svg>
+            <span class="kicker-icon" id="nextKickerIcon"></span>
             <span>SIRADAKİ BLOK</span>
           </span>
-          <span class="cat-badge" id="nextBlockCategory">Kategori: Sağlık &amp; Yürüyüş</span>
+          <span class="cat-badge" id="nextBlockCategory">--</span>
         </div>
 
         <div class="next-subtime">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
           </svg>
-          <span id="nextBlockTime">06:00 - 07:00 (06:00'te Başlıyor)</span>
+          <span id="nextBlockTime">--:-- - --:--</span>
         </div>
 
-        <div class="next-heading" id="nextBlockTitle">Yürüyüş</div>
-        <div class="next-detail" id="nextBlockNote">• Sabah duşu ve kişisel bakım &nbsp;• Sağlıklı sabah kahvaltısı<br>• Güne hazırlık</div>
+        <div class="next-heading" id="nextBlockTitle">--</div>
+        <div class="next-detail" id="nextBlockNote">--</div>
       </section>
 
-      <!-- Günün Tamamlanan Progress'i -->
+      <!-- Günün İlerlemesi -->
       <section class="prog-card">
         <div class="prog-head">
-          <span class="prog-title">Günün Tamamlanan Progress’i</span>
+          <span class="prog-title">Günün İlerlemesi</span>
           <span class="prog-pct" id="completionPercent">0%</span>
         </div>
         <div class="prog-track">
@@ -1028,9 +1912,24 @@
           <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
         <div class="prog-meta">
-          <span id="completedStat">🕒 0/24 saat</span>
-          <span id="completedMinutesStat">🕒 0 dk tamamlandı</span>
-          <span id="remainingHoursStat">🕒 24 sa kaldı</span>
+          <span class="prog-meta-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>
+            </svg>
+            <span id="completedStat">0/24 saat</span>
+          </span>
+          <span class="prog-meta-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+            </svg>
+            <span id="completedMinutesStat">0 dk tamamlandı</span>
+          </span>
+          <span class="prog-meta-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2h12"/><path d="M6 22h12"/><path d="M18 2v4a6 6 0 0 1-6 6 6 6 0 0 1-6-6V2"/><path d="M6 22v-4a6 6 0 0 1 6-6 6 6 0 0 1 6 6v4"/>
+            </svg>
+            <span id="remainingHoursStat">-- sa -- dk kaldı</span>
+          </span>
         </div>
       </section>
 
@@ -1051,7 +1950,7 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>
             </svg>
-            <span id="streamDateTimeLabel">18 Aralık Cuma • 05:40:00</span>
+            <span id="streamDateTimeLabel">-- • --:--:--</span>
           </span>
         </div>
 
@@ -1066,7 +1965,7 @@
                 <stop offset="100%" stop-color="#fb7185" />
               </linearGradient>
               <filter id="waveGlow59" x="-15%" y="-50%" width="130%" height="200%">
-                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feGaussianBlur stdDeviation="3.4" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
@@ -1078,6 +1977,7 @@
                 <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
               </radialGradient>
             </defs>
+            <g id="waveGuideMarks" stroke="rgba(148,163,184,0.16)" stroke-width="1" stroke-dasharray="2 3"></g>
             <path
               id="streamWavePath"
               d="M 10 34 C 85 34, 120 14, 195 14 C 270 14, 305 32, 385 26 C 460 20, 515 22, 590 28"
@@ -1087,6 +1987,7 @@
               stroke-linecap="round"
               filter="url(#waveGlow59)"
             />
+            <g id="waveGuideDots"></g>
             <circle id="streamHalo" cx="10" cy="34" r="14" fill="url(#haloGrad59)" />
             <circle id="streamDot" cx="10" cy="34" r="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2.4" />
           </svg>
@@ -1106,9 +2007,9 @@
         <div class="stream-bottom">
           <span class="stream-left">
             <span class="stream-dot"></span>
-            <span id="streamHourInfo">Günün 6. saatindeyiz • Akış kesintisiz devam ediyor</span>
+            <span id="streamHourInfo">1. saat • Akış devam ediyor</span>
           </span>
-          <span class="stream-pct" id="streamDayPct">%24</span>
+          <span class="stream-pct" id="streamDayPct">%0</span>
         </div>
       </section>
 
@@ -1116,93 +2017,254 @@
       <section class="drawer-card">
         <div class="drawer-kicker">SAAT KARTLARI (24 SAAT)</div>
         <button class="drawer-btn" id="toggleHourCardsBtn" type="button">
-          <span id="toggleHourCardsText">Saat Kartları Göster (24 Saat)</span>
+          <span id="toggleHourCardsText">Saat Kartlarını Göster</span>
           <span class="drawer-pill" id="toggleHourCardsMeta">24 Blok ⌄</span>
         </button>
-      </section>
 
-      <section class="hour-list" id="hourList"></section>
+        <div class="drawer-panel" id="hourDrawerPanel">
+          <div class="drawer-toolbar">
+            <div class="filter-row">
+              <div class="seg-pills" id="flowFilterPills">
+                <button class="seg-btn active" data-filter="all" type="button">Tümü (24)</button>
+                <button class="seg-btn" data-filter="pending" type="button">Kalan (24)</button>
+                <button class="seg-btn" data-filter="done" type="button">Biten (0)</button>
+              </div>
+              <div class="drawer-actions">
+                <button class="btn btn-soft btn-sm" id="jumpToNowBtn" type="button">Şu Ana Git</button>
+                <button class="btn btn-sm" id="completePastBtn" type="button">Geçmişi Tamamla</button>
+              </div>
+            </div>
+          </div>
+          <div class="hour-list" id="hourList"></div>
+        </div>
+      </section>
     </main>
 
-    <!-- Takip Ekranı -->
+    <!-- TAKİP EKRANI -->
     <section class="screen" id="screen-stats">
+      <!-- KPI + Adım/Sayfa -->
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;">
-          <div style="font-size:1rem;font-weight:700;">7 Günlük • 30 Günlük • Aylık Takip</div>
-          <span style="font-size:0.78rem;color:var(--muted);" id="historyCountLabel">0 kayıt</span>
+        <div class="card-head">
+          <h2 class="card-title">Performans Özeti</h2>
+          <span class="card-sub" id="historyCountLabel">0 kayıt</span>
         </div>
-        <div class="period-grid">
-          <div class="stat-box">
-            <div class="stat-label">Son 7 Gün</div>
-            <div class="stat-value" id="avg7DaysValue">%0</div>
-            <div class="stat-sub" id="avg7DaysSub">0 gün • 0 sa</div>
+
+        <div class="kpi-grid-3">
+          <div class="kpi-mini">
+            <div class="kpi-mini-label">
+              <span class="kpi-dot" style="background:#38bdf8;"></span>
+              <span>Son 7 Gün</span>
+            </div>
+            <div class="kpi-mini-val" id="avg7DaysValue">%0</div>
+            <div class="kpi-bar"><div class="kpi-bar-fill" id="avg7DaysBar" style="width:0%;background:linear-gradient(90deg,#0284c7,#38bdf8);"></div></div>
+            <div class="kpi-mini-sub" id="avg7DaysSub">0 gün • 0 sa</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Son 30 Gün</div>
-            <div class="stat-value" id="avg30DaysValue">%0</div>
-            <div class="stat-sub" id="avg30DaysSub">0 gün • 0 sa</div>
+
+          <div class="kpi-mini">
+            <div class="kpi-mini-label">
+              <span class="kpi-dot" style="background:#818cf8;"></span>
+              <span>Son 30 Gün</span>
+            </div>
+            <div class="kpi-mini-val" id="avg30DaysValue">%0</div>
+            <div class="kpi-bar"><div class="kpi-bar-fill" id="avg30DaysBar" style="width:0%;background:linear-gradient(90deg,#6366f1,#a78bfa);"></div></div>
+            <div class="kpi-mini-sub" id="avg30DaysSub">0 gün • 0 sa</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Bu Ay &amp; Seri</div>
-            <div class="stat-value" id="monthSummaryValue">%0</div>
-            <div class="stat-sub" id="streakValue">0 gün seri</div>
+
+          <div class="kpi-mini">
+            <div class="kpi-mini-label">
+              <span class="kpi-dot" style="background:#34d399;"></span>
+              <span>Bu Ay</span>
+            </div>
+            <div class="kpi-mini-val" id="monthSummaryValue">%0</div>
+            <div class="kpi-bar"><div class="kpi-bar-fill" id="monthSummaryBar" style="width:0%;background:linear-gradient(90deg,#059669,#34d399);"></div></div>
+            <div class="kpi-mini-sub" id="streakValue">🔥 0 seri</div>
           </div>
         </div>
-        <div class="metric-grid">
-          <div class="stat-box">
-            <div class="stat-label">Toplam Adım (7g / 30g / Ay)</div>
-            <div class="stat-value" id="stepsSummaryValue">0</div>
-            <div class="stat-sub" id="stepsSummarySub">30g: 0 • Ay: 0</div>
+
+        <div class="metric-grid-2">
+          <div class="metric-card">
+            <div class="metric-head">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/>
+                <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/>
+              </svg>
+              <span>Toplam Adım</span>
+            </div>
+            <div class="metric-val-row">
+              <span class="metric-val" id="stepsSummaryValue">0</span>
+              <span class="metric-unit">7g</span>
+            </div>
+            <div class="metric-pills">
+              <span class="m-pill" id="stepsPill7">7g: 0</span>
+              <span class="m-pill" id="stepsPill30">30g: 0</span>
+              <span class="m-pill" id="stepsPillM">Ay: 0</span>
+            </div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Okunan Sayfa (7g / 30g / Ay)</div>
-            <div class="stat-value" id="pagesSummaryValue">0 sf</div>
-            <div class="stat-sub" id="pagesSummarySub">30g: 0 sf • Ay: 0 sf</div>
+
+          <div class="metric-card">
+            <div class="metric-head">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+              <span>Okunan Sayfa</span>
+            </div>
+            <div class="metric-val-row">
+              <span class="metric-val" id="pagesSummaryValue">0</span>
+              <span class="metric-unit">sf / 7g</span>
+            </div>
+            <div class="metric-pills">
+              <span class="m-pill" id="pagesPill7">7g: 0 sf</span>
+              <span class="m-pill" id="pagesPill30">30g: 0 sf</span>
+              <span class="m-pill" id="pagesPillM">Ay: 0 sf</span>
+            </div>
           </div>
         </div>
       </div>
 
+      <!-- Bugünün Hızlı Kaydı -->
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;">
-          <div style="font-size:1rem;font-weight:700;" id="monthCalendarTitle">Aylık Takvim</div>
-          <span style="font-size:0.74rem;color:var(--muted);">Güne dokun</span>
+        <div class="card-head">
+          <h2 class="card-title">Bugünün Özeti</h2>
+          <span class="card-sub" id="todayLogStatusHint">İstediğin an güncelle</span>
+        </div>
+        <div class="today-log-grid">
+          <div class="compact-field">
+            <label for="quickStepsInput">Adım Sayısı</label>
+            <input id="quickStepsInput" class="compact-input" type="number" min="0" step="1" placeholder="Örn: 8500" />
+          </div>
+          <div class="compact-field">
+            <label for="quickPagesInput">Okunan Sayfa</label>
+            <input id="quickPagesInput" class="compact-input" type="number" min="0" step="1" placeholder="Örn: 40" />
+          </div>
+        </div>
+        <div class="today-log-foot">
+          <input id="quickMediaInput" class="compact-input" type="text" placeholder="Dizi / Film notu (ör: Severance 2. blm)" style="flex:1;" />
+          <button class="btn btn-primary btn-sm" id="saveQuickLogBtn" type="button" style="padding:9px 14px;">Kaydet</button>
+        </div>
+      </div>
+
+      <!-- Günlük Plan Dengesi -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Günlük Plan Dengesi</h2>
+          <span class="card-sub">24 saat dağılımı</span>
+        </div>
+        <div class="balance-bar" id="balanceBar"></div>
+        <div class="balance-legend" id="balanceLegend"></div>
+      </div>
+
+      <!-- Hizalı Isı Haritası Takvim -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="monthCalendarTitle">Aralık 2026</h2>
+          <div class="cal-nav">
+            <button class="cal-today-btn" id="calTodayBtn" type="button" hidden>Bugün</button>
+            <button class="cal-nav-btn" id="calPrevBtn" type="button" aria-label="Önceki ay">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="cal-nav-btn" id="calNextBtn" type="button" aria-label="Sonraki ay">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="cal-weekdays" aria-hidden="true">
+          <span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span>
         </div>
         <div class="month-grid" id="monthCalendarGrid"></div>
+        <div class="cal-legend">
+          <div class="cal-legend-items">
+            <span class="legend-swatch"><i class="swatch-box" style="background:rgba(100,116,139,0.45);"></i>Az (&lt;%40)</span>
+            <span class="legend-swatch"><i class="swatch-box" style="background:rgba(56,189,248,0.55);"></i>Orta (%40-69)</span>
+            <span class="legend-swatch"><i class="swatch-box" style="background:rgba(16,185,129,0.65);"></i>Yüksek (%70+)</span>
+          </div>
+          <span class="legend-swatch"><i class="swatch-box" style="border:1.5px solid #a78bfa;background:transparent;"></i>Bugün</span>
+        </div>
       </div>
 
+      <!-- Arşiv Kayıtları -->
       <div class="card">
-        <div style="font-size:1rem;font-weight:700;">Arşiv Kayıtları</div>
+        <div class="card-head">
+          <h2 class="card-title">Arşiv Kayıtları</h2>
+          <span class="card-sub" id="archiveSubLabel">Geçmiş günler</span>
+        </div>
         <div class="history-list" id="historyList"></div>
       </div>
     </section>
 
-    <!-- Ayarlar Ekranı -->
+    <!-- AYARLAR EKRANI -->
     <section class="screen" id="screen-settings">
       <div class="card">
-        <div style="font-size:1rem;font-weight:700;">Hızlı Plan Yerleştir</div>
+        <div class="card-head">
+          <h2 class="card-title">Hızlı Plan Yerleştir</h2>
+        </div>
         <div class="quick-plan-row">
-          <input id="quickPlanInput" class="quick-plan-input" type="text" placeholder="Örn: 06:00-07:00 kahvaltı, 10:00-14:00 kitap okuma" />
+          <input id="quickPlanInput" class="quick-plan-input" type="text" placeholder="06-07 kahvaltı, 10-14 kitap" />
           <button class="btn btn-primary" id="applyQuickPlanBtn" type="button">Yerleştir</button>
         </div>
-      </div>
-
-      <div class="card">
-        <div style="font-size:1rem;font-weight:700;margin-bottom:10px;">Yedekleme ve Gün İşlemleri</div>
-        <div class="btn-row">
-          <button class="btn btn-soft" id="archiveTodayBtn" type="button">Günü Arşivle</button>
-          <button class="btn" id="exportBackupBtn" type="button">Yedek Al (JSON)</button>
-          <button class="btn" id="importBackupBtn" type="button">Yedek Yükle</button>
-          <button class="btn" id="clearChecksBtn" type="button">Tikleri Temizle</button>
-          <button class="btn" id="copySummaryBtn" type="button">Özeti Kopyala</button>
-          <button class="btn btn-danger" id="resetBtn" type="button">Varsayılan Plana Dön</button>
+        <div class="chip-row" id="quickChips">
+          <button class="quick-chip" data-snippet="07-08 yürüyüş" type="button">+ 07-08 yürüyüş</button>
+          <button class="quick-chip" data-snippet="10-13 kitap okuma" type="button">+ 10-13 odak</button>
+          <button class="quick-chip" data-snippet="14-16 dizi / film" type="button">+ 14-16 dizi</button>
+          <button class="quick-chip" data-snippet="19-20 ingilizce" type="button">+ 19-20 ingilizce</button>
         </div>
-        <input id="backupFileInput" type="file" accept="application/json,.json" style="display:none;" />
-        <div class="status-msg" id="statusMessage"></div>
+        <div class="helper-note">Bitiş saati hariçtir (ör: 22-06 uyku = 8 saat). Kategori otomatik seçilir.</div>
       </div>
 
       <div class="card">
-        <div style="font-size:1rem;font-weight:700;margin-bottom:10px;">Tüm Saatleri Düzenle</div>
-        <div class="hour-list open" id="editableHourList"></div>
+        <div class="card-head">
+          <h2 class="card-title">Yedekleme ve Gün İşlemleri</h2>
+        </div>
+        <div class="ops-grid">
+          <button class="btn" id="exportBackupBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Yedek Al (JSON)</span>
+          </button>
+          <button class="btn" id="importBackupBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span>Yedek Yükle</span>
+          </button>
+          <button class="btn" id="copySummaryBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Özeti Kopyala</span>
+          </button>
+          <button class="btn" id="clearChecksBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+            </svg>
+            <span>Tikleri Temizle</span>
+          </button>
+        </div>
+        <button class="btn btn-danger-outline" id="resetBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          </svg>
+          <span>Varsayılan Plana Dön</span>
+        </button>
+        <input id="backupFileInput" type="file" accept="application/json,.json" style="display:none;" />
+        <div class="backup-note" id="lastBackupLabel">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+          </svg>
+          <span>Son yedekleme: henüz alınmadı</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Tüm Saatleri Düzenle</h2>
+          <div class="seg-pills" id="settingsViewToggle">
+            <button class="seg-btn active" data-view="grouped" type="button">Bloklar</button>
+            <button class="seg-btn" data-view="hourly" type="button">Tek Tek</button>
+          </div>
+        </div>
+        <div class="hour-list" id="editableHourList"></div>
       </div>
     </section>
   </div>
@@ -1224,42 +2286,48 @@
       </button>
       <button class="nav-btn" data-target="screen-settings" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
         </svg>
         <span>Ayarlar</span>
       </button>
     </div>
   </nav>
 
-  <!-- Modals -->
+  <!-- Global Toast -->
+  <div class="toast-wrap" aria-live="polite">
+    <div class="toast" id="globalToast"></div>
+  </div>
+
+  <!-- Değerlendirme Modal -->
   <div class="modal-backdrop" id="evalModal">
     <div class="modal">
-      <h3 style="margin:0 0 8px;font-size:1.05rem;">20:00 - 21:00 Günü Değerlendirme</h3>
+      <h3>20:00 - 21:00 Günü Değerlendirme</h3>
       <div class="field">
         <label for="evalStepsInput">Adım Sayısı</label>
-        <input id="evalStepsInput" type="number" min="0" step="1" />
+        <input id="evalStepsInput" type="number" min="0" step="1" placeholder="Örn: 9200" />
       </div>
       <div class="field">
         <label for="evalPagesInput">Okunan Sayfa Sayısı</label>
-        <input id="evalPagesInput" type="number" min="0" step="1" />
+        <input id="evalPagesInput" type="number" min="0" step="1" placeholder="Örn: 45" />
       </div>
       <div class="field">
-        <label for="evalMediaInput">Hangi Film ya da Kaç Bölüm / Ne Dizisi?</label>
-        <input id="evalMediaInput" type="text" />
+        <label for="evalMediaInput">Hangi Film ya da Kaç Bölüm / Dizi?</label>
+        <input id="evalMediaInput" type="text" placeholder="Örn: Dune 2 veya 2 blm dizi" />
       </div>
       <div class="modal-actions">
-        <button class="btn" id="cancelEvalBtn" type="button">İptal</button>
-        <button class="btn btn-primary" id="saveEvalBtn" type="button">Kaydet ve Tamamlandı Yap</button>
+        <button class="btn" id="cancelEvalBtn" type="button">Şimdi Değil</button>
+        <button class="btn btn-primary" id="saveEvalBtn" type="button">Kaydet ve Tamamla</button>
       </div>
     </div>
   </div>
 
+  <!-- Saat/Blok Düzenle Modal -->
   <div class="modal-backdrop" id="editModal">
     <div class="modal">
-      <h3 id="modalTitle" style="margin:0 0 12px;font-size:1.05rem;">Saat Bloğunu Düzenle</h3>
+      <h3 id="modalTitle">Saat Bloğunu Düzenle</h3>
       <div class="field">
         <label for="blockTitleInput">Aktivite / Plan</label>
-        <input id="blockTitleInput" type="text" />
+        <input id="blockTitleInput" type="text" placeholder="Aktivite adı" />
       </div>
       <div class="field">
         <label for="blockCategoryInput">Kategori</label>
@@ -1272,14 +2340,15 @@
       </div>
       <div class="field-row">
         <div class="field" style="margin-bottom:0;">
-          <label for="blockStartHourInput">Başlangıç Saati</label>
+          <label for="blockStartHourInput">Başlangıç</label>
           <select id="blockStartHourInput"></select>
         </div>
         <div class="field" style="margin-bottom:0;">
-          <label for="blockEndHourInput">Bitiş Saati (Dahil)</label>
+          <label for="blockEndHourInput">Bitiş (Hariç)</label>
           <select id="blockEndHourInput"></select>
         </div>
       </div>
+      <div class="range-preview" id="editRangePreview">1 saatlik blok</div>
       <div class="modal-actions">
         <button class="btn" id="cancelEditBtn" type="button">İptal</button>
         <button class="btn btn-soft" id="applyRangeEditBtn" type="button">Aralığa Uygula</button>
@@ -1288,15 +2357,28 @@
     </div>
   </div>
 
+  <!-- Arşiv Detay Modal -->
   <div class="modal-backdrop" id="historyModal">
     <div class="modal">
-      <h3 id="historyModalTitle" style="margin:0 0 8px;font-size:1.05rem;">Arşiv Detayı</h3>
-      <p id="historyModalSummary" style="font-size:0.82rem;color:var(--muted);margin-top:0;"></p>
+      <h3 id="historyModalTitle">Arşiv Detayı</h3>
+      <p id="historyModalSummary" style="font-size:0.8rem;color:var(--muted);margin:0 0 10px;"></p>
       <div id="historyModalLogBox" class="now-log-box" style="display:none;margin-bottom:10px;"></div>
       <div id="historyModalRows"></div>
       <div class="modal-actions">
         <button class="btn btn-soft" id="cloneHistoryToTodayBtn" type="button">Planı Bugüne Kopyala</button>
         <button class="btn btn-primary" id="closeHistoryModalBtn" type="button">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Uygulama İçi Onay Modalı -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal" style="max-width:360px;">
+      <h3 id="confirmModalTitle">Onayla</h3>
+      <p class="confirm-msg" id="confirmModalMsg"></p>
+      <div class="modal-actions">
+        <button class="btn" id="confirmCancelBtn" type="button">Vazgeç</button>
+        <button class="btn btn-primary" id="confirmOkBtn" type="button">Onayla</button>
       </div>
     </div>
   </div>
@@ -1307,25 +2389,78 @@
   var DATE_KEY = "day_flow_24h_last_date_v516";
   var HIST_KEY = "day_flow_24h_history_v516";
   var LOG_KEY = "day_flow_24h_day_log_v516";
+  var EVAL_DISMISSED_KEY = "day_flow_24h_eval_dismissed_v1";
+  var LAST_BACKUP_KEY = "day_flow_24h_last_backup_v1";
   var EVAL_HOUR = 20;
 
+  // Varsayılan plan (exclusive endHour: 22 -> 6 = 22,23,0,1,2,3,4,5)
   var CUSTOM_PLAN_RANGES = [
-    { start: 22, end: 5, title: "Uyku", category: "Dinlenme" },
-    { start: 6, end: 6, title: "Kişisel Bakım & Kahvaltı", category: "Kişisel" },
-    { start: 7, end: 8, title: "Yürüyüş", category: "Sağlık & Yürüyüş" },
-    { start: 9, end: 9, title: "Kişisel Bakım & Duş", category: "Kişisel" },
-    { start: 10, end: 13, title: "Kitap Okuma", category: "Odak & İş" },
-    { start: 14, end: 15, title: "Dizi / Film", category: "Dinlenme" },
-    { start: 16, end: 18, title: "Serbest Zaman", category: "Dinlenme" },
-    { start: 19, end: 19, title: "Dil Gelişimi (İngilizce)", category: "Odak & İş" },
-    { start: 20, end: 20, title: "Günü Değerlendirme", category: "Kişisel" },
-    { start: 21, end: 21, title: "Uykuya Hazırlık", category: "Dinlenme" }
+    { start: 22, endExcl: 6, title: "Uyku", category: "Dinlenme" },
+    { start: 6, endExcl: 7, title: "Kişisel Bakım & Kahvaltı", category: "Kişisel" },
+    { start: 7, endExcl: 9, title: "Yürüyüş", category: "Sağlık & Yürüyüş" },
+    { start: 9, endExcl: 10, title: "Kişisel Bakım & Duş", category: "Kişisel" },
+    { start: 10, endExcl: 14, title: "Kitap Okuma", category: "Odak & İş" },
+    { start: 14, endExcl: 16, title: "Dizi / Film", category: "Dinlenme" },
+    { start: 16, endExcl: 19, title: "Serbest Zaman", category: "Dinlenme" },
+    { start: 19, endExcl: 20, title: "Dil Gelişimi (İngilizce)", category: "Odak & İş" },
+    { start: 20, endExcl: 21, title: "Günü Değerlendirme", category: "Kişisel" },
+    { start: 21, endExcl: 22, title: "Uykuya Hazırlık", category: "Dinlenme" }
   ];
 
+  var MONTHS_TR = [
+    "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+    "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+  ];
+  var MONTHS_SHORT_TR = [
+    "Oca", "Şub", "Mar", "Nis", "May", "Haz",
+    "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"
+  ];
+  var DAYS_TR = [
+    "Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
+  ];
+  var DAYS_SHORT_TR = [
+    "Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"
+  ];
+
+  // TDK okunuşuna göre saat başı bulunma eki
+  var HOUR_LOCATIVE = [
+    "da", "de", "de", "te", "te", "te",
+    "da", "de", "de", "da", "da", "de",
+    "de", "te", "te", "te", "da", "de",
+    "de", "da", "de", "de", "de", "te"
+  ];
+
+  var ICONS = {
+    moon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    sunset: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="m4.9 7.9 2.1 2.1"/><path d="m19.1 7.9-2.1 2.1"/><path d="M3 18h18"/><path d="M6 18a6 6 0 0 1 12 0"/></svg>',
+    walk: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 7-4-14-3 7H2"/></svg>',
+    book: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    globe: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>',
+    media: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>',
+    sparkle: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>',
+    checkChart: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>',
+    compass: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>',
+    pencil: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+    check: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>',
+    info: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+    toastOk: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>',
+    toastWarn: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+  };
+
+  var mem = {};
   var showHourCards = false;
+  var flowFilter = "all"; // all | pending | done
+  var settingsView = "grouped"; // grouped | hourly
   var editingHour = null;
   var inspectingDateKey = null;
-  var mem = {};
+  var calViewYear = new Date().getFullYear();
+  var calViewMonth = new Date().getMonth();
+  var lastRenderedHour = -1;
+  var lastRenderedDateKey = "";
+  var toastTimer = null;
+  var pendingConfirmAction = null;
+  var waveGuidesReady = false;
+  var waveLengthCache = 0;
 
   function byId(id) {
     return document.getElementById(id);
@@ -1343,14 +2478,10 @@
 
   function writeVal(k, v) {
     try {
-      if (window.localStorage) {
-        window.localStorage.setItem(k, v);
-      }
+      if (window.localStorage) window.localStorage.setItem(k, v);
     } catch (e) {}
     try {
-      if (window.sessionStorage) {
-        window.sessionStorage.setItem(k, v);
-      }
+      if (window.sessionStorage) window.sessionStorage.setItem(k, v);
     } catch (e) {}
     mem[k] = v;
   }
@@ -1367,51 +2498,144 @@
       .replace(/"/g, "&quot;");
   }
 
+  function trLower(s) {
+    var str = String(s == null ? "" : s);
+    try {
+      return str.toLocaleLowerCase("tr-TR");
+    } catch (e) {
+      return str.toLowerCase();
+    }
+  }
+
   function getTodayKey(d) {
     var dt = d || new Date();
     return dt.getFullYear() + "-" + pad2(dt.getMonth() + 1) + "-" + pad2(dt.getDate());
   }
 
-  function applyRangeToArray(arr, startH, endH, title, category, resetCompleted) {
-    var h;
-    if (startH <= endH) {
-      for (h = startH; h <= endH; h++) {
-        arr[h] = {
-          hour: h,
-          title: title,
-          category: category,
-          completed: resetCompleted ? false : Boolean(arr[h] && arr[h].completed)
-        };
-      }
-    } else {
-      for (h = startH; h < 24; h++) {
-        arr[h] = {
-          hour: h,
-          title: title,
-          category: category,
-          completed: resetCompleted ? false : Boolean(arr[h] && arr[h].completed)
-        };
-      }
-      for (h = 0; h <= endH; h++) {
-        arr[h] = {
-          hour: h,
-          title: title,
-          category: category,
-          completed: resetCompleted ? false : Boolean(arr[h] && arr[h].completed)
-        };
-      }
+  function formatHourRange(startH, endExclH) {
+    if (typeof endExclH === "number" && endExclH === 24) {
+      return pad2(startH) + ":00 - 24:00";
     }
+    var e = (typeof endExclH === "number") ? (endExclH % 24) : ((startH + 1) % 24);
+    return pad2(startH) + ":00 - " + pad2(e) + ":00";
+  }
+
+  function formatTurkishHourLocative(hour) {
+    var h = ((hour % 24) + 24) % 24;
+    return pad2(h) + ":00'" + HOUR_LOCATIVE[h];
+  }
+
+  function expandHoursExclusive(startH, endExclH) {
+    var hours = [];
+    var s = ((Number(startH) % 24) + 24) % 24;
+    var eRaw = Number(endExclH);
+    if (isNaN(s) || isNaN(eRaw)) return hours;
+    if (eRaw === 24) {
+      if (s === 0) {
+        for (var a = 0; a < 24; a++) hours.push(a);
+      } else {
+        for (var b = s; b < 24; b++) hours.push(b);
+      }
+      return hours;
+    }
+    var e = ((eRaw % 24) + 24) % 24;
+    if (s === e) {
+      hours.push(s);
+      return hours;
+    }
+    if (e > s) {
+      for (var i = s; i < e; i++) hours.push(i);
+    } else {
+      for (var j = s; j < 24; j++) hours.push(j);
+      for (var k = 0; k < e; k++) hours.push(k);
+    }
+    return hours;
+  }
+
+  function applyExclusiveRangeToArray(arr, startH, endExclH, title, category, resetCompleted) {
+    var hrs = expandHoursExclusive(startH, endExclH);
+    for (var i = 0; i < hrs.length; i++) {
+      var h = hrs[i];
+      arr[h] = {
+        hour: h,
+        title: title,
+        category: category,
+        completed: resetCompleted ? false : Boolean(arr[h] && arr[h].completed)
+      };
+    }
+    return hrs.length;
+  }
+
+  function inferCategory(title) {
+    var t = trLower(title);
+    if (/(uyku|dinlen|dizi|film|serbest|mola|uykuya|oyun|müzik|netflix|youtube|şekerleme)/.test(t)) {
+      return "Dinlenme";
+    }
+    if (/(yürüyüş|yürüm|spor|koşu|egzersiz|antrenman|pilates|yoga|fitness|sağlık|bisiklet|yüzme|gym|idman)/.test(t)) {
+      return "Sağlık & Yürüyüş";
+    }
+    if (/(kitap|oku|ingilizce|dil|çalış|odak|ders|yazılım|kod|proje|toplantı|ödev|araştır|öğren|iş|sınav|tekrar|yazı)/.test(t)) {
+      return "Odak & İş";
+    }
+    if (/(bakım|kahvaltı|duş|değerlendirme|yemek|öğle|akşam|temizlik|alışveriş|kişisel|günlük|plan|hazırlık)/.test(t)) {
+      return "Kişisel";
+    }
+    return "Kişisel";
+  }
+
+  function getBlockVisual(block) {
+    var t = trLower(block && block.title);
+    var c = trLower(block && block.category);
+    if (t.indexOf("hazırlık") >= 0 && t.indexOf("uyku") >= 0) {
+      return { themeClass: "theme-prep", accent: "#fb7185", icon: ICONS.sunset, balanceKey: "Dinlenme", balanceColor: "#f472b6" };
+    }
+    if (t.indexOf("uyku") >= 0) {
+      return { themeClass: "theme-sleep", accent: "#a78bfa", icon: ICONS.moon, balanceKey: "Uyku", balanceColor: "#8b5cf6" };
+    }
+    if (t.indexOf("değerlendirme") >= 0) {
+      return { themeClass: "theme-eval", accent: "#2dd4bf", icon: ICONS.checkChart, balanceKey: "Kişisel", balanceColor: "#22d3ee" };
+    }
+    if (t.indexOf("yürüyüş") >= 0 || c.indexOf("sağlık") >= 0) {
+      return { themeClass: "theme-health", accent: "#34d399", icon: ICONS.walk, balanceKey: "Sağlık", balanceColor: "#10b981" };
+    }
+    if (t.indexOf("ingilizce") >= 0 || t.indexOf("dil") >= 0) {
+      return { themeClass: "theme-focus", accent: "#60a5fa", icon: ICONS.globe, balanceKey: "Odak & İş", balanceColor: "#3b82f6" };
+    }
+    if (t.indexOf("kitap") >= 0 || t.indexOf("oku") >= 0 || c.indexOf("odak") >= 0) {
+      return { themeClass: "theme-focus", accent: "#60a5fa", icon: ICONS.book, balanceKey: "Odak & İş", balanceColor: "#3b82f6" };
+    }
+    if (t.indexOf("dizi") >= 0 || t.indexOf("film") >= 0) {
+      return { themeClass: "theme-media", accent: "#f472b6", icon: ICONS.media, balanceKey: "Dinlenme", balanceColor: "#ec4899" };
+    }
+    if (t.indexOf("bakım") >= 0 || t.indexOf("kahvaltı") >= 0 || t.indexOf("duş") >= 0 || c.indexOf("kişisel") >= 0) {
+      return { themeClass: "theme-personal", accent: "#22d3ee", icon: ICONS.sparkle, balanceKey: "Kişisel", balanceColor: "#22d3ee" };
+    }
+    return { themeClass: "theme-free", accent: "#fbbf24", icon: ICONS.compass, balanceKey: "Dinlenme", balanceColor: "#f59e0b" };
+  }
+
+  function getNextBlockHint(block) {
+    var t = trLower(block && block.title);
+    if (t.indexOf("uykuya hazırlık") >= 0) return "• Ekran parlaklığını düşür, suyu hazırla ve zihni dinlenmeye geçir.";
+    if (t.indexOf("uyku") >= 0) return "• Telefonu sessize al; düzenli uyku yarının enerjisini belirler.";
+    if (t.indexOf("kahvaltı") >= 0) return "• Güne su ile başla, kısa bakım ve dengeli bir kahvaltıyla ritmi yakala.";
+    if (t.indexOf("yürüyüş") >= 0) return "• Açık havada tempolu yürüyüş; günlük adım hedefi için iyi bir fırsat.";
+    if (t.indexOf("duş") >= 0) return "• Ferahlatıcı duş ve kısa hazırlıkla odak bloğuna tazelenmiş geç.";
+    if (t.indexOf("kitap") >= 0) return "• Bildirimleri kapat, kesintisiz okuma yap ve öne çıkan notları al.";
+    if (t.indexOf("dizi") >= 0 || t.indexOf("film") >= 0) return "• Suçluluk duymadan dinlen; bölümü ya da filmi 20:00 özetine not et.";
+    if (t.indexOf("serbest") >= 0) return "• Esnek zaman dilimi: hobi, dinlenme veya yarım kalan küçük işler.";
+    if (t.indexOf("ingilizce") >= 0 || t.indexOf("dil") >= 0) return "• Dinleme, kelime tekrarı veya kısa konuşma pratiğiyle ritmi koru.";
+    if (t.indexOf("değerlendirme") >= 0) return "• Adım, sayfa ve dizi/film notunu girip günü net bir şekilde kapat.";
+    return "• " + String((block && block.category) || "Plan") + " bloğuna geçmeden önce kısa bir mola ver.";
   }
 
   function createDefaultBlocks() {
     var base = [];
-    var h, i, r;
-    for (h = 0; h < 24; h++) {
+    for (var h = 0; h < 24; h++) {
       base.push({ hour: h, title: "Serbest Zaman", category: "Dinlenme", completed: false });
     }
-    for (i = 0; i < CUSTOM_PLAN_RANGES.length; i++) {
-      r = CUSTOM_PLAN_RANGES[i];
-      applyRangeToArray(base, r.start, r.end, r.title, r.category, true);
+    for (var i = 0; i < CUSTOM_PLAN_RANGES.length; i++) {
+      var r = CUSTOM_PLAN_RANGES[i];
+      applyExclusiveRangeToArray(base, r.start, r.endExcl, r.title, r.category, true);
     }
     return base;
   }
@@ -1430,61 +2654,76 @@
     }
   }
 
-  var blocks = loadJson(BLOCKS_KEY, null);
-  if (!Array.isArray(blocks) || blocks.length !== 24) {
-    blocks = createDefaultBlocks();
+  function normalizeBlocks(arr) {
+    if (!Array.isArray(arr) || arr.length !== 24) return createDefaultBlocks();
+    var out = [];
+    for (var h = 0; h < 24; h++) {
+      var b = arr[h] || {};
+      out.push({
+        hour: h,
+        title: String(b.title || "Serbest Zaman"),
+        category: String(b.category || "Dinlenme"),
+        completed: Boolean(b.completed)
+      });
+    }
+    return out;
   }
 
+  var blocks = normalizeBlocks(loadJson(BLOCKS_KEY, null));
   var historyRecords = loadJson(HIST_KEY, []);
-  if (!Array.isArray(historyRecords)) {
-    historyRecords = [];
-  }
+  if (!Array.isArray(historyRecords)) historyRecords = [];
 
-  var todayLog = loadJson(LOG_KEY, null);
-  if (!todayLog || typeof todayLog !== "object") {
-    todayLog = createEmptyLog();
-  } else {
-    todayLog = {
-      steps: Math.max(0, Number(todayLog.steps) || 0),
-      pages: Math.max(0, Number(todayLog.pages) || 0),
-      media: String(todayLog.media || "")
-    };
-  }
+  var todayLogRaw = loadJson(LOG_KEY, null);
+  var todayLog = (todayLogRaw && typeof todayLogRaw === "object")
+    ? {
+        steps: Math.max(0, Number(todayLogRaw.steps) || 0),
+        pages: Math.max(0, Number(todayLogRaw.pages) || 0),
+        media: String(todayLogRaw.media || "")
+      }
+    : createEmptyLog();
 
-  function saveAll() {
+  function saveAll(overrideDateKey) {
     writeVal(BLOCKS_KEY, JSON.stringify(blocks));
-    writeVal(DATE_KEY, getTodayKey(new Date()));
+    writeVal(DATE_KEY, overrideDateKey || getTodayKey(new Date()));
     writeVal(HIST_KEY, JSON.stringify(historyRecords));
     writeVal(LOG_KEY, JSON.stringify(todayLog));
   }
 
-  function formatHourRange(hour) {
-    return pad2(hour) + ":00 - " + pad2((hour + 1) % 24) + ":00";
+  function showToast(msg, type) {
+    var el = byId("globalToast");
+    if (!el) return;
+    var t = type || "info";
+    var ic = t === "success" ? ICONS.toastOk : (t === "warn" || t === "danger" ? ICONS.toastWarn : ICONS.info);
+    el.className = "toast " + t;
+    el.innerHTML = ic + "<span>" + esc(msg) + "</span>";
+    // force reflow for re-trigger
+    void el.offsetWidth;
+    el.className = "toast " + t + " show";
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.className = "toast " + t;
+    }, 2600);
   }
 
-  function getHourProgress(hour, now) {
-    var ch = now.getHours();
-    if (hour < ch) return 100;
-    if (hour > ch) return 0;
-    return Math.min(100, Math.max(0, ((now.getMinutes() + now.getSeconds() / 60) / 60) * 100));
+  function openConfirm(title, msg, okLabel, isDanger, onConfirm) {
+    byId("confirmModalTitle").textContent = title;
+    byId("confirmModalMsg").textContent = msg;
+    var okBtn = byId("confirmOkBtn");
+    okBtn.textContent = okLabel || "Onayla";
+    okBtn.className = isDanger ? "btn btn-danger-solid" : "btn btn-primary";
+    pendingConfirmAction = onConfirm;
+    byId("confirmModal").className = "modal-backdrop open";
   }
 
-  function formatDayLogText(log) {
-    var parts = [];
-    if (!log) return "";
-    if (Number(log.steps) > 0) parts.push("Adım: " + Number(log.steps).toLocaleString("tr-TR"));
-    if (Number(log.pages) > 0) parts.push("Sayfa: " + Number(log.pages));
-    if (log.media && String(log.media).replace(/\s+/g, "").length > 0) {
-      parts.push("Dizi/Film: " + String(log.media).replace(/^\s+|\s+$/g, ""));
-    }
-    return parts.join(" • ");
+  function closeConfirm() {
+    pendingConfirmAction = null;
+    byId("confirmModal").className = "modal-backdrop";
   }
 
   function parseDateKeyLocal(dateKey) {
     var parts = String(dateKey || "").split("-");
-    var d;
     if (parts.length !== 3) return null;
-    d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
     return isNaN(d.getTime()) ? null : d;
   }
 
@@ -1494,19 +2733,56 @@
     return Math.round((u1 - u2) / 86400000);
   }
 
+  function formatTurkishDate(now) {
+    return now.getDate() + " " + MONTHS_TR[now.getMonth()] + " " + DAYS_TR[now.getDay()];
+  }
+
+  function formatShortDateKey(dateKey) {
+    var d = parseDateKeyLocal(dateKey);
+    if (!d) return dateKey;
+    return d.getDate() + " " + MONTHS_SHORT_TR[d.getMonth()] + " " + DAYS_SHORT_TR[d.getDay()];
+  }
+
+  function formatDayLogText(log) {
+    var parts = [];
+    if (!log) return "";
+    if (Number(log.steps) > 0) parts.push("Adım: " + Number(log.steps).toLocaleString("tr-TR"));
+    if (Number(log.pages) > 0) parts.push("Sayfa: " + Number(log.pages));
+    if (log.media && String(log.media).trim().length > 0) {
+      parts.push("Dizi/Film: " + String(log.media).trim());
+    }
+    return parts.join(" • ");
+  }
+
+  function hasAnyLogData(log) {
+    if (!log) return false;
+    return (Number(log.steps) > 0) || (Number(log.pages) > 0) || (String(log.media || "").trim().length > 0);
+  }
+
+  function getCompletedCount() {
+    var c = 0;
+    for (var i = 0; i < blocks.length; i++) {
+      if (blocks[i].completed) c++;
+    }
+    return c;
+  }
+
+  function getHourProgress(hour, now) {
+    var ch = now.getHours();
+    if (hour < ch) return 100;
+    if (hour > ch) return 0;
+    return Math.min(100, Math.max(0, ((now.getMinutes() + now.getSeconds() / 60) / 60) * 100));
+  }
+
   function getStreak(now) {
     var curNow = now || new Date();
     var todayKey = getTodayKey(curNow);
-    var doneCnt = 0;
-    var i, ratio, qualifies, map, keys, latestDate, gap, streak, expected, d, diff;
-    for (i = 0; i < blocks.length; i++) {
-      if (blocks[i].completed) doneCnt++;
-    }
-    ratio = Math.round((doneCnt / 24) * 100);
-    qualifies = ratio >= 50;
+    var doneCnt = getCompletedCount();
+    var ratio = Math.round((doneCnt / 24) * 100);
+    var qualifies = ratio >= 50;
 
-    map = {};
-    for (i = 0; i < historyRecords.length; i++) {
+    var map = {};
+    for (var i = 0; i < historyRecords.length; i++) {
       if (historyRecords[i] && historyRecords[i].dateKey) {
         map[historyRecords[i].dateKey] = Number(historyRecords[i].ratio) || 0;
       }
@@ -1515,25 +2791,25 @@
       map[todayKey] = ratio;
     }
 
-    keys = Object.keys(map).sort().reverse();
+    var keys = Object.keys(map).sort().reverse();
     if (!keys.length) return qualifies ? 1 : 0;
 
-    latestDate = parseDateKeyLocal(keys[0]);
+    var latestDate = parseDateKeyLocal(keys[0]);
     if (!latestDate) return qualifies ? 1 : 0;
-    gap = diffCalendarDays(curNow, latestDate);
+    var gap = diffCalendarDays(curNow, latestDate);
     if (gap > 1) return qualifies ? 1 : 0;
 
-    streak = 0;
-    expected = gap === 0
+    var streak = 0;
+    var expected = gap === 0
       ? new Date(curNow.getFullYear(), curNow.getMonth(), curNow.getDate())
       : latestDate;
 
-    for (i = 0; i < keys.length; i++) {
-      d = parseDateKeyLocal(keys[i]);
+    for (var j = 0; j < keys.length; j++) {
+      var d = parseDateKeyLocal(keys[j]);
       if (!d) break;
-      diff = diffCalendarDays(expected, d);
+      var diff = diffCalendarDays(expected, d);
       if (diff === 0) {
-        if ((Number(map[keys[i]]) || 0) < 50) break;
+        if ((Number(map[keys[j]]) || 0) < 50) break;
         streak++;
         expected = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
       } else if (diff > 0) {
@@ -1548,15 +2824,11 @@
     return streak;
   }
 
-  function upsertHistory(dateKey) {
-    var doneCnt = 0;
-    var i, ratio, snap, idx, copyBlocks;
-    for (i = 0; i < blocks.length; i++) {
-      if (blocks[i].completed) doneCnt++;
-    }
-    ratio = Math.round((doneCnt / 24) * 100);
-    copyBlocks = [];
-    for (i = 0; i < blocks.length; i++) {
+  function upsertHistory(dateKey, skipSaveDateUpdate) {
+    var doneCnt = getCompletedCount();
+    var ratio = Math.round((doneCnt / 24) * 100);
+    var copyBlocks = [];
+    for (var i = 0; i < blocks.length; i++) {
       copyBlocks.push({
         hour: blocks[i].hour,
         title: blocks[i].title,
@@ -1564,18 +2836,22 @@
         completed: Boolean(blocks[i].completed)
       });
     }
-    snap = {
+    var snap = {
       dateKey: dateKey,
       savedAt: new Date().toISOString(),
       completedCount: doneCnt,
       ratio: ratio,
-      dayLog: { steps: todayLog.steps, pages: todayLog.pages, media: todayLog.media },
+      dayLog: {
+        steps: Math.max(0, Number(todayLog.steps) || 0),
+        pages: Math.max(0, Number(todayLog.pages) || 0),
+        media: String(todayLog.media || "")
+      },
       blocks: copyBlocks
     };
-    idx = -1;
-    for (i = 0; i < historyRecords.length; i++) {
-      if (historyRecords[i].dateKey === dateKey) {
-        idx = i;
+    var idx = -1;
+    for (var j = 0; j < historyRecords.length; j++) {
+      if (historyRecords[j].dateKey === dateKey) {
+        idx = j;
         break;
       }
     }
@@ -1584,46 +2860,379 @@
     historyRecords.sort(function (a, b) {
       return a.dateKey < b.dateKey ? 1 : (a.dateKey > b.dateKey ? -1 : 0);
     });
-    saveAll();
+    if (!skipSaveDateUpdate) {
+      saveAll();
+    } else {
+      writeVal(HIST_KEY, JSON.stringify(historyRecords));
+    }
   }
 
-  function formatTurkishDate(now) {
-    var months = [
-      "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
-      "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
-    ];
-    var days = [
-      "Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
-    ];
-    return now.getDate() + " " + months[now.getMonth()] + " " + days[now.getDay()];
+  function checkMidnightRollover(now) {
+    var todayKey = getTodayKey(now || new Date());
+    var storedDate = readVal(DATE_KEY);
+    if (!storedDate) {
+      writeVal(DATE_KEY, todayKey);
+      return false;
+    }
+    if (storedDate < todayKey) {
+      var hadActivity = getCompletedCount() > 0 || hasAnyLogData(todayLog);
+      if (hadActivity) {
+        upsertHistory(storedDate, true);
+      }
+      for (var i = 0; i < blocks.length; i++) {
+        blocks[i].completed = false;
+      }
+      todayLog = createEmptyLog();
+      saveAll(todayKey);
+      calViewYear = (now || new Date()).getFullYear();
+      calViewMonth = (now || new Date()).getMonth();
+      if (hadActivity) {
+        showToast("Yeni gün başladı! " + formatShortDateKey(storedDate) + " arşive kaydedildi.", "success");
+      } else {
+        showToast("Yeni gün başladı, iyi akışlar!", "info");
+      }
+      return true;
+    }
+    return false;
   }
 
-  function formatTurkishMonthYear(now) {
-    var months = [
-      "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
-      "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
-    ];
-    return months[now.getMonth()] + " " + now.getFullYear();
+  function groupContiguousBlocks() {
+    var groups = [];
+    var isAllSame = true;
+    for (var x = 1; x < 24; x++) {
+      if (blocks[x].title !== blocks[0].title || blocks[x].category !== blocks[0].category) {
+        isAllSame = false;
+        break;
+      }
+    }
+    if (isAllSame) {
+      var allDone = 0;
+      for (var y = 0; y < 24; y++) if (blocks[y].completed) allDone++;
+      return [{
+        start: 0,
+        endExcl: 24,
+        count: 24,
+        title: blocks[0].title,
+        category: blocks[0].category,
+        completedCount: allDone,
+        hours: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
+      }];
+    }
+
+    // Gece yarısı birleşmesi için farklı bir blok başlangıcı bul
+    var splitIdx = 0;
+    for (var i = 1; i < 24; i++) {
+      if (blocks[i].title !== blocks[i - 1].title || blocks[i].category !== blocks[i - 1].category) {
+        splitIdx = i;
+        break;
+      }
+    }
+
+    var offset = 0;
+    while (offset < 24) {
+      var startH = (splitIdx + offset) % 24;
+      var ref = blocks[startH];
+      var grpHours = [startH];
+      var doneCnt = ref.completed ? 1 : 0;
+      offset++;
+      while (offset < 24) {
+        var nh = (splitIdx + offset) % 24;
+        if (blocks[nh].title === ref.title && blocks[nh].category === ref.category) {
+          grpHours.push(nh);
+          if (blocks[nh].completed) doneCnt++;
+          offset++;
+        } else {
+          break;
+        }
+      }
+      var lastH = grpHours[grpHours.length - 1];
+      var endExcl = (lastH + 1) % 24;
+      if (endExcl === 0 && startH > 0) endExcl = 24;
+      groups.push({
+        start: startH,
+        endExcl: endExcl,
+        count: grpHours.length,
+        title: ref.title,
+        category: ref.category,
+        completedCount: doneCnt,
+        hours: grpHours
+      });
+    }
+
+    // Başlangıç saatine göre doğal gün sırasına diz (gece yarısını aşan blokları en alta veya saatine göre koy)
+    groups.sort(function (a, b) {
+      return a.start - b.start;
+    });
+    return groups;
+  }
+
+  function initWaveGuides() {
+    if (waveGuidesReady) return;
+    var path = byId("streamWavePath");
+    var marks = byId("waveGuideMarks");
+    var dots = byId("waveGuideDots");
+    if (!path || typeof path.getTotalLength !== "function") return;
+    try {
+      waveLengthCache = path.getTotalLength();
+      var fracs = [4/24, 8/24, 12/24, 16/24, 20/24];
+      var mHtml = "";
+      var dHtml = "";
+      for (var i = 0; i < fracs.length; i++) {
+        var pt = path.getPointAtLength(waveLengthCache * fracs[i]);
+        mHtml += '<line x1="' + pt.x.toFixed(1) + '" y1="8" x2="' + pt.x.toFixed(1) + '" y2="46"/>';
+        dHtml += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="2.2" fill="rgba(226,232,240,0.45)"/>';
+      }
+      if (marks) marks.innerHTML = mHtml;
+      if (dots) dots.innerHTML = dHtml;
+      waveGuidesReady = true;
+    } catch (e) {}
+  }
+
+  function updateLiveClock() {
+    var now = new Date();
+    var todayKey = getTodayKey(now);
+    var ch = now.getHours();
+
+    // Gece yarısı devri veya saat dönümü
+    if (lastRenderedDateKey && todayKey !== lastRenderedDateKey) {
+      checkMidnightRollover(now);
+      renderAll();
+      return;
+    }
+    if (lastRenderedHour !== -1 && ch !== lastRenderedHour) {
+      renderAll();
+      return;
+    }
+
+    var timeStr = pad2(ch) + ":" + pad2(now.getMinutes()) + ":" + pad2(now.getSeconds());
+    var dtLabel = formatTurkishDate(now) + " • " + timeStr;
+    if (byId("headerDateLabel")) byId("headerDateLabel").textContent = dtLabel;
+    if (byId("streamDateTimeLabel")) byId("streamDateTimeLabel").textContent = dtLabel;
+
+    var cur = blocks[ch];
+    var curPct = getHourProgress(ch, now);
+    var secLeftInHour = Math.max(0, 3600 - (now.getMinutes() * 60 + now.getSeconds()));
+    var remMinInt = Math.floor(secLeftInHour / 60);
+    var waitStr = secLeftInHour < 60 ? (secLeftInHour + " sn") : (remMinInt + " dk");
+
+    if (byId("nowRemainingMin")) byId("nowRemainingMin").textContent = waitStr + " kaldı";
+    if (byId("nowBlockProgressLabel")) byId("nowBlockProgressLabel").textContent = "%" + Math.round(curPct);
+    if (byId("nowBlockProgressBar")) byId("nowBlockProgressBar").style.width = curPct.toFixed(1) + "%";
+    if (byId("nowTransitionNote")) {
+      var nxt = blocks[(ch + 1) % 24];
+      byId("nowTransitionNote").textContent = "Sıradaki (" + nxt.title + ") için " + waitStr + " • " + cur.title + " sürüyor";
+    }
+
+    var remTotalSec = Math.max(0, 86400 - (ch * 3600 + now.getMinutes() * 60 + now.getSeconds()));
+    var remH = Math.floor(remTotalSec / 3600);
+    var remM = Math.floor((remTotalSec % 3600) / 60);
+    if (byId("remainingHoursStat")) {
+      byId("remainingHoursStat").textContent = (remH === 0 && remM === 0)
+        ? (remTotalSec + " sn kaldı")
+        : (remH + " sa " + remM + " dk kaldı");
+    }
+
+    var dayFrac = Math.min(1, Math.max(0, (ch * 3600 + now.getMinutes() * 60 + now.getSeconds()) / 86400));
+    var path = byId("streamWavePath");
+    var dot = byId("streamDot");
+    var halo = byId("streamHalo");
+    try {
+      if (path && dot && typeof path.getTotalLength === "function") {
+        var len = waveLengthCache || path.getTotalLength();
+        var pt = path.getPointAtLength(len * dayFrac);
+        dot.setAttribute("cx", pt.x.toFixed(1));
+        dot.setAttribute("cy", pt.y.toFixed(1));
+        if (halo) {
+          halo.setAttribute("cx", pt.x.toFixed(1));
+          halo.setAttribute("cy", pt.y.toFixed(1));
+        }
+      }
+    } catch (e) {}
+
+    if (byId("streamHourInfo")) {
+      byId("streamHourInfo").textContent = (ch + 1) + ". saat • Akış devam ediyor";
+    }
+    if (byId("streamDayPct")) {
+      byId("streamDayPct").textContent = "%" + Math.round(dayFrac * 100);
+    }
+
+    if (byId("openNowEvalWrap")) {
+      byId("openNowEvalWrap").hidden = (ch !== EVAL_HOUR);
+    }
+  }
+
+  function renderFlowSection(now) {
+    var ch = now.getHours();
+    var nh = (ch + 1) % 24;
+    var doneCnt = getCompletedCount();
+    var ratio = Math.round((doneCnt / 24) * 100);
+    var streak = getStreak(now);
+
+    if (byId("headerStreakPill")) byId("headerStreakPill").textContent = "🔥 " + streak + " Gün Seri";
+    if (byId("headerSummaryPill")) byId("headerSummaryPill").textContent = "Özet: %" + ratio;
+
+    var cur = blocks[ch];
+    var nxt = blocks[nh];
+    var curVis = getBlockVisual(cur);
+    var nxtVis = getBlockVisual(nxt);
+
+    var nowCard = byId("nowCard");
+    if (nowCard) nowCard.className = "now-card " + curVis.themeClass;
+    if (byId("nowKickerIcon")) byId("nowKickerIcon").innerHTML = curVis.icon;
+    if (byId("nowBlockTime")) byId("nowBlockTime").textContent = formatHourRange(cur.hour) + " • " + cur.category;
+    if (byId("nowBlockTitle")) byId("nowBlockTitle").textContent = cur.title;
+
+    var toggleBtn = byId("toggleNowDoneBtn");
+    if (toggleBtn) toggleBtn.className = cur.completed ? "done-toggle-pill completed" : "done-toggle-pill";
+    if (byId("toggleNowDoneText")) byId("toggleNowDoneText").textContent = cur.completed ? "Tamamlandı" : "Tamamlandı Yap";
+
+    var logTxt = formatDayLogText(todayLog);
+    var logBox = byId("nowDayLogPreview");
+    if (logBox) {
+      if (logTxt && ch >= EVAL_HOUR) {
+        logBox.style.display = "block";
+        logBox.textContent = "Bugünün kaydı: " + logTxt;
+      } else {
+        logBox.style.display = "none";
+      }
+    }
+
+    var nextCard = byId("nextCard");
+    if (nextCard) nextCard.className = "next-card " + nxtVis.themeClass;
+    if (byId("nextKickerIcon")) byId("nextKickerIcon").innerHTML = nxtVis.icon;
+    if (byId("nextBlockCategory")) byId("nextBlockCategory").textContent = nxt.category;
+    if (byId("nextBlockTime")) {
+      byId("nextBlockTime").textContent = formatHourRange(nxt.hour) + " (" + formatTurkishHourLocative(nh) + " başlıyor)";
+    }
+    if (byId("nextBlockTitle")) byId("nextBlockTitle").textContent = nxt.title;
+    if (byId("nextBlockNote")) byId("nextBlockNote").textContent = getNextBlockHint(nxt);
+
+    if (byId("completionPercent")) byId("completionPercent").textContent = ratio + "%";
+    if (byId("overallProgress")) byId("overallProgress").style.width = ratio + "%";
+    if (byId("completedStat")) byId("completedStat").textContent = doneCnt + "/24 saat";
+    if (byId("completedMinutesStat")) byId("completedMinutesStat").textContent = (doneCnt * 60) + " dk tamamlandı";
+
+    renderFlowHourDrawer(now);
+  }
+
+  function renderFlowHourDrawer(now) {
+    var ch = now.getHours();
+    var doneCnt = getCompletedCount();
+    var pendingCnt = 24 - doneCnt;
+
+    if (byId("toggleHourCardsText")) {
+      byId("toggleHourCardsText").textContent = showHourCards ? "Saat Kartlarını Gizle" : "Saat Kartlarını Göster";
+    }
+    if (byId("toggleHourCardsMeta")) {
+      byId("toggleHourCardsMeta").textContent = showHourCards ? "Açık ⌃" : (doneCnt + "/24 ⌄");
+    }
+
+    var panel = byId("hourDrawerPanel");
+    if (panel) panel.className = showHourCards ? "drawer-panel open" : "drawer-panel";
+
+    var pillBtns = document.querySelectorAll("#flowFilterPills .seg-btn");
+    for (var f = 0; f < pillBtns.length; f++) {
+      var fv = pillBtns[f].getAttribute("data-filter");
+      pillBtns[f].className = fv === flowFilter ? "seg-btn active" : "seg-btn";
+      if (fv === "all") pillBtns[f].textContent = "Tümü (24)";
+      if (fv === "pending") pillBtns[f].textContent = "Kalan (" + pendingCnt + ")";
+      if (fv === "done") pillBtns[f].textContent = "Biten (" + doneCnt + ")";
+    }
+
+    var listEl = byId("hourList");
+    if (!listEl || !showHourCards) return;
+    listEl.innerHTML = "";
+
+    var shown = 0;
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      if (flowFilter === "pending" && b.completed) continue;
+      if (flowFilter === "done" && !b.completed) continue;
+      shown++;
+      var vis = getBlockVisual(b);
+      var row = document.createElement("div");
+      row.id = "flow-hour-" + b.hour;
+      row.className = "hour-row " + vis.themeClass + (b.hour === ch ? " current" : "") + (b.completed ? " is-done" : "");
+      row.innerHTML =
+        '<button class="check-btn' + (b.completed ? " done" : "") + '" type="button" aria-label="Tamamlandı">' +
+        (b.completed ? ICONS.check : "") +
+        '</button>' +
+        '<div class="hour-meta-wrap">' +
+          '<div class="hour-meta-line">' +
+            '<span>' + formatHourRange(b.hour) + '</span>' +
+            '<span>•</span>' +
+            '<span>' + esc(b.category) + '</span>' +
+            (b.hour === ch ? '<span class="mini-badge now">Şu An</span>' : "") +
+          '</div>' +
+          '<div class="hour-title' + (b.completed ? " done" : "") + '">' + esc(b.title) + '</div>' +
+        '</div>';
+      (function (blk) {
+        row.querySelector(".check-btn").onclick = function () {
+          if (blk.hour === EVAL_HOUR && !blk.completed && !hasAnyLogData(todayLog)) {
+            openEvalModal();
+            return;
+          }
+          blk.completed = !blk.completed;
+          saveAll();
+          renderAll();
+        };
+      })(b);
+      listEl.appendChild(row);
+    }
+
+    if (shown === 0) {
+      listEl.innerHTML = '<div class="empty-desc" style="text-align:center;max-width:none;padding:12px;">Bu filtrede saat bulunmuyor.</div>';
+    }
+  }
+
+  function renderPlanBalance() {
+    var counts = { "Uyku": 0, "Odak & İş": 0, "Sağlık": 0, "Kişisel": 0, "Dinlenme": 0 };
+    var colors = { "Uyku": "#8b5cf6", "Odak & İş": "#3b82f6", "Sağlık": "#10b981", "Kişisel": "#22d3ee", "Dinlenme": "#f59e0b" };
+    for (var i = 0; i < blocks.length; i++) {
+      var k = getBlockVisual(blocks[i]).balanceKey;
+      counts[k] = (counts[k] || 0) + 1;
+    }
+    var barEl = byId("balanceBar");
+    var legEl = byId("balanceLegend");
+    if (!barEl || !legEl) return;
+    var keys = ["Uyku", "Odak & İş", "Sağlık", "Kişisel", "Dinlenme"];
+    var barHtml = "";
+    var legHtml = "";
+    for (var j = 0; j < keys.length; j++) {
+      var key = keys[j];
+      var cnt = counts[key];
+      if (cnt <= 0) continue;
+      var pct = (cnt / 24) * 100;
+      barHtml += '<div class="balance-seg" style="width:' + pct.toFixed(2) + '%;background:' + colors[key] + ';" title="' + esc(key + ": " + cnt + " sa") + '"></div>';
+      legHtml += '<span class="balance-item"><span class="kpi-dot" style="background:' + colors[key] + ';"></span>' + esc(key) + ' <strong>' + cnt + ' sa</strong></span>';
+    }
+    barEl.innerHTML = barHtml;
+    legEl.innerHTML = legHtml;
   }
 
   function renderStats(now) {
     var curNow = now || new Date();
-    var s7 = historyRecords.slice(0, 7);
-    var s30 = historyRecords.slice(0, 30);
-    var ym = curNow.getFullYear() + "-" + pad2(curNow.getMonth() + 1) + "-";
+    var s7 = [];
+    var s30 = [];
     var sm = [];
-    var i, r7, r30, rm, streak, titleEl, gridEl, daysInMonth, todayKey, map, d, key, rec, btn, listEl, item, logTxt;
+    var curYm = curNow.getFullYear() + "-" + pad2(curNow.getMonth() + 1) + "-";
 
-    for (i = 0; i < historyRecords.length; i++) {
-      if (String(historyRecords[i].dateKey || "").indexOf(ym) === 0) {
-        sm.push(historyRecords[i]);
+    for (var i = 0; i < historyRecords.length; i++) {
+      var r = historyRecords[i];
+      if (!r || !r.dateKey) continue;
+      var d = parseDateKeyLocal(r.dateKey);
+      if (d) {
+        var diff = diffCalendarDays(curNow, d);
+        if (diff >= 0 && diff <= 6) s7.push(r);
+        if (diff >= 0 && diff <= 29) s30.push(r);
       }
+      if (String(r.dateKey).indexOf(curYm) === 0) sm.push(r);
     }
 
     function calc(arr) {
-      var sumRatio = 0, sumHours = 0, sumSteps = 0, sumPages = 0, k;
       if (!arr.length) return { ratio: 0, hours: 0, steps: 0, pages: 0, cnt: 0 };
-      for (k = 0; k < arr.length; k++) {
+      var sumRatio = 0, sumHours = 0, sumSteps = 0, sumPages = 0;
+      for (var k = 0; k < arr.length; k++) {
         sumRatio += Number(arr[k].ratio) || 0;
         sumHours += Number(arr[k].completedCount) || 0;
         sumSteps += Number(arr[k].dayLog && arr[k].dayLog.steps) || 0;
@@ -1638,265 +3247,301 @@
       };
     }
 
-    r7 = calc(s7);
-    r30 = calc(s30);
-    rm = calc(sm);
-    streak = getStreak(curNow);
+    var r7 = calc(s7);
+    var r30 = calc(s30);
+    var rm = calc(sm);
+    var streak = getStreak(curNow);
 
     if (byId("historyCountLabel")) byId("historyCountLabel").textContent = historyRecords.length + " kayıt";
     if (byId("avg7DaysValue")) byId("avg7DaysValue").textContent = "%" + r7.ratio;
+    if (byId("avg7DaysBar")) byId("avg7DaysBar").style.width = r7.ratio + "%";
     if (byId("avg7DaysSub")) byId("avg7DaysSub").textContent = r7.cnt + " gün • " + r7.hours + " sa";
+
     if (byId("avg30DaysValue")) byId("avg30DaysValue").textContent = "%" + r30.ratio;
+    if (byId("avg30DaysBar")) byId("avg30DaysBar").style.width = r30.ratio + "%";
     if (byId("avg30DaysSub")) byId("avg30DaysSub").textContent = r30.cnt + " gün • " + r30.hours + " sa";
+
     if (byId("monthSummaryValue")) byId("monthSummaryValue").textContent = "%" + rm.ratio;
-    if (byId("streakValue")) byId("streakValue").textContent = streak + " gün seri • " + rm.cnt + " kayıt";
-    if (byId("stepsSummaryValue")) byId("stepsSummaryValue").textContent = r7.steps.toLocaleString("tr-TR") + " (7g)";
-    if (byId("stepsSummarySub")) byId("stepsSummarySub").textContent = "30g: " + r30.steps.toLocaleString("tr-TR") + " • Ay: " + rm.steps.toLocaleString("tr-TR");
-    if (byId("pagesSummaryValue")) byId("pagesSummaryValue").textContent = r7.pages + " sf (7g)";
-    if (byId("pagesSummarySub")) byId("pagesSummarySub").textContent = "30g: " + r30.pages + " sf • Ay: " + rm.pages + " sf";
+    if (byId("monthSummaryBar")) byId("monthSummaryBar").style.width = rm.ratio + "%";
+    if (byId("streakValue")) byId("streakValue").textContent = "🔥 " + streak + " seri • " + rm.cnt + "g";
 
-    titleEl = byId("monthCalendarTitle");
-    gridEl = byId("monthCalendarGrid");
-    daysInMonth = new Date(curNow.getFullYear(), curNow.getMonth() + 1, 0).getDate();
-    todayKey = getTodayKey(curNow);
-    if (titleEl) titleEl.textContent = formatTurkishMonthYear(curNow) + " Takvimi";
+    if (byId("stepsSummaryValue")) byId("stepsSummaryValue").textContent = r7.steps.toLocaleString("tr-TR");
+    if (byId("stepsPill7")) byId("stepsPill7").textContent = "7g: " + r7.steps.toLocaleString("tr-TR");
+    if (byId("stepsPill30")) byId("stepsPill30").textContent = "30g: " + r30.steps.toLocaleString("tr-TR");
+    if (byId("stepsPillM")) byId("stepsPillM").textContent = "Ay: " + rm.steps.toLocaleString("tr-TR");
 
-    map = {};
-    for (i = 0; i < historyRecords.length; i++) {
+    if (byId("pagesSummaryValue")) byId("pagesSummaryValue").textContent = String(r7.pages);
+    if (byId("pagesPill7")) byId("pagesPill7").textContent = "7g: " + r7.pages + " sf";
+    if (byId("pagesPill30")) byId("pagesPill30").textContent = "30g: " + r30.pages + " sf";
+    if (byId("pagesPillM")) byId("pagesPillM").textContent = "Ay: " + rm.pages + " sf";
+
+    // Bugünün Özeti alanlarını senkronla (kullanıcı yazmıyorken)
+    var qSteps = byId("quickStepsInput");
+    var qPages = byId("quickPagesInput");
+    var qMedia = byId("quickMediaInput");
+    if (qSteps && document.activeElement !== qSteps) qSteps.value = todayLog.steps > 0 ? String(todayLog.steps) : "";
+    if (qPages && document.activeElement !== qPages) qPages.value = todayLog.pages > 0 ? String(todayLog.pages) : "";
+    if (qMedia && document.activeElement !== qMedia) qMedia.value = todayLog.media || "";
+    if (byId("todayLogStatusHint")) {
+      byId("todayLogStatusHint").textContent = hasAnyLogData(todayLog) ? "Bugünkü kayıt aktif" : "İstediğin an güncelle";
+    }
+
+    renderPlanBalance();
+    renderCalendar(curNow);
+    renderHistoryList();
+  }
+
+  function renderCalendar(curNow) {
+    var todayKey = getTodayKey(curNow);
+    var isCurrentMonth = (calViewYear === curNow.getFullYear() && calViewMonth === curNow.getMonth());
+    if (byId("calTodayBtn")) byId("calTodayBtn").hidden = isCurrentMonth;
+    if (byId("monthCalendarTitle")) byId("monthCalendarTitle").textContent = MONTHS_TR[calViewMonth] + " " + calViewYear;
+
+    var gridEl = byId("monthCalendarGrid");
+    if (!gridEl) return;
+    gridEl.innerHTML = "";
+
+    var map = {};
+    for (var i = 0; i < historyRecords.length; i++) {
       if (historyRecords[i] && historyRecords[i].dateKey) {
         map[historyRecords[i].dateKey] = historyRecords[i];
       }
     }
 
-    if (gridEl) {
-      gridEl.innerHTML = "";
-      for (d = 1; d <= daysInMonth; d++) {
-        key = ym + pad2(d);
-        rec = Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null;
-        btn = document.createElement("button");
-        btn.type = "button";
-        btn.className =
-          "month-day-btn" +
-          (key === todayKey ? " is-today" : "") +
-          (rec ? (rec.ratio >= 60 ? " high-score" : " has-data") : "");
-        btn.innerHTML = "<span>" + d + "</span><span>" + (rec ? ("%" + rec.ratio) : "-") + "</span>";
-        (function (kCopy, hasRec) {
-          btn.onclick = function () {
-            if (hasRec) openHistoryModal(kCopy);
-          };
-        })(key, Boolean(rec));
-        gridEl.appendChild(btn);
-      }
+    // Pazartesi = 0 ... Pazar = 6
+    var firstDow = (new Date(calViewYear, calViewMonth, 1).getDay() + 6) % 7;
+    var daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+    var ym = calViewYear + "-" + pad2(calViewMonth + 1) + "-";
+
+    for (var pad = 0; pad < firstDow; pad++) {
+      var spacer = document.createElement("div");
+      spacer.className = "month-day-empty";
+      gridEl.appendChild(spacer);
     }
 
-    listEl = byId("historyList");
-    if (listEl) {
-      listEl.innerHTML = historyRecords.length
-        ? ""
-        : '<div style="font-size:0.82rem;color:var(--muted);">Henüz arşiv kaydı yok.</div>';
-      for (i = 0; i < historyRecords.length; i++) {
-        rec = historyRecords[i];
-        item = document.createElement("div");
-        item.className = "history-item";
-        logTxt = formatDayLogText(rec.dayLog);
-        item.innerHTML =
-          "<div><strong>" +
-          esc(rec.dateKey) +
-          "</strong> • %" +
-          esc(rec.ratio) +
-          " (" +
-          esc(rec.completedCount) +
-          "/24 sa)" +
-          (logTxt ? '<div style="font-size:0.74rem;color:var(--muted);">' + esc(logTxt) + "</div>" : "") +
-          '</div><div class="btn-row"><button class="btn view-btn" type="button">İncele</button><button class="btn btn-danger del-btn" type="button">Sil</button></div>';
-        (function (dk) {
-          item.querySelector(".view-btn").onclick = function () {
-            openHistoryModal(dk);
-          };
-          item.querySelector(".del-btn").onclick = function () {
-            var nextHist = [];
-            var j;
-            for (j = 0; j < historyRecords.length; j++) {
-              if (historyRecords[j].dateKey !== dk) nextHist.push(historyRecords[j]);
+    for (var d = 1; d <= daysInMonth; d++) {
+      var key = ym + pad2(d);
+      var rec = Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null;
+      var cls = "month-day-btn";
+      if (rec) {
+        if (rec.ratio >= 70) cls += " lvl-high";
+        else if (rec.ratio >= 40) cls += " lvl-med";
+        else cls += " lvl-low";
+      }
+      if (key === todayKey) cls += " is-today";
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = cls;
+      btn.innerHTML = '<span>' + d + '</span><span class="day-pct">' + (rec ? ("%" + rec.ratio) : "·") + '</span>';
+      (function (kCopy, hasRec) {
+        btn.onclick = function () {
+          if (hasRec) openHistoryModal(kCopy);
+          else showToast(formatShortDateKey(kCopy) + " için arşiv kaydı yok.", "info");
+        };
+      })(key, Boolean(rec));
+      gridEl.appendChild(btn);
+    }
+  }
+
+  function renderHistoryList() {
+    var listEl = byId("historyList");
+    if (!listEl) return;
+    if (byId("archiveSubLabel")) {
+      byId("archiveSubLabel").textContent = historyRecords.length ? (historyRecords.length + " gün kayıtlı") : "Geçmiş günler";
+    }
+    if (!historyRecords.length) {
+      listEl.innerHTML =
+        '<div class="empty-state">' +
+          '<div class="empty-icon">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<rect x="3" y="4" width="18" height="5" rx="1.5"/>' +
+              '<path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/>' +
+              '<path d="M10 13h4"/>' +
+            '</svg>' +
+          '</div>' +
+          '<div class="empty-title">Henüz arşiv kaydı yok</div>' +
+          '<div class="empty-desc">Gün sonunda ya da istediğin an bugünü arşivleyerek takvim ve istatistikleri doldurabilirsin.</div>' +
+          '<button class="btn btn-soft btn-sm" id="emptyArchiveBtn" type="button" style="margin-top:4px;">Bugünü Arşivle</button>' +
+        '</div>';
+      var eBtn = byId("emptyArchiveBtn");
+      if (eBtn) eBtn.onclick = archiveToday;
+      return;
+    }
+
+    listEl.innerHTML = "";
+    for (var i = 0; i < historyRecords.length; i++) {
+      var rec = historyRecords[i];
+      var ratio = Number(rec.ratio) || 0;
+      var barColor = ratio >= 70 ? "#10b981" : (ratio >= 40 ? "#38bdf8" : "#64748b");
+      var chips = "";
+      if (rec.dayLog && Number(rec.dayLog.steps) > 0) {
+        chips += '<span class="m-pill">' + Number(rec.dayLog.steps).toLocaleString("tr-TR") + ' adım</span>';
+      }
+      if (rec.dayLog && Number(rec.dayLog.pages) > 0) {
+        chips += '<span class="m-pill">' + Number(rec.dayLog.pages) + ' sf</span>';
+      }
+      if (rec.dayLog && String(rec.dayLog.media || "").trim()) {
+        chips += '<span class="m-pill">' + esc(String(rec.dayLog.media).trim()) + '</span>';
+      }
+      if (!chips) chips = '<span class="m-pill">' + esc(rec.completedCount) + '/24 saat</span>';
+
+      var item = document.createElement("div");
+      item.className = "history-item";
+      item.innerHTML =
+        '<div class="history-top">' +
+          '<span class="history-date">' + esc(formatShortDateKey(rec.dateKey)) + '</span>' +
+          '<span class="history-ratio" style="color:' + barColor + ';">%' + esc(ratio) + ' (' + esc(rec.completedCount) + '/24)</span>' +
+        '</div>' +
+        '<div class="kpi-bar"><div class="kpi-bar-fill" style="width:' + ratio + '%;background:' + barColor + ';"></div></div>' +
+        '<div class="history-bottom">' +
+          '<div class="history-chips">' + chips + '</div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button class="btn btn-sm view-btn" type="button">İncele</button>' +
+            '<button class="btn btn-sm btn-danger del-btn" type="button" aria-label="Sil">Sil</button>' +
+          '</div>' +
+        '</div>';
+
+      (function (dk) {
+        item.querySelector(".view-btn").onclick = function () {
+          openHistoryModal(dk);
+        };
+        item.querySelector(".del-btn").onclick = function () {
+          openConfirm(
+            "Arşiv Kaydını Sil",
+            formatShortDateKey(dk) + " tarihli arşiv kaydı kalıcı olarak silinecek. Devam edilsin mi?",
+            "Sil",
+            true,
+            function () {
+              var nextHist = [];
+              for (var j = 0; j < historyRecords.length; j++) {
+                if (historyRecords[j].dateKey !== dk) nextHist.push(historyRecords[j]);
+              }
+              historyRecords = nextHist;
+              saveAll();
+              renderStats(new Date());
+              showToast("Arşiv kaydı silindi.", "warn");
             }
-            historyRecords = nextHist;
-            saveAll();
-            renderStats(new Date());
+          );
+        };
+      })(rec.dateKey);
+      listEl.appendChild(item);
+    }
+  }
+
+  function renderSettings(now) {
+    var ch = now.getHours();
+    var lastBackup = readVal(LAST_BACKUP_KEY);
+    var backupEl = byId("lastBackupLabel");
+    if (backupEl) {
+      var labelTxt = "Son yedekleme: henüz alınmadı";
+      if (lastBackup) {
+        var dt = new Date(lastBackup);
+        if (!isNaN(dt.getTime())) {
+          labelTxt = "Son yedekleme: " + dt.getDate() + " " + MONTHS_SHORT_TR[dt.getMonth()] + " • " + pad2(dt.getHours()) + ":" + pad2(dt.getMinutes());
+        }
+      }
+      backupEl.querySelector("span").textContent = labelTxt;
+    }
+
+    var toggleBtns = document.querySelectorAll("#settingsViewToggle .seg-btn");
+    for (var t = 0; t < toggleBtns.length; t++) {
+      toggleBtns[t].className = toggleBtns[t].getAttribute("data-view") === settingsView ? "seg-btn active" : "seg-btn";
+    }
+
+    var editListEl = byId("editableHourList");
+    if (!editListEl) return;
+    editListEl.innerHTML = "";
+
+    if (settingsView === "grouped") {
+      var groups = groupContiguousBlocks();
+      for (var g = 0; g < groups.length; g++) {
+        var grp = groups[g];
+        var gVis = getBlockVisual(grp);
+        var isNowInGrp = grp.hours.indexOf(ch) >= 0;
+        var row = document.createElement("div");
+        row.className = "hour-row " + gVis.themeClass + (isNowInGrp ? " current" : "");
+        var statusTag = grp.completedCount > 0
+          ? '<span class="mini-badge done-stat">' + grp.completedCount + '/' + grp.count + ' bitti</span>'
+          : '';
+        row.innerHTML =
+          '<div class="hour-meta-wrap">' +
+            '<div class="hour-meta-line">' +
+              '<span>' + formatHourRange(grp.start, grp.endExcl) + '</span>' +
+              '<span class="mini-badge dur">' + grp.count + ' sa</span>' +
+              '<span>' + esc(grp.category) + '</span>' +
+              statusTag +
+            '</div>' +
+            '<div class="hour-title">' + esc(grp.title) + '</div>' +
+          '</div>' +
+          '<button class="btn-edit-sm edit-btn" type="button">' + ICONS.pencil + '<span>Düzenle</span></button>';
+        (function (grpObj) {
+          row.querySelector(".edit-btn").onclick = function () {
+            openEditModalRange(grpObj.start, grpObj.endExcl, grpObj.title, grpObj.category);
           };
-        })(rec.dateKey);
-        listEl.appendChild(item);
+        })(grp);
+        editListEl.appendChild(row);
+      }
+    } else {
+      for (var h = 0; h < blocks.length; h++) {
+        var b = blocks[h];
+        var vis = getBlockVisual(b);
+        var hRow = document.createElement("div");
+        hRow.className = "hour-row " + vis.themeClass + (b.hour === ch ? " current" : "") + (b.completed ? " is-done" : "");
+        hRow.innerHTML =
+          '<button class="check-btn' + (b.completed ? " done" : "") + '" type="button" aria-label="Tamamlandı">' +
+          (b.completed ? ICONS.check : "") +
+          '</button>' +
+          '<div class="hour-meta-wrap">' +
+            '<div class="hour-meta-line">' +
+              '<span>' + formatHourRange(b.hour) + '</span>' +
+              '<span>•</span>' +
+              '<span>' + esc(b.category) + '</span>' +
+              (b.hour === ch ? '<span class="mini-badge now">Şu An</span>' : "") +
+            '</div>' +
+            '<div class="hour-title' + (b.completed ? " done" : "") + '">' + esc(b.title) + '</div>' +
+          '</div>' +
+          '<button class="btn-edit-sm edit-btn" type="button">' + ICONS.pencil + '<span>Düzenle</span></button>';
+        (function (blk) {
+          hRow.querySelector(".check-btn").onclick = function () {
+            blk.completed = !blk.completed;
+            saveAll();
+            renderAll();
+          };
+          hRow.querySelector(".edit-btn").onclick = function () {
+            openEditModalRange(blk.hour, blk.hour + 1, blk.title, blk.category);
+          };
+        })(b);
+        editListEl.appendChild(hRow);
       }
     }
   }
 
   function renderAll() {
     var now = new Date();
-    var ch = now.getHours();
-    var nh = (ch + 1) % 24;
-    var dtLabel = formatTurkishDate(now) + " • " + pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + ":" + pad2(now.getSeconds());
-    var doneCnt = 0;
-    var i, ratio, streak, cur, nxt, curPct, remMin, logTxt, logBox, evalWrap, nextStart, bulletsMap, dayFrac, path, dot, halo, pt, hourListEl, editListEl;
+    lastRenderedHour = now.getHours();
+    lastRenderedDateKey = getTodayKey(now);
 
-    for (i = 0; i < blocks.length; i++) {
-      if (blocks[i].completed) doneCnt++;
-    }
-    ratio = Math.round((doneCnt / 24) * 100);
-    streak = getStreak(now);
+    renderFlowSection(now);
+    renderStats(now);
+    renderSettings(now);
+    updateLiveClock();
 
-    if (byId("headerDateLabel")) byId("headerDateLabel").textContent = dtLabel;
-    if (byId("headerStreakPill")) byId("headerStreakPill").textContent = "🔥 " + streak + " Gün Seri";
-    if (byId("headerSummaryPill")) byId("headerSummaryPill").textContent = "Özet: %" + ratio;
-    if (byId("streamDateTimeLabel")) byId("streamDateTimeLabel").textContent = dtLabel;
-
-    cur = blocks[ch];
-    nxt = blocks[nh];
-    applyCardTheme(document.querySelector(".now-card"), cur);
-    applyCardTheme(document.querySelector(".next-card"), nxt);
-    curPct = getHourProgress(ch, now);
-    remMin = Math.max(0, 59 - now.getMinutes());
-
-    if (byId("nowRemainingMin")) byId("nowRemainingMin").textContent = remMin + " dk kaldı";
-    if (byId("nowBlockTime")) byId("nowBlockTime").textContent = formatHourRange(cur.hour) + " • " + cur.category;
-    if (byId("nowBlockTitle")) byId("nowBlockTitle").textContent = cur.title;
-    if (byId("nowBlockProgressLabel")) byId("nowBlockProgressLabel").textContent = "%" + Math.round(curPct);
-    if (byId("nowBlockProgressBar")) byId("nowBlockProgressBar").style.width = curPct.toFixed(1) + "%";
-    if (byId("toggleNowDoneBtn")) {
-      if (cur.completed) byId("toggleNowDoneBtn").className = "done-toggle-pill completed";
-      else byId("toggleNowDoneBtn").className = "done-toggle-pill";
-    }
-    if (byId("toggleNowDoneText")) {
-      byId("toggleNowDoneText").textContent = cur.completed ? "Tamamlandı ✓" : "Tamamlandı Yap";
-    }
-    if (byId("nowTransitionNote")) {
-      byId("nowTransitionNote").textContent = "Sıradaki bloğa geçişe " + remMin + " dk • " + cur.title + " tamamlanıyor";
-    }
-
-    logTxt = formatDayLogText(todayLog);
-    logBox = byId("nowDayLogPreview");
-    if (logBox) {
-      if (logTxt && ch >= EVAL_HOUR) {
-        logBox.style.display = "block";
-        logBox.textContent = logTxt;
-      } else {
-        logBox.style.display = "none";
-      }
-    }
-    evalWrap = byId("openNowEvalWrap");
-    if (evalWrap) evalWrap.hidden = (ch !== EVAL_HOUR);
-    if (ch === EVAL_HOUR) {
-      var evalToday = getTodayKey(now);
-      var evalModalEl = byId("evalModal");
-      if (autoEvalShownForDate !== evalToday && (!evalModalEl || evalModalEl.className.indexOf("open") < 0)) {
-        autoEvalShownForDate = evalToday;
+    // 20:00 otomatik değerlendirme kontrolü (aynı gün kapatıldıysa tekrar açılmaz)
+    if (now.getHours() === EVAL_HOUR) {
+      var dismissed = readVal(EVAL_DISMISSED_KEY);
+      var evalEl = byId("evalModal");
+      if (dismissed !== lastRenderedDateKey && !blocks[EVAL_HOUR].completed && (!evalEl || evalEl.className.indexOf("open") < 0)) {
         openEvalModal();
       }
     }
+  }
 
-    nextStart = pad2(nh) + ":00";
-    if (byId("nextBlockTime")) byId("nextBlockTime").textContent = formatHourRange(nxt.hour) + " (" + nextStart + "'te Başlıyor)";
-    if (byId("nextBlockTitle")) byId("nextBlockTitle").textContent = nxt.title;
-    if (byId("nextBlockCategory")) byId("nextBlockCategory").textContent = "Kategori: " + nxt.category;
-
-    bulletsMap = {
-      "Kişisel Bakım & Kahvaltı": "• Sabah duşu ve kişisel bakım &nbsp;• Sağlıklı sabah kahvaltısı<br>• Güne hazırlık",
-      "Yürüyüş": "• Açık havada tempolu yürüyüş &nbsp;• Temiz hava ve enerji<br>• Günlük adım hedefi",
-      "Kitap Okuma": "• Odaklı okuma süresi &nbsp;• Yeni fikirler ve notlar"
-    };
-    if (byId("nextBlockNote")) {
-      byId("nextBlockNote").innerHTML = Object.prototype.hasOwnProperty.call(bulletsMap, nxt.title)
-        ? bulletsMap[nxt.title]
-        : "• " + esc(nxt.category) + " bloğuna hazırlık";
-    }
-
-    if (byId("completionPercent")) byId("completionPercent").textContent = ratio + "%";
-    if (byId("overallProgress")) byId("overallProgress").style.width = ratio + "%";
-    if (byId("completedStat")) byId("completedStat").textContent = "🕒 " + doneCnt + "/24 saat";
-    if (byId("completedMinutesStat")) byId("completedMinutesStat").textContent = "🕒 " + (doneCnt * 60) + " dk tamamlandı";
-    if (byId("remainingHoursStat")) byId("remainingHoursStat").textContent = "🕒 " + Math.max(0, 23 - ch) + " sa kaldı";
-
-    dayFrac = Math.min(1, Math.max(0, (ch * 60 + now.getMinutes() + now.getSeconds() / 60) / 1440));
-    path = byId("streamWavePath");
-    dot = byId("streamDot");
-    halo = byId("streamHalo");
-    try {
-      if (path && dot && typeof path.getTotalLength === "function") {
-        pt = path.getPointAtLength(path.getTotalLength() * dayFrac);
-        dot.setAttribute("cx", pt.x.toFixed(1));
-        dot.setAttribute("cy", pt.y.toFixed(1));
-        if (halo) {
-          halo.setAttribute("cx", pt.x.toFixed(1));
-          halo.setAttribute("cy", pt.y.toFixed(1));
-        }
-      }
-    } catch (e) {}
-
-    if (byId("streamHourInfo")) {
-      byId("streamHourInfo").textContent = "Günün " + (ch + 1) + ". saatindeyiz • Akış kesintisiz devam ediyor";
-    }
-    if (byId("streamDayPct")) {
-      byId("streamDayPct").textContent = "%" + Math.round(dayFrac * 100);
-    }
-
-    if (byId("toggleHourCardsText")) {
-      byId("toggleHourCardsText").textContent = showHourCards ? "Saat Kartlarını Gizle (24 Saat)" : "Saat Kartları Göster (24 Saat)";
-    }
-    if (byId("toggleHourCardsMeta")) {
-      byId("toggleHourCardsMeta").textContent = showHourCards ? "Açık ⌃" : "24 Blok ⌄";
-    }
-
-    hourListEl = byId("hourList");
-    editListEl = byId("editableHourList");
-    if (hourListEl) {
-      hourListEl.className = showHourCards ? "hour-list open" : "hour-list";
-      hourListEl.innerHTML = "";
-    }
-    if (editListEl) {
-      editListEl.innerHTML = "";
-    }
-
-    for (i = 0; i < blocks.length; i++) {
-      (function (b) {
-        function makeCard(editable) {
-          var div = document.createElement("div");
-          div.className = "hour-card " + getBlockThemeClass(b) + (b.hour === ch ? " current" : "");
-          div.innerHTML =
-            '<div class="hour-top"><button class="check-btn' +
-            (b.completed ? " done" : "") +
-            '" type="button">' +
-            (b.completed ? "✓" : "") +
-            '</button><div style="flex:1;"><div style="font-size:0.75rem;color:var(--muted);">' +
-            formatHourRange(b.hour) +
-            " • " +
-            esc(b.category) +
-            '</div><div class="hour-title' +
-            (b.completed ? " done" : "") +
-            '">' +
-            esc(b.title) +
-            "</div></div>" +
-            (editable ? '<button class="btn edit-btn" type="button">Düzenle</button>' : "") +
-            "</div>";
-          div.querySelector(".check-btn").onclick = function () {
-            if (b.hour === EVAL_HOUR && !b.completed) {
-              openEvalModal();
-              return;
-            }
-            b.completed = !b.completed;
-            saveAll();
-            renderAll();
-          };
-          if (editable) {
-            div.querySelector(".edit-btn").onclick = function () {
-              openEditModal(b.hour);
-            };
-          }
-          return div;
-        }
-        if (showHourCards && hourListEl) hourListEl.appendChild(makeCard(false));
-        if (editListEl) editListEl.appendChild(makeCard(true));
-      })(blocks[i]);
-    }
-
-    renderStats(now);
+  function archiveToday() {
+    var key = getTodayKey(new Date());
+    upsertHistory(key);
+    renderStats(new Date());
+    showToast(formatShortDateKey(key) + " arşive kaydedildi.", "success");
   }
 
   function openEvalModal() {
@@ -1906,49 +3551,58 @@
     byId("evalModal").className = "modal-backdrop open";
   }
 
-  function closeEvalModal() {
+  function closeEvalModal(markDismissed) {
+    if (markDismissed) {
+      writeVal(EVAL_DISMISSED_KEY, getTodayKey(new Date()));
+    }
     byId("evalModal").className = "modal-backdrop";
   }
 
   function populateHourSelects() {
     var s = byId("blockStartHourInput");
     var e = byId("blockEndHourInput");
-    var h, lbl, opt1, opt2;
-    if (!s || !e || s.options.length === 24) return;
-    for (h = 0; h < 24; h++) {
-      lbl = pad2(h) + ":00";
-      opt1 = document.createElement("option");
-      opt1.value = String(h);
-      opt1.text = lbl;
-      s.appendChild(opt1);
-
-      opt2 = document.createElement("option");
-      opt2.value = String(h);
-      opt2.text = lbl + " sonu";
-      e.appendChild(opt2);
+    if (!s || !e) return;
+    if (s.options.length !== 24) {
+      s.innerHTML = "";
+      for (var h = 0; h < 24; h++) {
+        var o1 = document.createElement("option");
+        o1.value = String(h);
+        o1.text = pad2(h) + ":00";
+        s.appendChild(o1);
+      }
+    }
+    if (e.options.length !== 25) {
+      e.innerHTML = "";
+      for (var h2 = 0; h2 <= 24; h2++) {
+        var o2 = document.createElement("option");
+        o2.value = String(h2);
+        o2.text = pad2(h2 === 24 ? 24 : h2) + ":00";
+        e.appendChild(o2);
+      }
     }
   }
 
-  function openEditModal(hour) {
-    var b = null, i;
-    if (hour === EVAL_HOUR) {
-      openEvalModal();
-      return;
+  function updateEditRangePreview() {
+    var sVal = Number(byId("blockStartHourInput").value);
+    var eVal = Number(byId("blockEndHourInput").value);
+    var hrs = expandHoursExclusive(sVal, eVal);
+    var preview = byId("editRangePreview");
+    if (preview) {
+      preview.textContent = hrs.length + " saatlik blok: " + formatHourRange(sVal, eVal);
     }
+  }
+
+  function openEditModalRange(startH, endExclH, title, category) {
     populateHourSelects();
-    for (i = 0; i < blocks.length; i++) {
-      if (blocks[i].hour === hour) {
-        b = blocks[i];
-        break;
-      }
-    }
-    if (!b) return;
-    editingHour = hour;
-    byId("modalTitle").textContent = formatHourRange(hour) + " Düzenle";
-    byId("blockTitleInput").value = b.title;
-    byId("blockCategoryInput").value = b.category;
-    byId("blockStartHourInput").value = String(hour);
-    byId("blockEndHourInput").value = String(hour);
+    editingHour = startH;
+    var normEnd = endExclH;
+    if (normEnd === 0 && startH > 0) normEnd = 24;
+    byId("modalTitle").textContent = formatHourRange(startH, normEnd) + " Düzenle";
+    byId("blockTitleInput").value = title || "";
+    byId("blockCategoryInput").value = category || inferCategory(title || "");
+    byId("blockStartHourInput").value = String(startH);
+    byId("blockEndHourInput").value = String(normEnd);
+    updateEditRangePreview();
     byId("editModal").className = "modal-backdrop open";
   }
 
@@ -1958,8 +3612,8 @@
   }
 
   function openHistoryModal(dateKey) {
-    var rec = null, i, box, txt, rows, d;
-    for (i = 0; i < historyRecords.length; i++) {
+    var rec = null;
+    for (var i = 0; i < historyRecords.length; i++) {
       if (historyRecords[i].dateKey === dateKey) {
         rec = historyRecords[i];
         break;
@@ -1967,28 +3621,24 @@
     }
     if (!rec) return;
     inspectingDateKey = dateKey;
-    byId("historyModalTitle").textContent = rec.dateKey + " Arşivi";
+    byId("historyModalTitle").textContent = formatShortDateKey(rec.dateKey) + " Arşivi";
     byId("historyModalSummary").textContent = "Tamamlanan: " + rec.completedCount + "/24 saat (%" + rec.ratio + ")";
-    box = byId("historyModalLogBox");
-    txt = formatDayLogText(rec.dayLog);
+    var box = byId("historyModalLogBox");
+    var txt = formatDayLogText(rec.dayLog);
     if (box) {
       box.style.display = txt ? "block" : "none";
       box.textContent = txt;
     }
-    rows = byId("historyModalRows");
+    var rows = byId("historyModalRows");
     if (rows) {
       rows.innerHTML = "";
-      for (i = 0; i < rec.blocks.length; i++) {
-        d = document.createElement("div");
+      var list = Array.isArray(rec.blocks) ? rec.blocks : [];
+      for (var j = 0; j < list.length; j++) {
+        var d = document.createElement("div");
         d.className = "archive-row";
         d.innerHTML =
-          "<div><strong>" +
-          formatHourRange(rec.blocks[i].hour) +
-          "</strong> • " +
-          esc(rec.blocks[i].title) +
-          "</div><div>" +
-          (rec.blocks[i].completed ? "✓" : "—") +
-          "</div>";
+          '<div><strong>' + formatHourRange(list[j].hour) + '</strong> • ' + esc(list[j].title) + '</div>' +
+          '<div style="color:' + (list[j].completed ? "#34d399" : "#64748b") + ';font-weight:700;">' + (list[j].completed ? "✓" : "—") + '</div>';
         rows.appendChild(d);
       }
     }
@@ -2003,21 +3653,98 @@
   function switchTab(targetId) {
     var navBtns = document.querySelectorAll(".nav-btn");
     var screens = document.querySelectorAll(".screen");
-    var i;
-    for (i = 0; i < navBtns.length; i++) {
+    for (var i = 0; i < navBtns.length; i++) {
       var t = navBtns[i].getAttribute("data-target");
-      navBtns[i].className = (t === targetId) ? "nav-btn active" : "nav-btn";
+      navBtns[i].className = t === targetId ? "nav-btn active" : "nav-btn";
     }
-    for (i = 0; i < screens.length; i++) {
-      screens[i].className = (screens[i].id === targetId) ? "screen active" : "screen";
+    for (var j = 0; j < screens.length; j++) {
+      screens[j].className = screens[j].id === targetId ? "screen active" : "screen";
     }
-    renderAll();
+    if (targetId === "screen-stats") renderStats(new Date());
+    if (targetId === "screen-settings") renderSettings(new Date());
+    if (targetId === "screen-flow") renderFlowSection(new Date());
+    try {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    } catch (e) {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function copyTextFallback(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () {
+        return true;
+      }).catch(function () {
+        return execCopy(text);
+      });
+    }
+    return Promise.resolve(execCopy(text));
+  }
+
+  function execCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function applyQuickPlan() {
+    var input = byId("quickPlanInput");
+    var raw = String((input && input.value) || "").trim();
+    if (!raw) {
+      showToast("Örn: 06-07 kahvaltı, 10-14 kitap", "warn");
+      return;
+    }
+    var parts = raw.split(/[,;\n]+/);
+    var segCount = 0;
+    var hrCount = 0;
+
+    for (var i = 0; i < parts.length; i++) {
+      var seg = parts[i].replace(/^\s*\+?\s*/, "").trim();
+      if (!seg) continue;
+      var rm = seg.match(/^(\d{1,2})(?::\d{2})?\s*-\s*(\d{1,2})(?::\d{2})?\s+(.+)$/);
+      var sm = seg.match(/^(\d{1,2})(?::\d{2})?\s+(.+)$/);
+      if (rm) {
+        var sH = Number(rm[1]);
+        var eH = Number(rm[2]);
+        var titleR = rm[3].trim();
+        if (sH >= 0 && sH <= 23 && eH >= 0 && eH <= 24 && titleR) {
+          hrCount += applyExclusiveRangeToArray(blocks, sH, eH, titleR, inferCategory(titleR), true);
+          segCount++;
+        }
+      } else if (sm) {
+        var h = Number(sm[1]);
+        var titleS = sm[2].trim();
+        if (h >= 0 && h <= 23 && titleS) {
+          blocks[h] = { hour: h, title: titleS, category: inferCategory(titleS), completed: false };
+          hrCount++;
+          segCount++;
+        }
+      }
+    }
+
+    if (segCount > 0) {
+      saveAll();
+      renderAll();
+      if (input) input.value = "";
+      showToast(segCount + " plan (" + hrCount + " saat) yerleştirildi.", "success");
+    } else {
+      showToast("Format anlaşılamadı. Örn: 06-07 kahvaltı", "warn");
+    }
   }
 
   function bindEvents() {
     var navBtns = document.querySelectorAll(".nav-btn");
-    var i, doArchive;
-    for (i = 0; i < navBtns.length; i++) {
+    for (var i = 0; i < navBtns.length; i++) {
       (function (btn) {
         btn.onclick = function () {
           switchTab(btn.getAttribute("data-target"));
@@ -2025,241 +3752,363 @@
       })(navBtns[i]);
     }
 
-    if (byId("toggleHourCardsBtn")) {
-      byId("toggleHourCardsBtn").onclick = function () {
-        showHourCards = !showHourCards;
-        renderAll();
-      };
-    }
+    byId("quickArchiveTopBtn").onclick = archiveToday;
 
-    if (byId("toggleNowDoneBtn")) {
-      byId("toggleNowDoneBtn").onclick = function () {
-        var h = new Date().getHours();
-        if (h === EVAL_HOUR && !blocks[h].completed) {
-          openEvalModal();
-          return;
-        }
-        blocks[h].completed = !blocks[h].completed;
-        saveAll();
-        renderAll();
-      };
-    }
-
-    if (byId("openNowEvalBtn")) byId("openNowEvalBtn").onclick = openEvalModal;
-    if (byId("cancelEvalBtn")) byId("cancelEvalBtn").onclick = closeEvalModal;
-    if (byId("saveEvalBtn")) {
-      byId("saveEvalBtn").onclick = function () {
-        todayLog = {
-          steps: Math.max(0, parseInt(byId("evalStepsInput").value || "0", 10) || 0),
-          pages: Math.max(0, parseInt(byId("evalPagesInput").value || "0", 10) || 0),
-          media: String(byId("evalMediaInput").value || "").replace(/^\s+|\s+$/g, "")
-        };
-        blocks[EVAL_HOUR].completed = true;
-        saveAll();
-        closeEvalModal();
-        renderAll();
-      };
-    }
-
-    doArchive = function () {
-      upsertHistory(getTodayKey(new Date()));
+    byId("toggleNowDoneBtn").onclick = function () {
+      var h = new Date().getHours();
+      if (h === EVAL_HOUR && !blocks[h].completed && !hasAnyLogData(todayLog)) {
+        openEvalModal();
+        return;
+      }
+      blocks[h].completed = !blocks[h].completed;
+      saveAll();
       renderAll();
-      if (byId("statusMessage")) byId("statusMessage").textContent = "Gün arşive kaydedildi.";
+      showToast(blocks[h].completed ? "Aktif saat tamamlandı." : "Tamamlandı işareti kaldırıldı.", blocks[h].completed ? "success" : "info");
     };
 
-    if (byId("quickArchiveTopBtn")) byId("quickArchiveTopBtn").onclick = doArchive;
-    if (byId("archiveTodayBtn")) byId("archiveTodayBtn").onclick = doArchive;
-
-    if (byId("applyQuickPlanBtn")) {
-      byId("applyQuickPlanBtn").onclick = function () {
-        var raw = String(byId("quickPlanInput").value || "");
-        var parts = raw.split(",");
-        var j, seg, rm, sm, h;
-        for (j = 0; j < parts.length; j++) {
-          seg = parts[j].replace(/^\s+|\s+$/g, "");
-          if (!seg) continue;
-          rm = seg.match(/^(\d{1,2})(?::\d{2})?\s*-\s*(\d{1,2})(?::\d{2})?\s+(.+)$/);
-          sm = seg.match(/^(\d{1,2})(?::\d{2})?\s+(.+)$/);
-          if (rm) {
-            applyRangeToArray(blocks, Number(rm[1]), Number(rm[2]), rm[3].replace(/^\s+|\s+$/g, ""), "Kişisel", true);
-          } else if (sm) {
-            h = Number(sm[1]);
-            if (h >= 0 && h < 24) {
-              blocks[h].title = sm[2].replace(/^\s+|\s+$/g, "");
-              blocks[h].completed = false;
-            }
-          }
-        }
-        saveAll();
-        renderAll();
-        if (byId("statusMessage")) byId("statusMessage").textContent = "Plan yerleştirildi.";
+    byId("openNowEvalBtn").onclick = openEvalModal;
+    byId("cancelEvalBtn").onclick = function () {
+      closeEvalModal(true);
+    };
+    byId("saveEvalBtn").onclick = function () {
+      todayLog = {
+        steps: Math.max(0, parseInt(byId("evalStepsInput").value || "0", 10) || 0),
+        pages: Math.max(0, parseInt(byId("evalPagesInput").value || "0", 10) || 0),
+        media: String(byId("evalMediaInput").value || "").trim()
       };
+      blocks[EVAL_HOUR].completed = true;
+      var todayKey = getTodayKey(new Date());
+      for (var j = 0; j < historyRecords.length; j++) {
+        if (historyRecords[j].dateKey === todayKey) {
+          upsertHistory(todayKey);
+          break;
+        }
+      }
+      saveAll();
+      closeEvalModal(true);
+      renderAll();
+      showToast("Gün değerlendirmesi kaydedildi.", "success");
+    };
+
+    // Saat Kartları çekmecesi
+    byId("toggleHourCardsBtn").onclick = function () {
+      showHourCards = !showHourCards;
+      renderFlowHourDrawer(new Date());
+    };
+
+    var flowFilters = document.querySelectorAll("#flowFilterPills .seg-btn");
+    for (var f = 0; f < flowFilters.length; f++) {
+      (function (btn) {
+        btn.onclick = function () {
+          flowFilter = btn.getAttribute("data-filter");
+          renderFlowHourDrawer(new Date());
+        };
+      })(flowFilters[f]);
     }
 
-    if (byId("cancelEditBtn")) byId("cancelEditBtn").onclick = closeEditModal;
-    if (byId("saveEditBtn")) {
-      byId("saveEditBtn").onclick = function () {
-        var b = null, j;
-        if (editingHour === null) return;
-        for (j = 0; j < blocks.length; j++) {
-          if (blocks[j].hour === editingHour) {
-            b = blocks[j];
-            break;
-          }
+    byId("jumpToNowBtn").onclick = function () {
+      var ch = new Date().getHours();
+      if (flowFilter !== "all") {
+        flowFilter = "all";
+        renderFlowHourDrawer(new Date());
+      }
+      var el = byId("flow-hour-" + ch);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.remove("pulse");
+        void el.offsetWidth;
+        el.classList.add("pulse");
+      }
+    };
+
+    byId("completePastBtn").onclick = function () {
+      var ch = new Date().getHours();
+      var changed = 0;
+      for (var h = 0; h < ch; h++) {
+        if (!blocks[h].completed) {
+          blocks[h].completed = true;
+          changed++;
         }
-        if (!b) return;
-        b.title = String(byId("blockTitleInput").value || "").replace(/^\s+|\s+$/g, "") || "Serbest Zaman";
-        b.category = byId("blockCategoryInput").value;
+      }
+      if (changed > 0) {
         saveAll();
-        closeEditModal();
         renderAll();
+        showToast(changed + " geçmiş saat tamamlandı.", "success");
+      } else {
+        showToast("Tüm geçmiş saatler zaten tamamlı.", "info");
+      }
+    };
+
+    // Takip: Bugünün Hızlı Kaydı
+    byId("saveQuickLogBtn").onclick = function () {
+      todayLog = {
+        steps: Math.max(0, parseInt(byId("quickStepsInput").value || "0", 10) || 0),
+        pages: Math.max(0, parseInt(byId("quickPagesInput").value || "0", 10) || 0),
+        media: String(byId("quickMediaInput").value || "").trim()
       };
-    }
-    if (byId("applyRangeEditBtn")) {
-      byId("applyRangeEditBtn").onclick = function () {
-        applyRangeToArray(
-          blocks,
-          Number(byId("blockStartHourInput").value),
-          Number(byId("blockEndHourInput").value),
-          String(byId("blockTitleInput").value || "").replace(/^\s+|\s+$/g, "") || "Serbest Zaman",
-          byId("blockCategoryInput").value,
-          false
-        );
-        saveAll();
-        closeEditModal();
-        renderAll();
-      };
+      var todayKey = getTodayKey(new Date());
+      for (var j = 0; j < historyRecords.length; j++) {
+        if (historyRecords[j].dateKey === todayKey) {
+          upsertHistory(todayKey);
+          break;
+        }
+      }
+      saveAll();
+      renderAll();
+      showToast("Bugünün özeti kaydedildi.", "success");
+    };
+
+    // Takvim gezinme
+    byId("calPrevBtn").onclick = function () {
+      calViewMonth--;
+      if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYear--;
+      }
+      renderCalendar(new Date());
+    };
+    byId("calNextBtn").onclick = function () {
+      calViewMonth++;
+      if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYear++;
+      }
+      renderCalendar(new Date());
+    };
+    byId("calTodayBtn").onclick = function () {
+      var now = new Date();
+      calViewYear = now.getFullYear();
+      calViewMonth = now.getMonth();
+      renderCalendar(now);
+    };
+
+    // Ayarlar: Hızlı Plan + Çipler
+    byId("applyQuickPlanBtn").onclick = applyQuickPlan;
+    byId("quickPlanInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        applyQuickPlan();
+      }
+    });
+
+    var chips = document.querySelectorAll("#quickChips .quick-chip");
+    for (var c = 0; c < chips.length; c++) {
+      (function (chip) {
+        chip.onclick = function () {
+          var snip = chip.getAttribute("data-snippet");
+          var inp = byId("quickPlanInput");
+          var curVal = inp.value.trim();
+          if (curVal.indexOf(snip) < 0) {
+            inp.value = curVal ? (curVal + ", " + snip) : snip;
+          }
+          inp.focus();
+        };
+      })(chips[c]);
     }
 
-    if (byId("closeHistoryModalBtn")) byId("closeHistoryModalBtn").onclick = closeHistoryModal;
-    if (byId("cloneHistoryToTodayBtn")) {
-      byId("cloneHistoryToTodayBtn").onclick = function () {
-        var rec = null, j, k;
-        for (j = 0; j < historyRecords.length; j++) {
-          if (historyRecords[j].dateKey === inspectingDateKey) {
-            rec = historyRecords[j];
-            break;
+    // Ayarlar: Bloklar / Tek Tek anahtarı
+    var viewBtns = document.querySelectorAll("#settingsViewToggle .seg-btn");
+    for (var v = 0; v < viewBtns.length; v++) {
+      (function (btn) {
+        btn.onclick = function () {
+          settingsView = btn.getAttribute("data-view");
+          renderSettings(new Date());
+        };
+      })(viewBtns[v]);
+    }
+
+    // Ayarlar: Yedekleme & İşlemler
+    byId("exportBackupBtn").onclick = function () {
+      try {
+        var payload = {
+          version: 6,
+          exportedAt: new Date().toISOString(),
+          blocks: blocks,
+          todayLog: todayLog,
+          historyRecords: historyRecords
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "gun-akisi-" + getTodayKey(new Date()) + ".json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        writeVal(LAST_BACKUP_KEY, new Date().toISOString());
+        renderSettings(new Date());
+        showToast("JSON yedek indirildi.", "success");
+      } catch (e) {
+        showToast("Yedek alınırken hata oluştu.", "danger");
+      }
+    };
+
+    byId("importBackupBtn").onclick = function () {
+      byId("backupFileInput").click();
+    };
+
+    byId("backupFileInput").onchange = function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f || typeof FileReader === "undefined") return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var d = JSON.parse(String(reader.result || "{}"));
+          var loaded = false;
+          if (Array.isArray(d.blocks) && d.blocks.length === 24) {
+            blocks = normalizeBlocks(d.blocks);
+            loaded = true;
           }
+          if (d.todayLog && typeof d.todayLog === "object") {
+            todayLog = {
+              steps: Math.max(0, Number(d.todayLog.steps) || 0),
+              pages: Math.max(0, Number(d.todayLog.pages) || 0),
+              media: String(d.todayLog.media || "")
+            };
+            loaded = true;
+          }
+          if (Array.isArray(d.historyRecords)) {
+            historyRecords = d.historyRecords;
+            loaded = true;
+          }
+          if (!loaded) {
+            showToast("Geçerli veri bulunamadı.", "warn");
+            return;
+          }
+          saveAll();
+          renderAll();
+          showToast("Yedek başarıyla yüklendi.", "success");
+        } catch (err) {
+          showToast("Geçersiz JSON dosyası.", "danger");
         }
-        if (!rec) return;
-        blocks = [];
-        for (k = 0; k < rec.blocks.length; k++) {
-          blocks.push({
-            hour: rec.blocks[k].hour,
-            title: rec.blocks[k].title,
-            category: rec.blocks[k].category,
-            completed: false
+      };
+      reader.readAsText(f);
+      e.target.value = "";
+    };
+
+    byId("copySummaryBtn").onclick = function () {
+      var doneCnt = getCompletedCount();
+      var ratio = Math.round((doneCnt / 24) * 100);
+      var logTxt = formatDayLogText(todayLog);
+      var summary = "Gün Akışı (" + formatTurkishDate(new Date()) + ") • %" + ratio + " (" + doneCnt + "/24 saat)" + (logTxt ? " • " + logTxt : "");
+      copyTextFallback(summary).then(function (ok) {
+        showToast(ok ? "Günün özeti panoya kopyalandı." : summary, ok ? "success" : "info");
+      });
+    };
+
+    byId("clearChecksBtn").onclick = function () {
+      openConfirm(
+        "Tikleri Temizle",
+        "Bugünün tüm tamamlandı işaretleri sıfırlanacak. Plan ve arşiv kayıtların korunur.",
+        "Temizle",
+        true,
+        function () {
+          for (var j = 0; j < blocks.length; j++) blocks[j].completed = false;
+          saveAll();
+          renderAll();
+          showToast("Tüm tikler temizlendi.", "warn");
+        }
+      );
+    };
+
+    byId("resetBtn").onclick = function () {
+      openConfirm(
+        "Varsayılan Plana Dön",
+        "24 saatlik planın ve bugünün adım/sayfa/tik verileri varsayılan düzene sıfırlanacak. Arşiv kayıtların silinmez.",
+        "Sıfırla",
+        true,
+        function () {
+          blocks = createDefaultBlocks();
+          todayLog = createEmptyLog();
+          saveAll();
+          renderAll();
+          showToast("Varsayılan plana dönüldü.", "warn");
+        }
+      );
+    };
+
+    // Düzenleme Modalı
+    byId("blockStartHourInput").onchange = updateEditRangePreview;
+    byId("blockEndHourInput").onchange = updateEditRangePreview;
+    byId("cancelEditBtn").onclick = closeEditModal;
+
+    byId("saveEditBtn").onclick = function () {
+      if (editingHour === null) return;
+      var newTitle = String(byId("blockTitleInput").value || "").trim() || "Serbest Zaman";
+      var newCat = byId("blockCategoryInput").value;
+      blocks[editingHour].title = newTitle;
+      blocks[editingHour].category = newCat;
+      saveAll();
+      closeEditModal();
+      renderAll();
+      showToast(formatHourRange(editingHour) + " güncellendi.", "success");
+    };
+
+    byId("applyRangeEditBtn").onclick = function () {
+      var sH = Number(byId("blockStartHourInput").value);
+      var eH = Number(byId("blockEndHourInput").value);
+      var newTitle = String(byId("blockTitleInput").value || "").trim() || "Serbest Zaman";
+      var newCat = byId("blockCategoryInput").value;
+      var cnt = applyExclusiveRangeToArray(blocks, sH, eH, newTitle, newCat, false);
+      saveAll();
+      closeEditModal();
+      renderAll();
+      showToast(formatHourRange(sH, eH) + " (" + cnt + " saat) güncellendi.", "success");
+    };
+
+    // Arşiv Detay Modalı
+    byId("closeHistoryModalBtn").onclick = closeHistoryModal;
+    byId("cloneHistoryToTodayBtn").onclick = function () {
+      var rec = null;
+      for (var j = 0; j < historyRecords.length; j++) {
+        if (historyRecords[j].dateKey === inspectingDateKey) {
+          rec = historyRecords[j];
+          break;
+        }
+      }
+      if (!rec || !Array.isArray(rec.blocks)) return;
+      blocks = normalizeBlocks(rec.blocks);
+      for (var k = 0; k < blocks.length; k++) blocks[k].completed = false;
+      saveAll();
+      closeHistoryModal();
+      renderAll();
+      showToast("Arşiv planı bugüne kopyalandı.", "success");
+    };
+
+    // Onay Modalı
+    byId("confirmCancelBtn").onclick = closeConfirm;
+    byId("confirmOkBtn").onclick = function () {
+      var fn = pendingConfirmAction;
+      closeConfirm();
+      if (typeof fn === "function") fn();
+    };
+
+    // Backdrop tıklayınca kapatma
+    var backdrops = [
+      { id: "evalModal", fn: function () { closeEvalModal(true); } },
+      { id: "editModal", fn: closeEditModal },
+      { id: "historyModal", fn: closeHistoryModal },
+      { id: "confirmModal", fn: closeConfirm }
+    ];
+    for (var m = 0; m < backdrops.length; m++) {
+      (function (bd) {
+        var el = byId(bd.id);
+        if (el) {
+          el.addEventListener("click", function (ev) {
+            if (ev.target === el) bd.fn();
           });
         }
-        saveAll();
-        closeHistoryModal();
-        renderAll();
-      };
+      })(backdrops[m]);
     }
-
-    if (byId("exportBackupBtn")) {
-      byId("exportBackupBtn").onclick = function () {
-        var blob, url, a;
-        try {
-          blob = new Blob([JSON.stringify({ blocks: blocks, todayLog: todayLog, historyRecords: historyRecords }, null, 2)], { type: "application/json" });
-          url = URL.createObjectURL(blob);
-          a = document.createElement("a");
-          a.href = url;
-          a.download = "gun-akisi-" + getTodayKey(new Date()) + ".json";
-          a.click();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        } catch (e) {}
-      };
-    }
-    if (byId("importBackupBtn")) {
-      byId("importBackupBtn").onclick = function () {
-        if (byId("backupFileInput")) byId("backupFileInput").click();
-      };
-    }
-    if (byId("backupFileInput")) {
-      byId("backupFileInput").onchange = function (e) {
-        var f = e.target.files && e.target.files[0];
-        var reader;
-        if (!f || typeof FileReader === "undefined") return;
-        reader = new FileReader();
-        reader.onload = function () {
-          try {
-            var d = JSON.parse(String(reader.result || "{}"));
-            if (Array.isArray(d.blocks) && d.blocks.length === 24) blocks = d.blocks;
-            if (d.todayLog) {
-              todayLog = {
-                steps: Number(d.todayLog.steps) || 0,
-                pages: Number(d.todayLog.pages) || 0,
-                media: String(d.todayLog.media || "")
-              };
-            }
-            if (Array.isArray(d.historyRecords)) historyRecords = d.historyRecords;
-            saveAll();
-            renderAll();
-            if (byId("statusMessage")) byId("statusMessage").textContent = "Yedek yüklendi.";
-          } catch (err) {
-            if (byId("statusMessage")) byId("statusMessage").textContent = "Geçersiz dosya.";
-          }
-        };
-        reader.readAsText(f);
-        e.target.value = "";
-      };
-    }
-    if (byId("clearChecksBtn")) {
-      byId("clearChecksBtn").onclick = function () {
-        var j;
-        for (j = 0; j < blocks.length; j++) blocks[j].completed = false;
-        saveAll();
-        renderAll();
-      };
-    }
-    if (byId("copySummaryBtn")) {
-      byId("copySummaryBtn").onclick = function () {
-        var doneCnt = 0, j, text;
-        for (j = 0; j < blocks.length; j++) if (blocks[j].completed) doneCnt++;
-        text = "Tamamlanan: %" + Math.round((doneCnt / 24) * 100) + " (" + doneCnt + "/24 saat)";
-        if (byId("statusMessage")) byId("statusMessage").textContent = text;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text);
-          }
-        } catch (e) {}
-      };
-    }
-    if (byId("resetBtn")) {
-      byId("resetBtn").onclick = function () {
-        blocks = createDefaultBlocks();
-        todayLog = createEmptyLog();
-        saveAll();
-        renderAll();
-      };
-    }
-  }
-
-  var autoEvalShownForDate = null;
-
-  function getBlockThemeClass(block) {
-    var t = String((block && block.title) || "").toLowerCase();
-    var c = String((block && block.category) || "").toLowerCase();
-    if (t.indexOf("uyku") >= 0 && t.indexOf("hazırlık") < 0) return "theme-sleep";
-    if (t.indexOf("hazırlık") >= 0) return "theme-prep";
-    if (t.indexOf("yürüyüş") >= 0 || c.indexOf("sağlık") >= 0) return "theme-health";
-    if (t.indexOf("kitap") >= 0 || t.indexOf("i̇ngilizce") >= 0 || t.indexOf("ingilizce") >= 0 || c.indexOf("odak") >= 0) return "theme-focus";
-    if (t.indexOf("dizi") >= 0 || t.indexOf("film") >= 0) return "theme-media";
-    if (t.indexOf("bakım") >= 0 || t.indexOf("kahvaltı") >= 0 || t.indexOf("değerlendirme") >= 0 || c.indexOf("kişisel") >= 0) return "theme-personal";
-    return "theme-free";
-  }
-
-  function applyCardTheme(el, block) {
-    if (!el) return;
-    el.classList.remove("theme-sleep", "theme-personal", "theme-health", "theme-focus", "theme-media", "theme-free", "theme-prep");
-    el.classList.add(getBlockThemeClass(block));
   }
 
   function startApp() {
+    initWaveGuides();
+    checkMidnightRollover(new Date());
     bindEvents();
     renderAll();
-    setInterval(renderAll, 1000);
+    setInterval(updateLiveClock, 1000);
   }
 
   if (document.readyState === "loading") {
